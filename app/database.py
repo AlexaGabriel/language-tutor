@@ -42,13 +42,11 @@ STOPWORDS = {
 }
 
 
+from app.platform.db.connection import connect as _connect
+
+
 def get_connection():
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False, timeout=15)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA journal_mode = WAL")
-    conn.execute("PRAGMA busy_timeout = 15000")
-    return conn
+    return _connect(DB_PATH)
 
 
 def _now() -> str:
@@ -940,6 +938,8 @@ def increment_flashcard(card_id: int) -> bool:
 
 
 def grade_flashcard(card_id: int, grade: str) -> bool:
+    from app.modules.flashcards.domain import apply_grade
+
     conn = get_connection()
     row = conn.execute(
         "SELECT interval_days, ease, reps, lapses FROM flashcards WHERE id = ?",
@@ -948,44 +948,19 @@ def grade_flashcard(card_id: int, grade: str) -> bool:
     if row is None:
         conn.close()
         return False
-    interval = float(row["interval_days"] or 0)
-    ease = float(row["ease"] or 2.5)
-    reps = int(row["reps"] or 0)
-    now = datetime.now()
-
-    if grade == "again":
-        reps = 0
-        interval = 0
-        ease = max(1.3, ease - 0.2)
-        due = now + timedelta(minutes=10)
-        conn.execute(
-            """UPDATE flashcards SET mastered_count = 0, interval_days = ?, ease = ?,
-               reps = ?, lapses = lapses + 1, next_review_at = ? WHERE id = ?""",
-            (interval, ease, reps, due.isoformat(), card_id)
-        )
-    elif grade == "hard":
-        interval = max(1.0, round((interval or 1.0) * 1.2, 2))
-        ease = max(1.3, ease - 0.05)
-        reps += 1
-        due = now + timedelta(days=interval)
-        conn.execute(
-            """UPDATE flashcards SET mastered_count = MAX(0, mastered_count - 1),
-               interval_days = ?, ease = ?, reps = ?, next_review_at = ? WHERE id = ?""",
-            (interval, ease, reps, due.isoformat(), card_id)
-        )
-    elif grade == "good":
-        if reps == 0:
-            interval = 1.0
-        else:
-            interval = max(1.0, round((interval or 1.0) * ease, 2))
-        reps += 1
-        ease = min(3.0, ease + 0.1)
-        due = now + timedelta(days=interval)
-        conn.execute(
-            """UPDATE flashcards SET mastered_count = mastered_count + 1,
-               interval_days = ?, ease = ?, reps = ?, next_review_at = ? WHERE id = ?""",
-            (interval, ease, reps, due.isoformat(), card_id)
-        )
+    result = apply_grade(row["interval_days"], row["ease"], row["reps"], grade, datetime.now())
+    if result.mastered_delta is None:
+        mastered_sql = "mastered_count = 0"
+    elif result.mastered_delta < 0:
+        mastered_sql = "mastered_count = MAX(0, mastered_count - 1)"
+    else:
+        mastered_sql = "mastered_count = mastered_count + 1"
+    conn.execute(
+        f"""UPDATE flashcards SET {mastered_sql}, interval_days = ?, ease = ?,
+           reps = ?, lapses = lapses + ?, next_review_at = ? WHERE id = ?""",
+        (result.interval_days, result.ease, result.reps, result.lapses_increment,
+         result.due_at.isoformat(), card_id),
+    )
     conn.commit()
     conn.close()
     return True

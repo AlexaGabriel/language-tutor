@@ -19,6 +19,7 @@ env/
 study_logs.db
 study_logs.db-*
 data/dictionary.db
+RELATORIO_REFACTOR.md
 
 # Modelos e vozes grandes (baixe separadamente — veja o README)
 *.gguf

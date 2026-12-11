@@ -9,11 +9,12 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ValidationError
 
+from app import database as _database
+from app.bootstrap import build_container
+from app.config import get_settings
 from app.database import (
     init_db, get_level, set_level, log_mistake,
     get_review_items, increment_review, get_stats,
-    save_flashcard, get_flashcards, increment_flashcard, grade_flashcard,
-    update_flashcard, delete_flashcard,
     get_static_lesson_board, get_lesson_judgement, set_lesson_judgement,
     get_session_context, update_session_scenario, save_chat_message,
     get_chat_history, clear_chat_history, update_session_summary,
@@ -32,11 +33,19 @@ from app.tutor_engine import (
     generate_lesson_board, validate_board, sanitize_board,
     evaluate_activity, activity_feedback, judge_lesson_answer, normalize_answer,
 )
+from app.modules.flashcards.api import router as flashcards_router
+from app.modules.lessons.domain import record_result as _record_result  # noqa: F401
+from app.modules.lessons.service import persist_lesson_state
 
+settings = get_settings()
+container = build_container(settings)
+_database.DB_PATH = str(settings.db_path)  # camada legada de persistência lê este global
 init_db()
 app = FastAPI(title="Personal AI Language Tutor")
-STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+app.state.container = container
+STATIC_DIR = settings.static_dir
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.include_router(flashcards_router)
 
 # --- Schemas ---
 class ChatRequest(BaseModel):
@@ -66,16 +75,6 @@ class TTSRequest(BaseModel):
     lang: str
     text: str
 
-class FlashcardCreateRequest(BaseModel):
-    lang: str
-    level: str
-    term: str
-    translation: str
-    context_title: str = ""
-
-class FlashcardGradeRequest(BaseModel):
-    grade: str
-
 class TranslateRequest(BaseModel):
     lang: str
     term: str
@@ -91,13 +90,6 @@ class LessonRevealRequest(BaseModel):
 
 class LessonAdvanceRequest(BaseModel):
     activity_index: int
-
-class FlashcardUpdateRequest(BaseModel):
-    term: str
-    translation: str
-    context_title: str = ""
-    level: str | None = None
-
 
 def _require_lang(lang: str) -> str:
     if lang not in LANGUAGES:
@@ -325,55 +317,7 @@ def lesson_videos(lang: str, level: str = "A1", theme: str = "", title: str = ""
     search_url = "https://www.youtube.com/results?search_query=" + quote_plus(f"{keyword} {suffix}")
     return {"videos": matched[:3], "search_url": search_url}
 
-@app.post("/api/flashcards")
-def add_flashcard(req: FlashcardCreateRequest):
-    _require_lang(req.lang)
-    _require_level(req.level)
-    if not req.term.strip() or not req.translation.strip():
-        raise HTTPException(status_code=400, detail="Termo e tradução são obrigatórios.")
-    created = save_flashcard(req.lang, req.level, req.term, req.translation, req.context_title)
-    return {"ok": True, "created": created}
-
-@app.get("/api/flashcards/{lang}")
-def list_flashcards(lang: str):
-    _require_lang(lang)
-    return {"cards": get_flashcards(lang)}
-
-@app.put("/api/flashcards/{card_id}")
-def edit_flashcard(card_id: int, req: FlashcardUpdateRequest):
-    if not req.term.strip() or not req.translation.strip():
-        raise HTTPException(status_code=400, detail="Termo e tradução são obrigatórios.")
-    if req.level is not None:
-        _require_level(req.level)
-    try:
-        updated = update_flashcard(card_id, req.term, req.translation, req.context_title, req.level)
-    except ValueError as error:
-        if str(error) == "TERMO_DUPLICADO":
-            raise HTTPException(status_code=409, detail="Já existe um flashcard com esse termo neste idioma.")
-        raise HTTPException(status_code=400, detail=str(error))
-    if updated is None:
-        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
-    return {"ok": True, "card": updated}
-
-@app.post("/api/flashcards/{card_id}/master")
-def master_flashcard(card_id: int):
-    if not increment_flashcard(card_id):
-        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
-    return {"ok": True}
-
-@app.post("/api/flashcards/{card_id}/grade")
-def grade_flashcard_route(card_id: int, req: FlashcardGradeRequest):
-    if req.grade not in {"again", "hard", "good"}:
-        raise HTTPException(status_code=400, detail="grade deve ser 'again', 'hard' ou 'good'")
-    if not grade_flashcard(card_id, req.grade):
-        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
-    return {"ok": True}
-
-@app.delete("/api/flashcards/{card_id}")
-def remove_flashcard(card_id: int):
-    if not delete_flashcard(card_id):
-        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
-    return {"ok": True}
+# Rotas de flashcards: ver app.modules.flashcards.api (registrado no topo).
 
 @app.get("/api/stats")
 def fetch_stats():
@@ -416,86 +360,17 @@ def _ensure_lesson_board(module: dict) -> dict:
         )
     return board
 
-def _results_map(results: list[dict]) -> dict[int, dict]:
-    mapping = {}
-    for item in results or []:
-        if not isinstance(item, dict):
-            continue
-        try:
-            mapping[int(item.get("index"))] = item
-        except (TypeError, ValueError):
-            continue
-    return mapping
-
-def _compute_score(results: list[dict], total: int) -> int:
-    if total <= 0:
-        return 0
-    correct = sum(1 for item in results if item.get("status") == "correct")
-    return max(0, min(100, round(100 * correct / total)))
-
-def _is_lesson_complete(results: list[dict], total: int) -> bool:
-    if total <= 0:
-        return False
-    answered = {
-        int(item.get("index"))
-        for item in results
-        if isinstance(item, dict) and item.get("status") in ("correct", "revealed")
-    }
-    return all(index in answered for index in range(total))
-
-def _mastered_from_results(results: list[dict]) -> list[str]:
-    return [
-        f"activity_{int(item.get('index')) + 1}"
-        for item in results
-        if item.get("status") == "correct"
-    ]
-
-def _record_result(results: list[dict], index: int, status: str, answer: str) -> list[dict]:
-    updated = [dict(item) for item in results if isinstance(item, dict)]
-    entry = _results_map(updated).get(index)
-    if entry is None:
-        entry = {"index": index}
-        updated.append(entry)
-    if entry.get("status") in ("correct", "revealed") and status == "wrong":
-        return updated
-    if entry.get("status") == "correct" and status == "revealed":
-        return updated
-    entry["status"] = status
-    entry["answer"] = answer
-    return updated
+# _results_map/_compute_score/_is_lesson_complete/_mastered_from_results/_record_result
+# vivem em app.modules.lessons.domain (importados no topo, nomes com underscore mantidos).
 
 def _persist_lesson_state(module: dict, board: dict, results: list[dict], activity_index: int) -> dict:
-    total = len(board.get("activities") or [])
-    score = _compute_score(results, total)
-    completed = _is_lesson_complete(results, total)
-    status = "completed" if completed else "in_progress"
-    xp_before = max(0, min(100, int(module.get("xp_awarded") or 0)))
-    xp_target = min(100, round(80 * score / 100) + (20 if completed else 0))
-    xp_awarded_total = max(xp_before, xp_target)
-    xp_earned = max(0, xp_awarded_total - xp_before)
-    next_index = total if completed else max(0, min(int(activity_index), max(total - 1, 0)))
-    updated = update_module_progress(
-        module["id"],
-        score=score,
-        mastered_concepts=_mastered_from_results(results),
-        status=status,
-        xp_awarded=xp_awarded_total,
-        activity_index=next_index,
-        activity_results=results,
+    return persist_lesson_state(
+        module, board, results, activity_index,
+        update_progress=update_module_progress,
+        unlock_next=unlock_next_module,
+        add_xp=add_xp,
+        get_xp=get_student_progress,
     )
-    next_module = unlock_next_module(module["id"]) if completed else None
-    xp_total = (
-        add_xp(module["language"], xp_earned)
-        if xp_earned
-        else get_student_progress(module["language"])["xp"]
-    )
-    return {
-        "module": updated,
-        "completed": completed,
-        "xp_earned": xp_earned,
-        "xp_total": xp_total,
-        "next_module": next_module,
-    }
 
 @app.get("/api/curriculum/{lang}")
 def get_curriculum_route(lang: str):
@@ -787,3 +662,16 @@ def clear_memory_route(lang: str):
     clear_memories(lang)
     update_session_summary(lang, "")
     return {"ok": True}
+
+
+def create_app(app_settings=None):
+    """Composition entrypoint.
+
+    Compatibilidade: as rotas legadas ainda são registradas no módulo.
+    O container é (re)construído e exposto em ``app.state.container``;
+    módulos já migrados (ex.: flashcards) resolvem serviços a partir dele.
+    """
+    global container
+    container = build_container(app_settings or settings)
+    app.state.container = container
+    return app

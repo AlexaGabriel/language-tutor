@@ -20,27 +20,11 @@ import unicodedata
 from pathlib import Path
 
 from app import database
+from app.shared.normalization import loose_term, normalize_term  # noqa: F401  (re-export)
 
-DICTIONARY_DB_PATH = Path(
-    os.environ.get(
-        "DICTIONARY_DB",
-        str(Path(__file__).resolve().parent.parent / "data" / "dictionary.db"),
-    )
-)
+from app.config import get_settings
 
-
-def normalize_term(value: str) -> str:
-    text = unicodedata.normalize("NFC", str(value or "")).strip().lower()
-    text = re.sub(r"\s+", " ", text)
-    return text.strip(" \t\r\n\"'‘’“”«».,;:!?()[]{}")
-
-
-def loose_term(value: str) -> str:
-    text = str(value or "").replace("ñ", "\ue000").replace("Ñ", "\ue000")
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(ch for ch in text if not unicodedata.combining(ch))
-    text = text.replace("\ue000", "ñ")
-    return normalize_term(text)
+DICTIONARY_DB_PATH = get_settings().dictionary_db
 
 
 def context_hash(context: str) -> str:
@@ -51,17 +35,16 @@ def context_hash(context: str) -> str:
 
 
 def lookup_personal(lang: str, term: str) -> str | None:
-    exact = normalize_term(term)
-    loose = loose_term(term)
-    if not exact:
+    if not normalize_term(term):
         return None
-    for card in database.get_flashcards(lang):
-        card_exact = normalize_term(card.get("term", ""))
-        if card_exact == exact or loose_term(card.get("term", "")) == loose:
-            translation = str(card.get("translation", "")).strip()
-            if translation:
-                return translation
-    return None
+    from app.modules.flashcards.repository import SQLiteFlashcardRepository
+
+    repo = SQLiteFlashcardRepository(lambda: database.DB_PATH)
+    card = repo.find_by_term(lang, term)
+    if card is None:
+        return None
+    translation = str(card.translation or "").strip()
+    return translation or None
 
 
 def lookup_cache(lang: str, term: str, context: str = "") -> str | None:

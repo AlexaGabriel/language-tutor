@@ -48,6 +48,12 @@ _install_audio_stubs()
 import app.database as database  # noqa: E402
 import app.dictionary as dictionary  # noqa: E402
 import app.tutor_engine as engine  # noqa: E402
+from app.config import Settings  # noqa: E402
+from app.modules.flashcards.domain import apply_grade  # noqa: E402
+from app.modules.flashcards.service import FlashcardService  # noqa: E402
+from app.modules.lessons import domain as lessons_domain  # noqa: E402
+from app.platform.ai.client import OllamaJsonClient  # noqa: E402
+from app.shared.errors import DuplicateFlashcardError, NotFoundError  # noqa: E402
 
 
 THEORY = {
@@ -539,6 +545,271 @@ class LessonDatabaseTests(unittest.TestCase):
                 self.assertTrue(video["url"].startswith("https://"))
                 self.assertTrue(video["levels"])
                 self.assertTrue(video["themes"])
+
+
+class RefactoredArchitecturePureTests(unittest.TestCase):
+    def test_settings_from_env(self):
+        previous = os.environ.get("STUDY_DB_PATH")
+        os.environ["STUDY_DB_PATH"] = "somewhere-study.db"
+        try:
+            settings = Settings.from_env()
+        finally:
+            if previous is None:
+                os.environ.pop("STUDY_DB_PATH", None)
+            else:
+                os.environ["STUDY_DB_PATH"] = previous
+        self.assertTrue(str(settings.db_path).endswith("somewhere-study.db"))
+        self.assertEqual(Settings().ollama_model, "meu-tutor")
+
+    def test_srs_domain_transitions(self):
+        from datetime import datetime, timedelta
+
+        now = datetime(2026, 1, 1, 12, 0, 0)
+        again = apply_grade(6.0, 2.5, 3, "again", now)
+        self.assertEqual((again.reps, again.interval_days, again.mastered_delta), (0, 0, None))
+        self.assertEqual(again.due_at, now + timedelta(minutes=10))
+
+        hard = apply_grade(0, 2.5, 0, "hard", now)
+        self.assertEqual(hard.reps, 1)
+        self.assertEqual(hard.interval_days, 1.2)
+
+        good_new = apply_grade(0, 2.5, 0, "good", now)
+        self.assertEqual((good_new.reps, good_new.interval_days), (1, 1.0))
+
+        good_old = apply_grade(2.0, 2.5, 2, "good", now)
+        self.assertEqual(good_old.interval_days, 5.0)
+
+        with self.assertRaises(ValueError):
+            apply_grade(0, 2.5, 0, "nope", now)
+
+    def test_lesson_domain_rules(self):
+        results = lessons_domain.record_result([], 0, "correct", "x")
+        results = lessons_domain.record_result(results, 0, "wrong", "y")
+        self.assertEqual(results[0]["status"], "correct")
+        self.assertEqual(lessons_domain.compute_score(results, 2), 50)
+        self.assertFalse(lessons_domain.is_lesson_complete(results, 2))
+        results = lessons_domain.record_result(results, 1, "revealed", "z")
+        self.assertTrue(lessons_domain.is_lesson_complete(results, 2))
+        self.assertEqual(lessons_domain.xp_award(50, False, 0), (40, 40))
+        self.assertEqual(lessons_domain.xp_award(100, True, 40), (100, 60))
+
+    def test_ollama_client_retries_invalid_json(self):
+        class FakeMessage:
+            def __init__(self, content):
+                self.content = content
+
+        class FakeResponse:
+            def __init__(self, content):
+                self.message = FakeMessage(content)
+
+        class FakeClient:
+            def __init__(self):
+                self.calls = 0
+
+            def chat(self, **kwargs):
+                self.calls += 1
+                return FakeResponse("not-json" if self.calls == 1 else '{"ok": true}')
+
+        fake = FakeClient()
+        client = OllamaJsonClient(model="fake-model", client=fake)
+        self.assertEqual(client.chat_json([{"role": "user", "content": "hi"}], {}, 0.2), {"ok": True})
+        self.assertEqual(fake.calls, 2)
+
+
+class RefactoredFlashcardsApiTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self._prev_db_path = database.DB_PATH
+        database.DB_PATH = os.path.join(self._tmp.name, "study.db")
+        database.LESSONS_CACHE = None
+        database.init_db()
+        self.service = FlashcardService()
+
+    def tearDown(self):
+        database.DB_PATH = self._prev_db_path
+        self._tmp.cleanup()
+
+    def test_service_crud_and_domain_errors(self):
+        self.assertTrue(self.service.create("en", "A1", "hello", "olá", "Greet"))
+        cards = self.service.list("en")
+        card_id = cards[0]["id"]
+        updated = self.service.update(card_id, "hello", "oi", "Greet", "A1")
+        self.assertEqual(updated["translation"], "oi")
+        self.service.create("en", "A1", "bye", "tchau")
+        with self.assertRaises(DuplicateFlashcardError):
+            self.service.update(card_id, "bye", "oi")
+        with self.assertRaises(NotFoundError):
+            self.service.delete(999999)
+        self.service.grade(card_id, "good")
+        self.service.delete(card_id)
+
+    def test_router_status_codes(self):
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+
+        from app.bootstrap import build_container
+        from app.modules.flashcards.api import router as flashcards_router
+
+        api = FastAPI()
+        api.state.container = build_container(Settings(db_path=self._tmp.name))
+        api.include_router(flashcards_router)
+        client = TestClient(api, raise_server_exceptions=False)
+
+        created = client.post("/api/flashcards", json={
+            "lang": "en", "level": "A1", "term": "hello", "translation": "olá",
+        })
+        self.assertEqual(created.status_code, 200)
+        card_id = client.get("/api/flashcards/en").json()["cards"][0]["id"]
+
+        duplicate = client.put(f"/api/flashcards/{card_id}", json={
+            "term": "hello", "translation": "oi",
+        })
+        # Mesmo card: sem colisão, deve funcionar.
+        self.assertEqual(duplicate.status_code, 200)
+
+        client.post("/api/flashcards", json={
+            "lang": "en", "level": "A1", "term": "bye", "translation": "tchau",
+        })
+        conflict = client.put(f"/api/flashcards/{card_id}", json={
+            "term": "bye", "translation": "oi",
+        })
+        self.assertEqual(conflict.status_code, 409)
+
+        missing = client.put("/api/flashcards/999999", json={
+            "term": "x", "translation": "y",
+        })
+        self.assertEqual(missing.status_code, 404)
+
+        invalid_lang = client.post("/api/flashcards", json={
+            "lang": "xx", "level": "A1", "term": "x", "translation": "y",
+        })
+        self.assertEqual(invalid_lang.status_code, 400)
+
+
+class RefactoredPhase2Tests(unittest.TestCase):
+    """DB-1/DB-2 e Engine-1: UoW, repositório SQLite, schemas e domínio puro de validação."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self._prev_db_path = database.DB_PATH
+        database.DB_PATH = os.path.join(self._tmp.name, "study.db")
+        database.LESSONS_CACHE = None
+        database.init_db()
+
+    def tearDown(self):
+        database.DB_PATH = self._prev_db_path
+        self._tmp.cleanup()
+
+    def test_unit_of_work_commits_and_rolls_back(self):
+        from app.platform.db import unit_of_work
+        from app.platform.db.connection import connect
+
+        path = os.path.join(self._tmp.name, "uow.db")
+        conn = connect(path)
+        conn.execute("CREATE TABLE items (name TEXT)")
+        conn.commit()
+        conn.close()
+
+        with unit_of_work(lambda: path) as conn:
+            conn.execute("INSERT INTO items VALUES ('committed')")
+
+        with self.assertRaises(RuntimeError):
+            with unit_of_work(lambda: path) as conn:
+                conn.execute("INSERT INTO items VALUES ('rolled-back')")
+                raise RuntimeError("boom")
+
+        conn = connect(path)
+        rows = [row[0] for row in conn.execute("SELECT name FROM items ORDER BY name")]
+        conn.close()
+        self.assertEqual(rows, ["committed"])
+
+    def test_sqlite_flashcard_repository_crud_grade_and_lookup(self):
+        from datetime import datetime
+
+        from app.modules.flashcards.repository import SQLiteFlashcardRepository
+
+        repo = SQLiteFlashcardRepository(lambda: database.DB_PATH)
+        self.assertTrue(repo.create_if_absent("en", "A1", "hello", "olá", "Greet"))
+        # Duplicado case-insensitive não cria de novo.
+        self.assertFalse(repo.create_if_absent("en", "A1", "HELLO", "oi"))
+
+        card = repo.find_by_term("en", "  HELLO  ")
+        self.assertIsNotNone(card)
+        self.assertEqual(card.translation, "olá")
+        self.assertIsNone(repo.find_by_term("en", "absent-term"))
+        self.assertIsNone(repo.find_by_term("en", ""))
+
+        result = apply_grade(0, 2.5, 0, "good", datetime(2026, 1, 1, 12, 0, 0))
+        self.assertTrue(repo.save_grade(card.id, result))
+        graded = repo.get_by_id(card.id)
+        self.assertEqual((graded.reps, graded.interval_days), (1, 1.0))
+
+        self.assertTrue(repo.increment_mastered(card.id))
+        self.assertEqual(repo.get_by_id(card.id).mastered_count, graded.mastered_count + 1)
+        self.assertFalse(repo.save_grade(999999, result))
+
+        self.assertTrue(repo.delete(card.id))
+        self.assertFalse(repo.delete(card.id))
+        self.assertIsNone(repo.get_by_id(card.id))
+
+    def test_schemas_live_in_modules_and_engine_reexports_same_classes(self):
+        from pydantic import ValidationError
+
+        from app.modules.dictionary.schemas import TranslationResult
+        from app.modules.lessons.schemas import LessonActivity, LessonBoard
+
+        self.assertIs(engine.LessonBoard, LessonBoard)
+        self.assertIs(engine.LessonActivity, LessonActivity)
+        self.assertIs(engine.TranslationResult, TranslationResult)
+
+        board = LessonBoard(
+            title=THEORY["title"],
+            explanation_pt=THEORY["explanation_pt"],
+            examples=THEORY["examples"],
+            common_pitfall_pt=THEORY["common_pitfall_pt"],
+            activities=[{
+                "kind": "fill_blank", "phase": "practice", "prompt": "I ___ a developer.",
+                "instruction_pt": "Complete.", "answer": "am",
+                "hint_pt": "Verbo to be.", "explanation_pt": "am = eu sou.",
+            }],
+        )
+        self.assertEqual(board.activities[0].kind, "fill_blank")
+        self.assertEqual(board.consolidation_prompt, "")
+
+        with self.assertRaises(ValidationError):
+            LessonActivity(kind="bogus", phase="practice", prompt="x",
+                           instruction_pt="x", answer="y")
+
+    def test_lesson_validation_is_pure_domain_and_engine_reexports_it(self):
+        # Engine-1b: fonte única no domínio; o motor só re-exporta (strangler).
+        self.assertIs(engine.validate_board, lessons_domain.validate_board)
+        self.assertIs(engine.sanitize_board, lessons_domain.sanitize_board)
+        self.assertIs(engine._validate_activities, lessons_domain.validate_activities)
+        self.assertIs(engine._postprocess_activities, lessons_domain.postprocess_activities)
+        self.assertIs(engine._shuffle_tokens, lessons_domain.shuffle_tokens)
+
+        activities = engine._postprocess_activities(
+            engine._fallback_activities(THEORY, MODULE), MODULE["id"]
+        )
+        self.assertEqual(lessons_domain.validate_activities(activities, "en"), [])
+
+        broken = [dict(activity) for activity in activities]
+        broken[0]["kind"] = "translate"
+        errors = lessons_domain.validate_activities(broken, "en")
+        self.assertTrue(any("deve ser do tipo" in error for error in errors))
+
+        board = {
+            "title": THEORY["title"],
+            "explanation_pt": THEORY["explanation_pt"],
+            "common_pitfall_pt": THEORY["common_pitfall_pt"],
+            "examples": THEORY["examples"],
+            "activities": activities,
+        }
+        self.assertEqual(lessons_domain.validate_board(board, "en"), [])
+        self.assertEqual(lessons_domain.validate_theory(THEORY), [])
+
+        shuffled = lessons_domain.shuffle_tokens("I am a developer", 7)
+        self.assertEqual(sorted(shuffled), ["I", "a", "am", "developer"])
 
 
 if __name__ == "__main__":

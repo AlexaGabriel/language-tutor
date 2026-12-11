@@ -36,87 +36,48 @@ from app.database import (
     upsert_memory,
     get_curriculum,
 )
+from app.config import get_settings
 from app.dictionary import translate_offline, translate_argos, store_cache
+from app.platform.ai.client import default_client as _default_ollama_client
 
-# --- Contratos Pydantic ---
-class TutorResponse(BaseModel):
-    spoken_reply: str = Field(
-        description="A resposta natural do tutor NO IDIOMA ALVO adaptada estritamente ao nível CEFR do aluno. Responda primeiro ao que o aluno disse; só termine com uma pergunta se ela continuar naturalmente o tópico atual."
-    )
-    has_error: bool = Field(
-        description="True apenas se houver erro gramatical, de vocabulário ou portunhol relevante para o nível. False se a frase estiver natural."
-    )
-    corrected_sentence: str = Field(
-        description="A frase do aluno reescrita de forma natural NO IDIOMA ALVO (vazio se has_error for False)."
-    )
-    explanation_pt: str = Field(
-        description="Explicação curta e direta em PORTUGUÊS sobre o erro cometido (vazio se has_error for False)."
-    )
-    grammar_topic: str = Field(
-        description="Categoria curta do erro (ex: 'Present Perfect', 'Falso Cognato', 'Prepositions') ou 'None'."
-    )
+_ollama_client = _default_ollama_client()
+from app.shared.normalization import normalize_answer  # noqa: F401  (re-export legado)
+from app.modules.lessons.domain import (  # noqa: F401  (re-exports legados neles)
+    LESSON_ACTIVITY_PLAN,
+    activity_feedback,
+    evaluate_activity,
+    postprocess_activities as _postprocess_activities,
+    sanitize_board,
+    shuffle_tokens as _shuffle_tokens,
+    validate_activities as _validate_activities,
+    validate_board,
+    validate_theory as _validate_theory,
+)
+from app.modules.lessons.domain import (  # helpers puros usados na geração
+    clean_text as _clean_text,
+    extract_first_sentence as _extract_first_sentence,
+    is_suspicious_example as _is_suspicious_example,
+    looks_brazilian_portuguese as _looks_brazilian_portuguese,
+    looks_like_list_text as _looks_like_list_text,
+    looks_like_portuguese as _looks_like_portuguese,
+    looks_strongly_portuguese as _looks_strongly_portuguese,
+)
 
-class VocabularyItem(BaseModel):
-    term: str = Field(description="A palavra ou expressão exatamente como aparece no texto no idioma alvo.")
-    translation: str = Field(description="Tradução curta e direta para o português.")
-
-class ReadingExercise(BaseModel):
-    title: str
-    text: str
-    key_vocabulary: list[VocabularyItem] = Field(description="Lista de 3 expressões ou palavras-chave do texto.")
-    comprehension_question: str
-
-class TranslationResult(BaseModel):
-    translation: str = Field(description="Tradução curta e direta para o português.")
-
-class LessonExample(BaseModel):
-    target_sentence: str = Field(description="Frase de exemplo no idioma alvo.")
-    portuguese_translation: str = Field(description="Tradução natural para o português.")
-    usage_note: str = Field(description="Nota curta em português sobre quando ou como usar a frase.")
-
-ActivityKind = Literal["multiple_choice", "fill_blank", "reorder", "listen", "translate"]
-ActivityPhase = Literal["practice", "application", "review"]
-
-class LessonActivity(BaseModel):
-    kind: ActivityKind = Field(description="Tipo da atividade.")
-    phase: ActivityPhase = Field(description="Fase pedagógica da atividade.")
-    prompt: str = Field(description="Enunciado no idioma alvo. Para tradução, a frase em português.")
-    instruction_pt: str = Field(description="Instrução curta em português sobre o que fazer.")
-    options: list[str] = Field(default_factory=list, description="Opções (múltipla escolha) ou palavras embaralhadas (reordenar).")
-    answer: str = Field(description="Resposta canônica. Nunca é enviada ao cliente antes da correção.")
-    acceptable_answers: list[str] = Field(default_factory=list, description="Respostas alternativas aceitas.")
-    hint_pt: str = Field(description="Dica curta em português.")
-    explanation_pt: str = Field(description="Explicação curta em português da resposta correta.")
-    success_criteria: str = Field(default="", description="Critério objetivo de acerto.")
-    audio_text: str = Field(default="", description="Texto a ser sintetizado na atividade de escuta.")
-
-class LessonTheory(BaseModel):
-    title: str = Field(description="Título curto da aula no idioma alvo.")
-    explanation_pt: str = Field(description="Explicação didática em português, máximo 3 parágrafos curtos.")
-    examples: list[LessonExample] = Field(description="Exatamente 3 exemplos progressivos.")
-    common_pitfall_pt: str = Field(description="Erro típico de brasileiros nesse tópico, em português.")
-
-class LessonActivities(BaseModel):
-    activities: list[LessonActivity] = Field(description="Atividades na ordem solicitada.")
-    consolidation_prompt: str = Field(default="", description="Pergunta curta de reflexão no idioma alvo.")
-
-class LessonBoard(BaseModel):
-    title: str
-    explanation_pt: str
-    examples: list[LessonExample]
-    common_pitfall_pt: str
-    activities: list[LessonActivity]
-    consolidation_prompt: str = ""
-
-class MemoryItem(BaseModel):
-    category: str = Field(description="Categoria: fact, preference, goal, event ou topic.")
-    content: str = Field(description="Fato curto e objetivo sobre o aluno, em português.")
-    keywords: list[str] = Field(default_factory=list, description="2 a 6 palavras-chave para busca.")
-    importance: int = Field(default=1, description="Importância de 1 a 5.")
-
-class MemoryExtraction(BaseModel):
-    updated_summary: str = Field(description="Resumo narrativo atualizado, em inglês, com no máximo 60 palavras.")
-    items: list[MemoryItem] = Field(default_factory=list, description="Novos fatos ou fatos atualizados sobre o aluno.")
+# --- Contratos Pydantic (movidos para app.modules/*/schemas.py; re-exportados) ---
+from app.modules.chat.schemas import TutorResponse  # noqa: F401,E402
+from app.modules.dictionary.schemas import TranslationResult  # noqa: F401,E402
+from app.modules.lessons.schemas import (  # noqa: F401,E402
+    ActivityKind,
+    ActivityPhase,
+    LessonActivities,
+    LessonActivity,
+    LessonBoard,
+    LessonExample,
+    LessonJudgeResult,
+    LessonTheory,
+)
+from app.modules.memory.schemas import MemoryExtraction, MemoryItem  # noqa: F401,E402
+from app.modules.reading.schemas import ReadingExercise, VocabularyItem  # noqa: F401,E402
 
 # --- Configurações Pedagógicas e Cenários ---
 LEVEL_CONFIGS = {
@@ -155,11 +116,11 @@ LEVEL_CONFIGS = {
 LANGUAGES = {
     "en": {
         "name": "Inglês",
-        "voice_model": Path(__file__).resolve().parent.parent / "voices" / "en_US-lessac-medium.onnx",
+        "voice_model": get_settings().voices_dir / "en_US-lessac-medium.onnx",
     },
     "es": {
         "name": "Espanhol",
-        "voice_model": Path(__file__).resolve().parent.parent / "voices" / "es_ES-davefx-medium.onnx",
+        "voice_model": get_settings().voices_dir / "es_ES-davefx-medium.onnx",
     }
 }
 
@@ -223,54 +184,20 @@ SCENARIOS = {
     }
 }
 
-# --- Inicialização de Áudio (Whisper CUDA + Piper TTS, carregados sob demanda) ---
-device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
-compute_type = "float16" if device == "cuda" else "int8"
-whisper_model = None
-voices: dict = {}
+# --- Áudio: adaptadores em app.platform.audio (Whisper/Piper sob demanda) ---
+from app.platform.audio.adapters import PiperTextToSpeech, WhisperSpeechToText  # noqa: E402
 
-
-def _ensure_audio_models() -> None:
-    global whisper_model, voices
-    if whisper_model is None:
-        print(f"[Engine] Carregando Whisper ('small' em {device.upper()}) e Piper TTS...")
-        whisper_model = WhisperModel("small", device=device, compute_type=compute_type)
-    if not voices:
-        voices = {
-            "en": PiperVoice.load(str(LANGUAGES["en"]["voice_model"])),
-            "es": PiperVoice.load(str(LANGUAGES["es"]["voice_model"])),
-        }
+_stt = WhisperSpeechToText()
+_tts = PiperTextToSpeech()
 
 
 def synthesize_base64_wav(text: str, lang_code: str, level: str) -> str:
-    _ensure_audio_models()
-    voice = voices[lang_code]
     speed_scale = LEVEL_CONFIGS.get(level, LEVEL_CONFIGS["B1"])["speed_scale"]
-    syn_config = SynthesisConfig(length_scale=speed_scale)
+    return _tts.synthesize(text, lang_code, speed_scale)
 
-    chunks = list(voice.synthesize(text, syn_config=syn_config))
-    if not chunks:
-        return ""
-
-    sample_rate = chunks[0].sample_rate
-    audio_data = np.concatenate([chunk.audio_int16_array for chunk in chunks])
-
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sample_rate)
-        wf.writeframes(audio_data.tobytes())
-
-    return base64.b64encode(buf.getvalue()).decode("utf-8")
 
 def transcribe_audio_file(file_path: str, lang_code: str) -> str:
-    _ensure_audio_models()
-    with wave.open(file_path, "rb") as wf:
-        frames = wf.readframes(wf.getnframes())
-        audio_np = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
-    segments, _ = whisper_model.transcribe(audio_np, language=lang_code, beam_size=5)
-    return " ".join([seg.text for seg in segments]).strip()
+    return _stt.transcribe(file_path, lang_code)
 
 # --- Memória de longo prazo ---
 def build_memory_context(lang_code: str, query: str, limit: int = 6) -> str:
@@ -281,28 +208,7 @@ def build_memory_context(lang_code: str, query: str, limit: int = 6) -> str:
     return "Relevant long-term memory about the student:\n" + "\n".join(lines)
 
 def _ollama_json(messages: list[dict], schema: dict, temperature: float) -> dict:
-    last_error = None
-    current_messages = list(messages)
-    for _ in range(2):
-        response = ollama.chat(
-            model="meu-tutor",
-            messages=current_messages,
-            format=schema,
-            think=False,
-            options={"temperature": temperature},
-        )
-        try:
-            return json.loads(response.message.content)
-        except (TypeError, ValueError) as error:
-            last_error = error
-            current_messages = current_messages + [
-                {"role": "assistant", "content": response.message.content},
-                {
-                    "role": "user",
-                    "content": "Your previous output was invalid JSON. Return ONLY valid JSON matching the schema.",
-                },
-            ]
-    raise ValueError("O modelo não retornou um JSON válido.") from last_error
+    return _ollama_client.chat_json(messages, schema, temperature)
 
 def extract_and_store_memories(lang_code: str, recent_messages: list[dict], source: str = "chat"):
     if not recent_messages:
@@ -450,114 +356,7 @@ def generate_tutor_turn(lang_code: str, level: str, history: list[dict], user_te
     return TutorResponse.model_validate(data)
 
 # --- Modo Professor ---
-LESSON_ACTIVITY_PLAN = [
-    ("multiple_choice", "practice"),
-    ("fill_blank", "practice"),
-    ("multiple_choice", "practice"),
-    ("reorder", "application"),
-    ("translate", "application"),
-    ("listen", "application"),
-    ("fill_blank", "review"),
-]
-
-
-def normalize_answer(value: str) -> str:
-    text = unicodedata.normalize("NFKD", str(value or "").replace("ñ", "\ue000").replace("Ñ", "\ue000"))
-    text = "".join(ch for ch in text if not unicodedata.combining(ch))
-    text = text.replace("\ue000", "ñ")
-    text = text.lower()
-    text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
-
-
-def _clean_text(value: str) -> str:
-    text = str(value or "").replace("|", " ")
-    text = re.sub(r"\s+", " ", text).strip()
-    while len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
-        text = text[1:-1].strip()
-    return text
-
-
-def _looks_like_list_text(value: str) -> bool:
-    text = str(value or "")
-    return bool(re.search(r"['\"]\s*,\s*['\"]", text))
-
-
-def _extract_first_sentence(value: str) -> str:
-    text = str(value or "")
-    if not _looks_like_list_text(text):
-        return _clean_text(text)
-    for pattern in (r'"([^"]{2,})"', r"'([^']{2,})'"):
-        matches = re.findall(pattern, text)
-        if matches:
-            return _clean_text(matches[0])
-    return _clean_text(re.sub(r"['\"]", " ", text))
-
-
-PORTUGUESE_MARKERS = {
-    "de", "que", "um", "uma", "para", "com", "voce", "nao", "eu", "meu",
-    "minha", "estou", "sou", "gosto", "hoje", "muito", "obrigado", "obrigada",
-    "ola", "prazer", "como", "esta", "isso", "aqui", "tambem", "mas", "por",
-    "tudo", "bem", "bom", "dia", "noite", "tarde", "onde", "quando", "porque",
-    "sim", "nome", "chamo", "gosta", "poderia", "favor",
-    "ela", "ele", "eles", "elas", "desde", "ja", "tem", "foi", "era", "seu", "sua",
-}
-
-
-STRONG_PORTUGUESE_MARKERS = {
-    "voce", "nao", "obrigado", "obrigada", "ola", "estou", "sou", "gosto",
-    "minha", "meu", "chamo", "gosta", "poderia", "favor", "tambem", "aqui",
-    "isso", "esta", "muito",
-}
-
-
-def _looks_like_portuguese(value: str) -> bool:
-    text = str(value or "")
-    if re.search(r"[ãçõáéíóúâêôà]", text.lower()):
-        return True
-    words = set(normalize_answer(text).split())
-    return len(words & PORTUGUESE_MARKERS) >= 1
-
-
-def _looks_strongly_portuguese(value: str) -> bool:
-    text = str(value or "")
-    if re.search(r"[ãçõáéíóúâêôà]", text.lower()):
-        return True
-    words = set(normalize_answer(text).split())
-    return len(words & STRONG_PORTUGUESE_MARKERS) >= 1
-
-
-BRAZILIAN_PORTUGUESE_MARKERS = {
-    "voce", "nao", "obrigado", "obrigada", "ola", "estou", "sou", "gosto",
-    "gosta", "chamo", "isso", "muito", "tambem", "poderia",
-}
-
-
-def _looks_brazilian_portuguese(value: str) -> bool:
-    text = str(value or "")
-    if re.search(r"[ãõç]", text.lower()):
-        return True
-    words = set(normalize_answer(text).split())
-    return len(words & BRAZILIAN_PORTUGUESE_MARKERS) >= 1
-
-
-def _is_suspicious_example(example: dict) -> bool:
-    if not isinstance(example, dict):
-        return True
-    target = str(example.get("target_sentence", "")).strip()
-    translation = str(example.get("portuguese_translation", "")).strip()
-    if not target or not translation:
-        return True
-    if _looks_like_list_text(target) or _looks_like_list_text(translation):
-        return True
-    if '"' in target or "'" in target or "|" in target:
-        return True
-    if len(re.findall(r"[.!?](?:\s|$)", target)) > 1:
-        return True
-    if re.search(r"cognato|erro t[ií]pico|dica", translation, re.I):
-        return True
-    return False
+# LESSON_ACTIVITY_PLAN e helpers puros vivem em app.modules.lessons.domain.
 
 
 def _select_valid_examples(theory: dict, module: dict) -> list[dict]:
@@ -751,41 +550,10 @@ def _repair_theory(data: dict, module: dict) -> dict:
     }
 
 
-def _shuffle_tokens(sentence: str, seed: int) -> list[str]:
-    tokens = [token for token in str(sentence or "").split() if token]
-    if len(tokens) < 2:
-        return tokens
-    original = list(tokens)
-    rng = random.Random(seed)
-    for _ in range(8):
-        rng.shuffle(tokens)
-        if tokens != original:
-            break
-    return tokens
+# _shuffle_tokens vive em app.modules.lessons.domain (re-export no topo).
 
 
-def evaluate_activity(activity: dict, user_answer: str) -> bool:
-    kind = activity.get("kind")
-    expected = activity.get("answer", "")
-    answer_norm = normalize_answer(user_answer)
-    if kind == "reorder":
-        return answer_norm.split() == normalize_answer(expected).split()
-    if kind == "multiple_choice":
-        return answer_norm == normalize_answer(expected)
-    accepted = [expected] + list(activity.get("acceptable_answers") or [])
-    return any(answer_norm == normalize_answer(item) for item in accepted if str(item).strip())
-
-
-def activity_feedback(lang_code: str, correct: bool, answer: str) -> str:
-    if lang_code == "en":
-        return "Correct! Well done." if correct else f"Not quite. The correct answer is: {answer}"
-    return "¡Correcto! Muy bien." if correct else f"Casi. La respuesta correcta es: {answer}"
-
-
-class LessonJudgeResult(BaseModel):
-    equivalent: bool = False
-    corrected_sentence: str = ""
-    explanation_pt: str = ""
+# activity_feedback/evaluate_activity vivem em app.modules.lessons.domain (re-export no topo).
 
 
 def judge_lesson_answer(activity: dict, user_answer: str, lang_code: str, level: str) -> LessonJudgeResult:
@@ -817,187 +585,8 @@ Rules:
     return LessonJudgeResult.model_validate(data)
 
 
-def sanitize_board(board: dict) -> dict:
-    if not isinstance(board, dict):
-        return {}
-    activities = []
-    for index, activity in enumerate(board.get("activities") or []):
-        if not isinstance(activity, dict):
-            continue
-        activities.append({
-            "index": index,
-            "kind": activity.get("kind", ""),
-            "phase": activity.get("phase", "practice"),
-            "prompt": activity.get("prompt", ""),
-            "instruction_pt": activity.get("instruction_pt", ""),
-            "options": activity.get("options") or [],
-            "hint_pt": activity.get("hint_pt", ""),
-            "success_criteria": activity.get("success_criteria", ""),
-            "has_audio": bool(activity.get("audio_text") or activity.get("answer")),
-        })
-    return {
-        "title": board.get("title", ""),
-        "explanation_pt": board.get("explanation_pt", ""),
-        "examples": board.get("examples") or [],
-        "common_pitfall_pt": board.get("common_pitfall_pt", ""),
-        "consolidation_prompt": board.get("consolidation_prompt", ""),
-        "source": board.get("source", ""),
-        "activities": activities,
-    }
-
-
-def _validate_activities(activities: list, language: str | None = None) -> list[str]:
-    errors = []
-    if not isinstance(activities, list) or len(activities) != len(LESSON_ACTIVITY_PLAN):
-        return [f"gere exatamente {len(LESSON_ACTIVITY_PLAN)} atividades, na ordem pedida"]
-    for index, ((kind, phase), activity) in enumerate(zip(LESSON_ACTIVITY_PLAN, activities)):
-        if not isinstance(activity, dict):
-            errors.append(f"atividade {index + 1} inválida")
-            continue
-        if activity.get("kind") != kind:
-            errors.append(f"atividade {index + 1} deve ser do tipo {kind}")
-        if activity.get("phase") != phase:
-            errors.append(f"atividade {index + 1} deve estar na fase {phase}")
-        if not str(activity.get("prompt", "")).strip():
-            errors.append(f"atividade {index + 1}: prompt vazio")
-        if not str(activity.get("answer", "")).strip():
-            errors.append(f"atividade {index + 1}: answer vazio")
-        if _looks_like_list_text(activity.get("prompt", "")) or _looks_like_list_text(
-            activity.get("answer", "")
-        ):
-            errors.append(f"atividade {index + 1}: campo contém lista de frases em vez de uma frase")
-        prompt_text = str(activity.get("prompt", ""))
-        answer_text = str(activity.get("answer", ""))
-        if kind == "fill_blank":
-            if not re.search(r"_{3,}", prompt_text):
-                errors.append(f"atividade {index + 1}: completar precisa de lacuna com ___")
-            if len(answer_text.split()) > 3:
-                errors.append(f"atividade {index + 1}: resposta de completar longa demais")
-        if kind == "reorder":
-            if (
-                normalize_answer(prompt_text) == normalize_answer(answer_text)
-                or normalize_answer(answer_text) in normalize_answer(prompt_text)
-            ):
-                errors.append(f"atividade {index + 1}: reordenar não pode entregar a frase pronta")
-        if kind == "listen":
-            if normalize_answer(answer_text) and normalize_answer(answer_text) in normalize_answer(prompt_text):
-                errors.append(f"atividade {index + 1}: escuta não pode entregar o texto do áudio")
-        if kind == "translate":
-            if not _looks_like_portuguese(prompt_text):
-                errors.append(f"atividade {index + 1}: tradução precisa de frase em português")
-            if language == "en" and _looks_strongly_portuguese(answer_text):
-                errors.append(f"atividade {index + 1}: resposta da tradução deve estar em inglês")
-            if language == "es" and _looks_brazilian_portuguese(answer_text):
-                errors.append(f"atividade {index + 1}: resposta da tradução deve estar em espanhol")
-        if kind == "multiple_choice":
-            options = [str(o).strip() for o in (activity.get("options") or []) if str(o).strip()]
-            if any(_looks_like_list_text(option) for option in options):
-                errors.append(f"atividade {index + 1}: opção contém lista de frases")
-            if len(options) < 2:
-                errors.append(f"atividade {index + 1}: múltipla escolha precisa de 2+ opções")
-            elif normalize_answer(activity.get("answer", "")) not in {normalize_answer(o) for o in options}:
-                errors.append(f"atividade {index + 1}: a resposta correta não está entre as opções")
-        if kind == "reorder" and not str(activity.get("answer", "")).strip():
-            errors.append(f"atividade {index + 1}: reorder sem frase resposta")
-        if kind == "listen" and not str(activity.get("audio_text") or activity.get("answer") or "").strip():
-            errors.append(f"atividade {index + 1}: listen sem áudio")
-        if kind == "listen" and _looks_like_list_text(activity.get("audio_text", "")):
-            errors.append(f"atividade {index + 1}: áudio contém lista de frases")
-    return errors
-
-
-def _postprocess_activities(activities: list, module_id: int) -> list[dict]:
-    cleaned = []
-    for index, activity in enumerate(activities or []):
-        if not isinstance(activity, dict):
-            cleaned.append(activity)
-            continue
-        item = {
-            "kind": activity.get("kind", ""),
-            "phase": activity.get("phase", "practice"),
-            "prompt": _clean_text(activity.get("prompt", "")),
-            "instruction_pt": _clean_text(activity.get("instruction_pt", "")),
-            "options": [_clean_text(o) for o in (activity.get("options") or []) if _clean_text(o)],
-            "answer": _clean_text(activity.get("answer", "")),
-            "acceptable_answers": [_clean_text(o) for o in (activity.get("acceptable_answers") or []) if _clean_text(o)],
-            "hint_pt": _clean_text(activity.get("hint_pt", "")),
-            "explanation_pt": _clean_text(activity.get("explanation_pt", "")),
-            "success_criteria": _clean_text(activity.get("success_criteria", "")),
-            "audio_text": _clean_text(activity.get("audio_text", "")),
-        }
-        kind = item["kind"]
-        if kind == "reorder":
-            item["options"] = _shuffle_tokens(item["answer"], module_id * 100 + index)
-        elif kind == "multiple_choice":
-            seen = set()
-            deduped = []
-            for option in item["options"]:
-                key = normalize_answer(option)
-                if key and key not in seen:
-                    seen.add(key)
-                    deduped.append(option)
-            if item["answer"] and normalize_answer(item["answer"]) not in seen:
-                deduped.append(item["answer"])
-            if len(deduped) < 2:
-                deduped.append("—")
-            if len(deduped) >= 2:
-                random.Random(module_id * 1000 + index * 37 + len(item["answer"])).shuffle(deduped)
-            item["options"] = deduped
-        elif kind == "listen":
-            if not item["audio_text"]:
-                item["audio_text"] = item["answer"]
-            elif not item["answer"]:
-                item["answer"] = item["audio_text"]
-            elif len(normalize_answer(item["audio_text"])) < len(normalize_answer(item["answer"])):
-                item["audio_text"] = item["answer"]
-            else:
-                item["answer"] = item["audio_text"]
-        cleaned.append(item)
-    return cleaned
-
-
-def validate_board(board: dict, language: str | None = None) -> list[str]:
-    if not isinstance(board, dict):
-        return ["board inválido"]
-    errors = []
-    if not str(board.get("title", "")).strip():
-        errors.append("title vazio")
-    if not str(board.get("explanation_pt", "")).strip():
-        errors.append("explanation_pt vazio")
-    if not str(board.get("common_pitfall_pt", "")).strip():
-        errors.append("common_pitfall_pt vazio")
-    if len(board.get("examples") or []) != 3:
-        errors.append("examples deve ter exatamente 3 itens")
-    errors.extend(_validate_activities(board.get("activities") or [], language))
-    return errors
-
-
-def _validate_theory(data: dict) -> list[str]:
-    errors = []
-    if not str(data.get("title", "")).strip():
-        errors.append("title vazio")
-    if not str(data.get("explanation_pt", "")).strip():
-        errors.append("explanation_pt vazio")
-    if not str(data.get("common_pitfall_pt", "")).strip():
-        errors.append("common_pitfall_pt vazio")
-    if _looks_like_list_text(data.get("title", "")):
-        errors.append("title contém lista de frases")
-    examples = data.get("examples") or []
-    if len(examples) != 3:
-        errors.append("examples deve ter exatamente 3 itens")
-    for index, example in enumerate(examples):
-        if not isinstance(example, dict):
-            errors.append(f"exemplo {index + 1} inválido")
-            continue
-        if not str(example.get("target_sentence", "")).strip():
-            errors.append(f"exemplo {index + 1}: target_sentence vazio")
-        if not str(example.get("portuguese_translation", "")).strip():
-            errors.append(f"exemplo {index + 1}: portuguese_translation vazio")
-        if _looks_like_list_text(example.get("target_sentence", "")) or _looks_like_list_text(
-            example.get("portuguese_translation", "")
-        ):
-            errors.append(f"exemplo {index + 1}: contém lista de frases em vez de uma frase")
-    return errors
+# sanitize_board/_validate_activities/_postprocess_activities/validate_board/_validate_theory
+# vivem em app.modules.lessons.domain (re-exportados no topo, nomes legados preservados).
 
 
 def _generate_with_validation(messages: list[dict], schema: dict, temperature: float, validator, max_attempts: int = 3) -> dict:
