@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>meu-tutor — Tutor de idiomas com IA local</title>
+  <meta
+    name="description"
+    content="Tutor de idiomas pessoal com IA 100% local: conversa com correção, voz, leitura guiada, flashcards e revisão espaçada."
+  />
+  <meta name="theme-color" content="#01212D" />
+  <meta property="og:title" content="meu-tutor — Tutor de idiomas com IA local" />
+  <meta
+    property="og:description"
+    content="Converse, ouça e escreva em inglês ou espanhol com um tutor de IA que roda inteiramente na sua máquina."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+
+  <link
+    rel="preload"
+    href="/static/fonts/fraunces-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="/static/fonts/plus-jakarta-sans-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="/static/fonts/jetbrains-mono-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
+  <script src="/static/app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">mt</div>
+      <div>
+        <h1 class="brand-title">meu-tutor</h1>
+        <p class="brand-subtitle">tutor de idiomas com IA local</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="field">
+        <span class="field-label">Idioma</span>
+        <select id="langSelect">
+          <option value="en">Inglês</option>
+          <option value="es">Espanhol</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Nível</span>
+        <select id="levelSelect">
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Cenário</span>
+        <select id="scenarioSelect">
+          <option value="daily">Cotidiano &amp; Viagens</option>
+          <option value="tech">Carreira &amp; Tech</option>
+          <option value="debate">Cultura &amp; Atualidades</option>
+        </select>
+      </label>
+
+      <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">Novo papo</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Seções do tutor">
+    <button
+      type="button"
+      id="tab-chat"
+      class="tab is-active"
+      data-tab="chat"
+      role="tab"
+      aria-selected="true"
+      aria-controls="view-chat"
+    >
+      Conversa
+    </button>
+    <button
+      type="button"
+      id="tab-lesson"
+      class="tab"
+      data-tab="lesson"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-lesson"
+    >
+      Aula
+    </button>
+    <button
+      type="button"
+      id="tab-read"
+      class="tab"
+      data-tab="read"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-read"
+    >
+      Leitura
+    </button>
+    <button
+      type="button"
+      id="tab-flashcards"
+      class="tab"
+      data-tab="flashcards"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-flashcards"
+    >
+      Flashcards
+    </button>
+    <button
+      type="button"
+      id="tab-review"
+      class="tab"
+      data-tab="review"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-review"
+    >
+      Revisão
+    </button>
+    <button
+      type="button"
+      id="tab-stats"
+      class="tab"
+      data-tab="stats"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-stats"
+    >
+      Progresso
+    </button>
+  </nav>
+
+  <main class="workspace">
+    <!-- Conversa -->
+    <section id="view-chat" class="view is-active" role="tabpanel" aria-labelledby="tab-chat">
+      <div class="chat-shell">
+        <div class="chat-meta">
+          <span class="mono-tag" id="chatScenarioTag">DAILY</span>
+          <span class="chat-meta-hint" id="chatLevelHint">Nível B1</span>
+        </div>
+        <div id="chatBox" class="chat-box" aria-live="polite"></div>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <button
+          type="button"
+          id="micBtn"
+          class="mic-btn"
+          aria-pressed="false"
+          aria-label="Gravar mensagem de voz"
+        >
+          <span class="rec-dot" aria-hidden="true"></span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="2" width="6" height="12" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" />
+          </svg>
+          <span id="micLabel">Falar</span>
+        </button>
+
+        <input
+          id="textInput"
+          class="text-input"
+          type="text"
+          placeholder="Escreva no idioma alvo ou use o microfone..."
+        />
+        <button type="submit" id="sendBtn" class="btn btn-primary">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Modo Professor -->
+    <section id="view-lesson" class="view" role="tabpanel" aria-labelledby="tab-lesson" hidden>
+      <div class="panel panel-head lesson-head">
+        <div>
+          <h2 class="panel-title">Trilha adaptativa</h2>
+          <p class="panel-subtitle">
+            Aulas guiadas do A1 ao C1, com teoria, prática e missões de checkpoint.
+          </p>
+        </div>
+        <div class="lesson-meta">
+          <span id="lessonLevelTag" class="pill">Nível B1</span>
+          <span id="lessonXp" class="mono-tag">0 XP</span>
+        </div>
+      </div>
+
+      <div id="curriculumPath" class="curriculum-path"></div>
+
+      <div id="lessonStage" class="lesson-stage" hidden>
+        <article id="lessonBoard" class="lesson-board"></article>
+        <section id="lessonActivity" class="lesson-activity" aria-live="polite" hidden></section>
+        <section id="lessonReview" class="lesson-review" hidden></section>
+      </div>
+    </section>
+
+    <!-- Leitura -->
+    <section id="view-read" class="view" role="tabpanel" aria-labelledby="tab-read" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Leitura guiada</h2>
+            <p class="panel-subtitle">
+              Gere um texto no seu nível, ouça a pronúncia e responda à pergunta de compreensão.
+            </p>
+          </div>
+        </div>
+
+        <form id="readingForm" class="inline-form">
+          <input
+            id="readTopic"
+            class="text-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Tema (ex: viagem a Madrid, entrevista tech, cinema) ou deixe vazio..."
+          />
+          <button type="submit" id="btnGenRead" class="btn btn-primary">Gerar texto</button>
+        </form>
+      </div>
+
+      <div id="readingResult" class="reading-result" hidden></div>
+    </section>
+
+    <!-- Flashcards -->
+    <section
+      id="view-flashcards"
+      class="view"
+      role="tabpanel"
+      aria-labelledby="tab-flashcards"
+      hidden
+    >
+      <div class="panel panel-head">
+        <div>
+          <h2 class="panel-title">Meus flashcards</h2>
+          <p class="panel-subtitle">
+            Clique no card para revelar a tradução ou inicie uma sessão de treino focada.
+          </p>
+        </div>
+        <div class="flashcard-head-tools">
+          <span id="dueCount" class="pill pill-due">0 para revisar</span>
+          <span id="cardsCount" class="pill">0 cards</span>
+        </div>
+      </div>
+
+      <div class="study-controls">
+        <label class="study-mode-label" for="studyMode">Modo de treino</label>
+        <select id="studyMode">
+          <option value="term">Termo → tradução</option>
+          <option value="translation">Tradução → termo</option>
+          <option value="audio">Ouvir → termo</option>
+        </select>
+        <button type="button" id="startStudyBtn" class="btn btn-primary">Treinar agora</button>
+      </div>
+
+      <div id="studyStage" class="study-stage" hidden></div>
+
+      <div id="flashcardsGrid" class="card-grid mt-16"></div>
+    </section>
+
+    <!-- Revisão -->
+    <section id="view-review" class="view" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <div class="panel panel-head mb-16">
+        <div>
+          <h2 class="panel-title">Revisão de erros</h2>
+          <p class="panel-subtitle">
+            Seus erros mais recentes aparecem aqui. Ouça a versão correta e marque como revisado.
+          </p>
+        </div>
+      </div>
+
+      <div id="reviewList" class="stack"></div>
+    </section>
+
+    <!-- Progresso -->
+    <section id="view-stats" class="view" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <div class="panel panel-head mb-16">
+        <div>
+          <h2 class="panel-title">Seu progresso</h2>
+          <p class="panel-subtitle">
+            Um retrato dos erros registrados, revisões feitas e temas que mais pedem atenção.
+          </p>
+        </div>
+      </div>
+
+      <div id="statsGrid" class="card-grid card-grid-2"></div>
+
+      <div class="panel panel-head mt-16 memory-head">
+        <div>
+          <h2 class="panel-title">Memória do tutor</h2>
+          <p class="panel-subtitle">
+            O que ele lembra das conversas e aulas. Tudo fica local no seu banco.
+          </p>
+        </div>
+        <div class="memory-actions">
+          <button type="button" id="refreshMemoryBtn" class="btn btn-sm btn-ghost">Atualizar</button>
+          <button type="button" id="clearMemoryBtn" class="btn btn-sm btn-ghost danger-text">Limpar</button>
+        </div>
+      </div>
+      <div id="memoryPanel" class="memory-panel"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">100% local</span>
+    <span>Seus dados ficam em <code>study_logs.db</code> na sua máquina.</span>
+  </footer>
+
+  <!-- Dock de áudio (TTS) -->
+  <div id="audioDock" class="audio-dock" hidden>
+    <div class="eq" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="audio-dock-info">
+      <span class="audio-dock-label" id="audioLabel">Resposta do tutor</span>
+      <span class="audio-dock-sub" id="audioRateLabel">velocidade 1x</span>
+    </div>
+    <button type="button" id="rateBtn" class="dock-btn">1x</button>
+    <button type="button" id="stopAudioBtn" class="dock-btn">Parar</button>
+  </div>
+
+  <!-- Popover de tradução por seleção -->
+  <div id="selectionPopover" class="selection-popover" hidden>
+    <div class="selection-popover-head">
+      <span class="mono-tag">Tradução</span>
+      <button type="button" class="icon-btn" data-action="close-selection" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <p id="selectionTerm" class="selection-term"></p>
+    <label class="selection-label" for="selectionTranslation">Tradução</label>
+    <input
+      id="selectionTranslation"
+      class="text-input selection-input"
+      type="text"
+      autocomplete="off"
+      placeholder="Tradução em português..."
+    />
+    <div class="selection-actions">
+      <button type="button" class="btn btn-sm btn-ghost" data-action="speak-selection">Ouvir</button>
+      <button type="button" class="btn btn-sm btn-primary" data-action="save-selection">Salvar card</button>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="assertive" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="empty-state" style="margin: 24px;">
+      <strong>JavaScript necessário</strong>
+      <span>Ative o JavaScript para usar o meu-tutor.</span>
+    </div>
+  </noscript>
+</body>
+</html>

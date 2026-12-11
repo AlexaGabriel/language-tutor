@@ -1,0 +1,46 @@
+$ErrorActionPreference = "Stop"
+
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$python = Join-Path $root "venv\Scripts\python.exe"
+$port = if ($env:PORT) { $env:PORT } else { "8010" }
+
+Write-Host ""
+Write-Host "  meu-tutor" -ForegroundColor Cyan
+Write-Host "  Tutor de idiomas com IA local" -ForegroundColor DarkGray
+Write-Host ""
+
+if (-not (Test-Path $python)) {
+    Write-Host "Ambiente virtual nao encontrado em 'venv'." -ForegroundColor Red
+    Write-Host "Crie com: python -m venv venv" -ForegroundColor Yellow
+    Write-Host "Depois:  .\venv\Scripts\python.exe -m pip install -r requirements.txt" -ForegroundColor Yellow
+    exit 1
+}
+
+if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
+    Write-Host "Aviso: Ollama nao encontrado no PATH." -ForegroundColor Yellow
+    Write-Host "Instale em https://ollama.com e rode: ollama create meu-tutor -f Modelfile" -ForegroundColor Yellow
+} else {
+    $models = ollama list 2>$null
+    if ($models -notmatch "meu-tutor") {
+        Write-Host "Aviso: o modelo 'meu-tutor' nao foi encontrado no Ollama." -ForegroundColor Yellow
+        Write-Host "Rode: ollama create meu-tutor -f Modelfile" -ForegroundColor Yellow
+    }
+}
+
+$missingVoices = @()
+foreach ($voice in @("voices\en_US-lessac-medium.onnx", "voices\es_ES-davefx-medium.onnx")) {
+    if (-not (Test-Path (Join-Path $root $voice))) {
+        $missingVoices += $voice
+    }
+}
+if ($missingVoices.Count -gt 0) {
+    Write-Host "Aviso: vozes Piper ausentes:" -ForegroundColor Yellow
+    $missingVoices | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
+    Write-Host "Veja a secao 'Vozes' no README para baixar." -ForegroundColor Yellow
+}
+
+Write-Host "Iniciando servidor em http://127.0.0.1:$port" -ForegroundColor Green
+Write-Host "Pressione Ctrl+C para parar." -ForegroundColor DarkGray
+Write-Host ""
+
+& $python -m uvicorn app.main:app --reload --host 127.0.0.1 --port $port

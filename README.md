@@ -1,0 +1,290 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="meu-tutor — tutor de idiomas com IA local" width="100%">
+</p>
+
+<h1 align="center">meu-tutor</h1>
+
+<p align="center">
+  Um tutor de idiomas pessoal que roda <strong>100% na sua máquina</strong>: conversa por texto ou voz,
+  correções em tempo real, trilha adaptativa com modo professor, leitura guiada, flashcards e revisão espaçada.
+</p>
+
+<p align="center">
+  <a href="README.en.md">English</a> ·
+  <a href="docs/GUIA_DE_USO.md">Guia de uso</a> ·
+  <a href="#-api">API</a>
+</p>
+
+<p align="center">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-01212D?style=flat-square&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.165-01212D?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-local-01212D?style=flat-square">
+  <img alt="Whisper" src="https://img.shields.io/badge/Whisper-STT-4BB2DC?style=flat-square">
+  <img alt="Piper" src="https://img.shields.io/badge/Piper-TTS-4BB2DC?style=flat-square">
+  <img alt="Licença MIT" src="https://img.shields.io/badge/Licen%C3%A7a-MIT-EF420D?style=flat-square">
+</p>
+
+---
+
+## Sobre o projeto
+
+O **meu-tutor** é uma aplicação de estudo de idiomas construída em volta de um modelo de linguagem local.
+Em vez de enviar suas conversas para uma API na nuvem, tudo acontece na sua máquina: o modelo responde,
+o Whisper transcreve sua voz, o Piper gera o áudio e o SQLite guarda seu progresso.
+
+A interface foi desenhada com uma estética **Tactile Editorial & Zine**: papel, tipografia editorial,
+bordas sólidas e sombras deslocadas. Sem gradientes neon, sem glassmorphism, sem distração.
+
+> A ideia é simples: um caderno de estudos que conversa com você.
+
+## Funcionalidades
+
+| Recurso | O que faz |
+| --- | --- |
+| **Conversa com correção** | O tutor responde no idioma alvo, adapta o vocabulário ao seu nível CEFR e corrige erros com explicação em português. |
+| **Modo Professor** | Trilha adaptativa A1–C1 com 40 módulos base por idioma, organizados em unidades e temas gerais, com aulas guiadas, diálogos, checkpoints, missões e reforço automático. |
+| **Voz de ida e volta** | Fale pelo microfone (Whisper/faster-whisper) e ouça as respostas (Piper TTS), com velocidade ajustável. |
+| **Leitura guiada** | Gera textos no seu nível sobre qualquer tema, com vocabulário-chave e pergunta de compreensão. |
+| **Flashcards** | Salve expressões da leitura, ouça a pronúncia e avalie seu domínio com Errei / Difícil / Dominei. |
+| **Tradução por seleção** | Selecione texto na conversa, leitura ou aula para traduzir, ouvir e salvar como card. |
+| **Vídeos com contexto** | Cada aula sugere links externos curados por nível/tema e uma busca no YouTube sobre o assunto. |
+| **Revisão de erros** | Todos os erros viram itens de revisão com a versão corrigida e a explicação. |
+| **Progresso** | XP, módulos concluídos, erros, revisões, tópicos de atenção e módulo atual. |
+| **Memória estruturada** | Fatos, preferências, objetivos e resumo narrativo ficam visíveis na aba Progresso e podem ser editados. |
+| **Cenários** | Cotidiano & Viagens, Carreira & Tech e Cultura & Atualidades. |
+| **100% local** | Sem chave de API, sem telemetria e sem enviar seus dados para fora. |
+
+## Stack
+
+- **Backend:** FastAPI + Uvicorn + SQLite
+- **LLM:** [Ollama](https://ollama.com) com o modelo `meu-tutor` (Qwen 4B, quantizado Q4)
+- **Fala:** faster-whisper (transcrição) e Piper (síntese)
+- **Front-end:** HTML, CSS e JavaScript puro, sem framework e com fontes self-hosted
+- **Tipografia:** Fraunces, Plus Jakarta Sans e JetBrains Mono
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  B["Navegador<br/>HTML + CSS + JS"] -->|HTTP / JSON| F["FastAPI<br/>app/main.py"]
+  F --> D[("SQLite<br/>study_logs.db")]
+  F --> O["Ollama<br/>modelo meu-tutor"]
+  F --> W["Whisper<br/>faster-whisper"]
+  F --> P["Piper<br/>TTS"]
+  W -->|texto transcrito| F
+  P -->|áudio base64| F
+  O -->|JSON estruturado| F
+```
+
+O front-end chama a API, que monta o prompt com nível, cenário, erros recorrentes, memória do aluno e
+contexto da trilha. A resposta do modelo é validada com Pydantic antes de ser salva e devolvida à
+interface. O currículo, as aulas, a memória estruturada e o XP ficam no mesmo SQLite local.
+
+## Demonstração
+
+<p align="center">
+  <img src="docs/screenshots/chat.png" alt="Aba Conversa do meu-tutor" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/lesson.png" alt="Aba Aula com trilha adaptativa" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/flashcards.png" alt="Aba Flashcards" width="49%">
+  <img src="docs/screenshots/review.png" alt="Aba Revisão de erros" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/stats.png" alt="Aba Progresso com memória do tutor" width="49%">
+  <img src="docs/screenshots/mobile.png" alt="Layout responsivo no celular" width="49%">
+</p>
+
+Prints reais da interface nas abas **Conversa**, **Aula**, **Flashcards**, **Revisão** e **Progresso**,
+além do layout responsivo. O mockup `docs/screenshots/chat.svg` continua disponível como alternativa leve.
+
+## Como rodar
+
+### Pré-requisitos
+
+- Python **3.12+**
+- [Ollama](https://ollama.com) instalado e em execução
+- GPU NVIDIA com CUDA 12 (opcional; sem GPU a aplicação roda em CPU, mais devagar)
+- Cerca de 3 GB livres para o modelo + ~500 MB para o Whisper `small`
+- Navegador moderno com permissão de microfone (Chrome ou Edge recomendados)
+
+### 1. Clone e crie o ambiente
+
+```powershell
+git clone <url-do-seu-repositorio>
+cd language-tutor
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+No Linux/macOS, ative o ambiente com:
+
+```bash
+source venv/bin/activate
+```
+
+### 2. Prepare o modelo local
+
+Coloque o arquivo `Qwen3.5-4B.Q4_K_M.gguf` na raiz do projeto. O `Modelfile` aponta para esse caminho:
+
+```text
+FROM ./Qwen3.5-4B.Q4_K_M.gguf
+```
+
+Crie o modelo no Ollama:
+
+```powershell
+ollama create meu-tutor -f Modelfile
+ollama list
+```
+
+> O arquivo GGUF não é versionado por causa do tamanho. Se o seu arquivo tiver outro nome,
+> ajuste a linha `FROM` do `Modelfile` antes de criar o modelo.
+
+### 3. Baixe as vozes do Piper
+
+Com o ambiente virtual ativo:
+
+```powershell
+.\venv\Scripts\python.exe -m piper.download_voices en_US-lessac-medium es_ES-davefx-medium --download-dir voices
+```
+
+Ou baixe manualmente do repositório [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices):
+
+- `voices/en_US-lessac-medium.onnx` e `voices/en_US-lessac-medium.onnx.json`
+- `voices/es_ES-davefx-medium.onnx` e `voices/es_ES-davefx-medium.onnx.json`
+
+Os arquivos esperados pela aplicação são exatamente esses nomes.
+
+### 4. Inicie o servidor
+
+```powershell
+.\run.ps1
+```
+
+Ou manualmente:
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
+```
+
+Abra [http://127.0.0.1:8010](http://127.0.0.1:8010).
+
+> Na primeira execução, o faster-whisper baixa o modelo `small` automaticamente.
+> Isso pode levar alguns minutos dependendo da sua conexão.
+
+### GPU ou CPU?
+
+O motor detecta CUDA automaticamente via `ctranslate2`. Com GPU, usa `float16`; sem GPU, usa `int8` em CPU.
+As dependências `nvidia-*` do `requirements.txt` são opcionais — remova-as se quiser uma instalação apenas de CPU.
+
+## Uso rápido
+
+1. Escolha **idioma**, **nível** e **cenário** no topo.
+2. Na aba **Aula**, siga a trilha do seu nível, leia o quadro da aula e responda aos 3 passos.
+3. Na aba **Conversa**, escreva ou clique em **Falar** para gravar.
+4. Leia a correção e ouça a resposta do tutor.
+5. Vá para **Leitura**, gere um texto e salve o vocabulário com **+ Card**.
+6. Em **Flashcards**, vire os cards e avalie com **Errei / Difícil / Dominei**.
+7. Em **Revisão**, revise seus erros. Em **Progresso**, veja XP, módulos e a memória do tutor.
+
+O passo a passo completo, com dicas e solução de problemas, está em
+[`docs/GUIA_DE_USO.md`](docs/GUIA_DE_USO.md).
+
+## Estrutura do projeto
+
+```text
+language-tutor/
+├─ app/
+│  ├─ main.py            # rotas da API e montagem do front
+│  ├─ tutor_engine.py    # Ollama, Whisper, Piper e prompts
+│  ├─ database.py        # SQLite: currículo, aulas, memória, erros e progresso
+│  ├─ curriculum_seed.json # 40 módulos base por idioma (A1–C1)
+│  ├─ videos_seed.json   # catálogo curado de canais e vídeos por nível/tema
+│  └─ __init__.py
+├─ static/
+│  ├─ index.html         # estrutura da interface
+│  ├─ styles.css         # design system editorial
+│  ├─ app.js             # estado, chamadas de API e interações
+│  ├─ favicon.svg
+│  └─ fonts/             # Fraunces, Plus Jakarta Sans, JetBrains Mono
+├─ docs/
+│  ├─ banner.svg
+│  ├─ GUIA_DE_USO.md
+│  ├─ USAGE_GUIDE.md
+│  └─ screenshots/
+├─ voices/               # modelos Piper (não versionados)
+├─ Modelfile
+├─ requirements.txt
+├─ run.ps1
+├─ study_logs.db         # gerado em runtime (não versionado)
+└─ Qwen3.5-4B.Q4_K_M.gguf # não versionado
+```
+
+## API
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `GET` | `/api/init/{lang}` | Carrega nível, cenário, memória e histórico da sessão. |
+| `POST` | `/api/level` | Atualiza o nível CEFR do idioma. |
+| `POST` | `/api/scenario` | Troca o cenário da conversa. |
+| `POST` | `/api/chat` | Envia uma mensagem de texto e recebe a resposta do tutor. |
+| `POST` | `/api/audio` | Envia áudio, transcreve e processa o turno. |
+| `POST` | `/api/chat/reset/{lang}` | Salva a memória e inicia uma nova conversa. |
+| `GET` | `/api/curriculum/{lang}` | Retorna a trilha adaptativa com módulos e progresso. |
+| `GET` | `/api/lessons/{id}` | Carrega o quadro, o histórico e o progresso de uma aula. |
+| `POST` | `/api/lessons/{id}/start` | Inicia ou retoma uma aula e gera o quadro se necessário. |
+| `POST` | `/api/lessons/{id}/turn` | Avalia uma resposta, atualiza XP e avança o passo. |
+| `POST` | `/api/lessons/{id}/audio` | Transcreve e avalia uma resposta falada na aula. |
+| `POST` | `/api/lessons/{id}/reset` | Reinicia a aula sem apagar o XP já conquistado. |
+| `POST` | `/api/read` | Gera um texto de leitura no nível atual. |
+| `POST` | `/api/read/answer` | Avalia a resposta de compreensão. |
+| `POST` | `/api/translate` | Traduz um termo ou texto para português (com cache local). |
+| `GET` | `/api/videos/{lang}` | Retorna vídeos externos curados por nível/tema e uma busca no YouTube. |
+| `POST` | `/api/tts` | Gera áudio para um texto qualquer. |
+| `GET` | `/api/review/{lang}` | Lista os erros para revisão. |
+| `POST` | `/api/review/{id}/done` | Marca um erro como revisado. |
+| `POST` | `/api/flashcards` | Salva um flashcard. |
+| `GET` | `/api/flashcards/{lang}` | Lista os flashcards do idioma. |
+| `POST` | `/api/flashcards/{id}/grade` | Avalia um card: `again`, `hard` ou `good`. |
+| `POST` | `/api/flashcards/{id}/master` | Incrementa o domínio do card (compatibilidade). |
+| `DELETE` | `/api/flashcards/{id}` | Remove um flashcard. |
+| `GET` | `/api/stats` | XP, módulos, erros, revisões e tópicos por idioma. |
+| `GET` | `/api/memory/{lang}` | Lista o resumo e os fatos estruturados da memória. |
+| `POST` | `/api/memory/{lang}/refresh` | Extrai memórias novas do histórico recente. |
+| `DELETE` | `/api/memory/{lang}/{id}` | Remove um fato específico da memória. |
+| `DELETE` | `/api/memory/{lang}` | Apaga toda a memória estruturada do idioma. |
+
+## Privacidade e dados
+
+- O modelo roda via **Ollama**, localmente. Não há chamada para APIs de terceiros.
+- Áudio e texto são processados na sua máquina.
+- O histórico, o currículo, as aulas, a memória estruturada, os erros e os flashcards ficam em `study_logs.db`.
+- Para começar do zero, pare o servidor e apague `study_logs.db`.
+- A primeira execução pode baixar o modelo do Whisper e as vozes do Piper. Depois disso, o uso é offline.
+
+## Roadmap
+
+- [ ] Mais idiomas além de inglês e espanhol
+- [ ] Exportar/importar flashcards (CSV/Anki)
+- [ ] Metas diárias e sequência de estudos
+- [ ] Modo noturno
+- [ ] Testes automatizados da API
+- [ ] Empacotamento com Docker
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [`LICENSE`](LICENSE) para mais detalhes.
+
+---
+
+<p align="center">
+  Feito para estudar idiomas com calma, curiosidade e privacidade.
+</p>

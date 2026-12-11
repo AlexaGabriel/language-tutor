@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Mockup da interface de conversa do meu-tutor">
+  <defs>
+    <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#01212D" fill-opacity="0.05"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+      .sans { font-family: 'Plus Jakarta Sans', Arial, sans-serif; }
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .ink { fill: #01212D; }
+      .muted { fill: #3D555E; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" fill="#F6F4EF"/>
+  <rect width="1200" height="900" fill="url(#paper)"/>
+
+  <!-- Topbar -->
+  <g>
+    <rect x="40" y="28" width="48" height="48" rx="8" fill="#4BB2DC" stroke="#01212D" stroke-width="3"/>
+    <text x="64" y="60" text-anchor="middle" class="serif ink" font-size="21" font-weight="700" letter-spacing="-1">mt</text>
+    <text x="104" y="52" class="serif ink" font-size="30" font-weight="700" letter-spacing="-1">meu-tutor</text>
+    <text x="106" y="70" class="mono muted" font-size="9" font-weight="600" letter-spacing="1.6">TUTOR DE IDIOMAS COM IA LOCAL</text>
+
+    <text x="700" y="38" class="mono muted" font-size="9" font-weight="600" letter-spacing="1.4">IDIOMA</text>
+    <rect x="700" y="44" width="112" height="32" rx="5" fill="#FFFFFF" stroke="#01212D" stroke-width="2"/>
+    <text x="712" y="65" class="sans ink" font-size="12" font-weight="700">Inglês</text>
+    <path d="M794 57l5 5 5-5" fill="none" stroke="#01212D" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="824" y="38" class="mono muted" font-size="9" font-weight="600" letter-spacing="1.4">NÍVEL</text>
+    <rect x="824" y="44" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#01212D" stroke-width="2"/>
+    <text x="836" y="65" class="sans ink" font-size="12" font-weight="700">B1</text>
+    <path d="M886 57l5 5 5-5" fill="none" stroke="#01212D" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="918" y="38" class="mono muted" font-size="9" font-weight="600" letter-spacing="1.4">CENÁRIO</text>
+    <rect x="918" y="44" width="170" height="32" rx="5" fill="#FFFFFF" stroke="#01212D" stroke-width="2"/>
+    <text x="930" y="65" class="sans ink" font-size="12" font-weight="700">Cotidiano &amp; Viagens</text>
+    <path d="M1070 57l5 5 5-5" fill="none" stroke="#01212D" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="1100" y="44" width="60" height="32" rx="5" fill="#FFFFFF" stroke="#01212D" stroke-width="2"/>
+    <text x="1130" y="65" text-anchor="middle" class="sans ink" font-size="10" font-weight="700">Novo</text>
+  </g>
+
+  <!-- Tabs -->
+  <g>
+    <rect x="40" y="100" width="112" height="44" rx="8" fill="#4BB2DC" stroke="#01212D" stroke-width="3"/>
+    <text x="96" y="127" text-anchor="middle" class="sans ink" font-size="12" font-weight="700">Conversa</text>
+
+    <rect x="158" y="100" width="94" height="44" rx="8" fill="#EDEAE2" stroke="#01212D" stroke-width="3"/>
+    <text x="205" y="127" text-anchor="middle" class="sans ink" font-size="12" font-weight="700">Leitura</text>
+
+    <rect x="258" y="100" width="118" height="44" rx="8" fill="#EDEAE2" stroke="#01212D" stroke-width="3"/>
+    <text x="317" y="127" text-anchor="middle" class="sans ink" font-size="12" font-weight="700">Flashcards</text>
+
+    <rect x="382" y="100" width="98" height="44" rx="8" fill="#EDEAE2" stroke="#01212D" stroke-width="3"/>
+    <text x="431" y="127" text-anchor="middle" class="sans ink" font-size="12" font-weight="700">Revisão</text>
+
+    <rect x="486" y="100" width="112" height="44" rx="8" fill="#EDEAE2" stroke="#01212D" stroke-width="3"/>
+    <text x="542" y="127" text-anchor="middle" class="sans ink" font-size="12" font-weight="700">Progresso</text>
+  </g>
+
+  <!-- Workspace -->
+  <rect x="46" y="156" width="1108" height="654" rx="8" fill="#01212D"/>
+  <rect x="40" y="150" width="1108" height="654" rx="8" fill="#FFFFFF" stroke="#01212D" stroke-width="3"/>
+
+  <!-- Chat shell -->
+  <rect x="56" y="166" width="1076" height="470" rx="8" fill="#F6F4EF" stroke="#01212D" stroke-width="3"/>
+
+  <!-- Chat meta -->
+  <rect x="58" y="168" width="1072" height="40" fill="#EDEAE2"/>
+  <line x1="58" y1="208" x2="1130" y2="208" stroke="#01212D" stroke-width="3"/>
+  <rect x="72" y="178" width="68" height="22" rx="4" fill="#4BB2DC" stroke="#01212D" stroke-width="2"/>
+  <text x="106" y="193" text-anchor="middle" class="mono ink" font-size="9" font-weight="700" letter-spacing="1">DAILY</text>
+  <text x="1118" y="193" text-anchor="end" class="mono muted" font-size="9" font-weight="600" letter-spacing="1">NÍVEL B1</text>
+
+  <!-- Tutor message 1 -->
+  <text x="76" y="232" class="mono muted" font-size="8" font-weight="600" letter-spacing="1.2">TUTOR</text>
+  <rect x="83" y="244" width="620" height="78" rx="8" fill="#4BB2DC"/>
+  <rect x="76" y="238" width="620" height="78" rx="8" fill="#FFFFFF" stroke="#01212D" stroke-width="2"/>
+  <text x="92" y="265" class="sans ink" font-size="14">Hey! If you could travel anywhere in the world next month,</text>
+  <text x="92" y="286" class="sans ink" font-size="14">where would you go and why?</text>
+  <text x="92" y="305" class="mono ink" font-size="8" font-weight="700" letter-spacing="1">OUVIR RESPOSTA</text>
+
+  <!-- User message 1 -->
+  <rect x="628" y="334" width="470" height="60" rx="8" fill="#EF420D"/>
+  <rect x="621" y="328" width="470" height="60" rx="8" fill="#01212D" stroke="#01212D" stroke-width="2"/>
+  <text x="637" y="352" class="sans" fill="#F6F4EF" font-size="13">I would go to Japan because I love the culture</text>
+  <text x="637" y="373" class="sans" fill="#F6F4EF" font-size="13">and the food.</text>
+
+  <!-- Tutor message 2 -->
+  <rect x="83" y="412" width="660" height="68" rx="8" fill="#4BB2DC"/>
+  <rect x="76" y="406" width="660" height="68" rx="8" fill="#FFFFFF" stroke="#01212D" stroke-width="2"/>
+  <text x="92" y="431" class="sans ink" font-size="14">Japan is an amazing choice! Would you rather explore</text>
+  <text x="92" y="452" class="sans ink" font-size="14">Tokyo's technology or Kyoto's temples first?</text>
+  <text x="92" y="466" class="mono ink" font-size="8" font-weight="700" letter-spacing="1">OUVIR RESPOSTA</text>
+
+  <!-- Correction -->
+  <rect x="76" y="488" width="660" height="86" rx="6" fill="#FDECE7" stroke="#EF420D" stroke-width="2"/>
+  <rect x="76" y="488" width="7" height="86" fill="#EF420D"/>
+  <text x="96" y="509" class="mono" fill="#EF420D" font-size="8" font-weight="700" letter-spacing="1.2">CORREÇÃO · PREPOSITIONS</text>
+  <text x="96" y="530" class="sans muted" font-size="12" text-decoration="line-through">I would go in Japan because I love the culture.</text>
+  <text x="96" y="550" class="sans" fill="#1E7F5C" font-size="12" font-weight="700">✓ I would go to Japan because I love the culture.</text>
+  <text x="96" y="567" class="sans muted" font-size="11">Use "go to" before countries and cities.</text>
+
+  <!-- User message 2 -->
+  <rect x="742" y="590" width="356" height="38" rx="8" fill="#EF420D"/>
+  <rect x="735" y="584" width="356" height="38" rx="8" fill="#01212D" stroke="#01212D" stroke-width="2"/>
+  <text x="751" y="608" class="sans" fill="#F6F4EF" font-size="13">Tokyo first, definitely!</text>
+
+  <!-- Composer -->
+  <rect x="56" y="652" width="1076" height="64" rx="8" fill="#01212D" stroke="#01212D" stroke-width="3"/>
+  <rect x="68" y="664" width="132" height="40" rx="6" fill="#EF420D" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="80" y="681" width="9" height="9" rx="2" fill="#FFFFFF"/>
+  <text x="98" y="689" class="sans" fill="#FFFFFF" font-size="12" font-weight="700">Falar</text>
+  <rect x="212" y="664" width="752" height="40" rx="6" fill="#FFFFFF" stroke="#01212D" stroke-width="2"/>
+  <text x="226" y="689" class="sans" fill="#3D555E" font-size="12">Escreva no idioma alvo ou use o microfone...</text>
+  <rect x="976" y="664" width="144" height="40" rx="6" fill="#4BB2DC" stroke="#01212D" stroke-width="2"/>
+  <text x="1048" y="689" text-anchor="middle" class="sans ink" font-size="12" font-weight="700">Enviar</text>
+
+  <!-- Audio dock -->
+  <rect x="800" y="732" width="330" height="54" rx="8" fill="#4BB2DC"/>
+  <rect x="793" y="726" width="330" height="54" rx="8" fill="#01212D" stroke="#01212D" stroke-width="2"/>
+  <rect x="808" y="744" width="4" height="18" fill="#4BB2DC"/>
+  <rect x="815" y="738" width="4" height="24" fill="#4BB2DC"/>
+  <rect x="822" y="747" width="4" height="15" fill="#4BB2DC"/>
+  <rect x="829" y="740" width="4" height="22" fill="#4BB2DC"/>
+  <text x="846" y="749" class="sans" fill="#F6F4EF" font-size="11" font-weight="700">Resposta do tutor</text>
+  <text x="846" y="764" class="mono" fill="#4BB2DC" font-size="8" font-weight="600" letter-spacing="1">VELOCIDADE 1X</text>
+  <rect x="1012" y="741" width="34" height="24" rx="4" fill="none" stroke="#4BB2DC" stroke-width="2"/>
+  <text x="1029" y="757" text-anchor="middle" class="mono" fill="#F6F4EF" font-size="9" font-weight="700">1x</text>
+  <rect x="1054" y="741" width="56" height="24" rx="4" fill="none" stroke="#4BB2DC" stroke-width="2"/>
+  <text x="1082" y="757" text-anchor="middle" class="mono" fill="#F6F4EF" font-size="9" font-weight="700">Parar</text>
+
+  <!-- Footer -->
+  <text x="600" y="848" text-anchor="middle" class="mono muted" font-size="10" font-weight="600" letter-spacing="1.4">100% LOCAL · SEUS DADOS FICAM NA SUA MÁQUINA</text>
+</svg>

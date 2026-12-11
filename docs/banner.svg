@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="meu-tutor — tutor de idiomas com IA local">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#01212D" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="420" fill="#F6F4EF"/>
+  <rect width="1200" height="420" fill="url(#dots)"/>
+  <rect x="8" y="8" width="1184" height="404" fill="none" stroke="#01212D" stroke-width="8"/>
+
+  <g>
+    <rect x="64" y="86" width="96" height="96" rx="14" fill="#4BB2DC" stroke="#01212D" stroke-width="6"/>
+    <text x="112" y="152" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#01212D" letter-spacing="-3">mt</text>
+
+    <text x="190" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" fill="#01212D" letter-spacing="-2">meu-tutor</text>
+    <text x="192" y="188" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="23" fill="#3D555E">Tutor de idiomas com IA local</text>
+
+    <g font-family="'JetBrains Mono', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="2">
+      <rect x="192" y="216" width="118" height="34" rx="5" fill="#4BB2DC" stroke="#01212D" stroke-width="3"/>
+      <text x="251" y="239" text-anchor="middle" fill="#01212D">FASTAPI</text>
+
+      <rect x="322" y="216" width="104" height="34" rx="5" fill="#FFFFFF" stroke="#01212D" stroke-width="3"/>
+      <text x="374" y="239" text-anchor="middle" fill="#01212D">OLLAMA</text>
+
+      <rect x="438" y="216" width="116" height="34" rx="5" fill="#FFFFFF" stroke="#01212D" stroke-width="3"/>
+      <text x="496" y="239" text-anchor="middle" fill="#01212D">WHISPER</text>
+
+      <rect x="566" y="216" width="96" height="34" rx="5" fill="#FFFFFF" stroke="#01212D" stroke-width="3"/>
+      <text x="614" y="239" text-anchor="middle" fill="#01212D">PIPER</text>
+    </g>
+
+    <text x="192" y="300" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="600" letter-spacing="2" fill="#3D555E">100% LOCAL · SEM NUVEM · SEM TELEMETRIA</text>
+  </g>
+
+  <g transform="translate(760 78)">
+    <rect x="7" y="7" width="340" height="112" rx="9" fill="#4BB2DC"/>
+    <rect x="0" y="0" width="340" height="112" rx="9" fill="#FFFFFF" stroke="#01212D" stroke-width="3"/>
+    <rect x="18" y="18" width="58" height="22" rx="4" fill="#4BB2DC" stroke="#01212D" stroke-width="2"/>
+    <text x="47" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#01212D" letter-spacing="1">DAILY</text>
+    <text x="18" y="72" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#01212D">Conversa</text>
+    <text x="18" y="94" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" fill="#3D555E">Correção em tempo real, no seu nível.</text>
+
+    <rect x="7" y="149" width="340" height="112" rx="9" fill="#EF420D"/>
+    <rect x="0" y="142" width="340" height="112" rx="9" fill="#FFFFFF" stroke="#01212D" stroke-width="3"/>
+    <rect x="18" y="160" width="86" height="22" rx="4" fill="#EDEAE2" stroke="#01212D" stroke-width="2"/>
+    <text x="61" y="175" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#01212D" letter-spacing="1">FLASHCARDS</text>
+    <text x="18" y="214" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#01212D">Vocabulário</text>
+    <text x="18" y="236" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" fill="#3D555E">Salve, ouça e revise o que importa.</text>
+  </g>
+</svg>

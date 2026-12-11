@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+
+# Segredos e configuração local
+.env
+.env.*
+
+# Banco de dados local (dados pessoais de estudo)
+study_logs.db
+study_logs.db-*
+
+# Modelos e vozes grandes (baixe separadamente — veja o README)
+*.gguf
+voices/*.onnx
+voices/*.onnx.json
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

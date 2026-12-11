@@ -1,0 +1,102 @@
+{
+  "en": [
+    {
+      "title": "6 Minute English",
+      "channel": "BBC Learning English",
+      "url": "https://www.youtube.com/@bbclearningenglish",
+      "levels": ["A2", "B1", "B2", "C1"],
+      "themes": ["work", "media", "society", "discussion", "culture", "academic", "professional", "health", "daily", "social", "storytelling", "review"],
+      "description_pt": "Episódios curtos com vocabulário atual, pronúncia e temas do mundo real."
+    },
+    {
+      "title": "Easy English",
+      "channel": "Easy English",
+      "url": "https://www.youtube.com/@EasyEnglish",
+      "levels": ["A1", "A2", "B1", "B2"],
+      "themes": ["daily", "travel", "food", "social", "work", "culture", "health", "review"],
+      "description_pt": "Entrevistas de rua com legendas e linguagem do cotidiano."
+    },
+    {
+      "title": "English with Lucy",
+      "channel": "English with Lucy",
+      "url": "https://www.youtube.com/@EnglishwithLucy",
+      "levels": ["A2", "B1", "B2", "C1"],
+      "themes": ["daily", "work", "discussion", "academic", "professional", "social", "storytelling"],
+      "description_pt": "Aulas claras de gramática, pronúncia e expressões naturais."
+    },
+    {
+      "title": "TED-Ed",
+      "channel": "TED-Ed",
+      "url": "https://www.youtube.com/@TEDEd",
+      "levels": ["B1", "B2", "C1"],
+      "themes": ["academic", "media", "society", "culture", "professional", "review"],
+      "description_pt": "Vídeos curtos e visualmente ricos para argumentação e cultura."
+    },
+    {
+      "title": "Learn English with TV Series",
+      "channel": "Learn English with TV Series",
+      "url": "https://www.youtube.com/@LearnEnglishwithTVSeries",
+      "levels": ["A2", "B1", "B2", "C1"],
+      "themes": ["daily", "storytelling", "media", "culture", "social", "discussion"],
+      "description_pt": "Inglês real de séries e filmes, com análise de fala e expressões."
+    },
+    {
+      "title": "EnglishClass101",
+      "channel": "Learn English with EnglishClass101.com",
+      "url": "https://www.youtube.com/@EnglishClass101",
+      "levels": ["A1", "A2", "B1"],
+      "themes": ["daily", "travel", "food", "work", "social", "health", "review"],
+      "description_pt": "Lições graduadas para iniciantes com diálogos e vocabulário essencial."
+    }
+  ],
+  "es": [
+    {
+      "title": "Dreaming Spanish",
+      "channel": "Dreaming Spanish",
+      "url": "https://www.youtube.com/@DreamingSpanish",
+      "levels": ["A1", "A2", "B1", "B2"],
+      "themes": ["daily", "travel", "food", "social", "health", "culture", "storytelling", "review"],
+      "description_pt": "Input compreensível com histórias simples e fala natural."
+    },
+    {
+      "title": "Español con Juan",
+      "channel": "Español con Juan",
+      "url": "https://www.youtube.com/@EspanolconJuan",
+      "levels": ["A2", "B1", "B2", "C1"],
+      "themes": ["storytelling", "discussion", "culture", "daily", "work", "academic", "review"],
+      "description_pt": "Histórias, humor e explicações de gramática em espanhol natural."
+    },
+    {
+      "title": "Butterfly Spanish",
+      "channel": "Butterfly Spanish",
+      "url": "https://www.youtube.com/@ButterflySpanish",
+      "levels": ["A1", "A2", "B1", "B2"],
+      "themes": ["daily", "travel", "food", "social", "work", "health", "review"],
+      "description_pt": "Vocabulário, expressões e gramática explicados de forma didática."
+    },
+    {
+      "title": "SpanishPod101",
+      "channel": "Learn Spanish with SpanishPod101.com",
+      "url": "https://www.youtube.com/@SpanishPod101",
+      "levels": ["A1", "A2", "B1", "B2"],
+      "themes": ["daily", "travel", "food", "work", "social", "health", "review"],
+      "description_pt": "Diálogos graduados e vocabulário para situações reais."
+    },
+    {
+      "title": "Easy Spanish",
+      "channel": "Easy Spanish",
+      "url": "https://www.youtube.com/@EasySpanish",
+      "levels": ["A2", "B1", "B2", "C1"],
+      "themes": ["daily", "culture", "society", "discussion", "travel", "media", "review"],
+      "description_pt": "Entrevistas de rua na Espanha e na América Latina com legendas."
+    },
+    {
+      "title": "TED en Español",
+      "channel": "TED en Español",
+      "url": "https://www.youtube.com/@TEDenEspanol",
+      "levels": ["B2", "C1"],
+      "themes": ["academic", "society", "media", "professional", "discussion", "culture", "review"],
+      "description_pt": "Palestras com argumentação avançada, ciência e sociedade."
+    }
+  ]
+}
