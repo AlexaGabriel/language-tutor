@@ -812,5 +812,149 @@ class RefactoredPhase2Tests(unittest.TestCase):
         self.assertEqual(sorted(shuffled), ["I", "a", "am", "developer"])
 
 
+class TranslationModeTests(unittest.TestCase):
+    """Modo Tradução: rotas /api/translation/* (engine mockado) + prompts."""
+
+    def setUp(self):
+        import app.main as main_module
+
+        self._main = main_module
+        self._tmp = tempfile.TemporaryDirectory()
+        self._prev_db_path = database.DB_PATH
+        database.DB_PATH = os.path.join(self._tmp.name, "study.db")
+        database.LESSONS_CACHE = None
+        database.init_db()
+
+    def tearDown(self):
+        database.DB_PATH = self._prev_db_path
+        self._tmp.cleanup()
+
+    def _client(self):
+        from fastapi.testclient import TestClient
+
+        return TestClient(self._main.app, raise_server_exceptions=False)
+
+    def test_generate_route_uses_engine_with_level_and_direction(self):
+        from app.modules.translation.schemas import TranslationExercise
+
+        exercise = TranslationExercise(title="Trip", source_text="I traveled to Madrid.")
+        with patch.object(
+            self._main, "generate_translation_exercise", return_value=exercise
+        ) as mock_generate:
+            response = self._client().post(
+                "/api/translation/generate",
+                json={"lang": "en", "direction": "to_pt", "topic": "travel"},
+            )
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["exercise"]["source_text"], "I traveled to Madrid.")
+        self.assertEqual(payload["direction"], "to_pt")
+        args = mock_generate.call_args.args
+        self.assertEqual((args[0], args[2], args[3]), ("en", "to_pt", "travel"))
+
+    def test_check_route_logs_mistake_when_not_equivalent(self):
+        from app.modules.translation.schemas import TranslationEvaluation
+
+        evaluation = TranslationEvaluation(
+            equivalent=False,
+            corrected_translation="Eu viajei para Madri.",
+            explanation_pt="Use 'para' com destinos.",
+            grammar_topic="prepositions",
+        )
+        with patch.object(self._main, "evaluate_translation", return_value=evaluation):
+            response = self._client().post(
+                "/api/translation/check",
+                json={
+                    "lang": "en", "direction": "to_pt",
+                    "source_text": "I traveled to Madrid.",
+                    "user_translation": "Eu viajei a Madri ontem.",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.json()["evaluation"]["equivalent"])
+        self.assertTrue(database.get_review_items("en"))
+
+    def test_check_route_accepts_equivalent_translation(self):
+        from app.modules.translation.schemas import TranslationEvaluation
+
+        evaluation = TranslationEvaluation(
+            equivalent=True,
+            corrected_translation="Eu viajei para Madri.",
+            explanation_pt="Tradução equivalente.",
+            grammar_topic="",
+        )
+        with patch.object(self._main, "evaluate_translation", return_value=evaluation):
+            response = self._client().post(
+                "/api/translation/check",
+                json={
+                    "lang": "en", "direction": "to_pt",
+                    "source_text": "I traveled to Madrid.",
+                    "user_translation": "Eu viajei para Madri.",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["evaluation"]["equivalent"])
+        self.assertFalse(database.get_review_items("en"))
+
+    def test_translation_routes_validate_input(self):
+        client = self._client()
+        self.assertEqual(
+            client.post("/api/translation/generate", json={"lang": "xx"}).status_code, 400
+        )
+        self.assertEqual(
+            client.post(
+                "/api/translation/generate", json={"lang": "en", "direction": "sideways"}
+            ).status_code,
+            400,
+        )
+        self.assertEqual(
+            client.post(
+                "/api/translation/check",
+                json={"lang": "en", "source_text": "Hello.", "user_translation": "  "},
+            ).status_code,
+            400,
+        )
+        self.assertEqual(
+            client.post(
+                "/api/translation/check",
+                json={"lang": "en", "source_text": "", "user_translation": "Olá."},
+            ).status_code,
+            400,
+        )
+
+    def test_engine_prompts_follow_direction(self):
+        from app.modules.translation.schemas import (
+            TranslationEvaluation,
+            TranslationExercise,
+        )
+
+        with patch.object(
+            engine, "_ollama_json", return_value={"title": "T", "source_text": "Olá."}
+        ) as mock_json:
+            exercise = engine.generate_translation_exercise("en", "A1", "to_target", "")
+        self.assertIsInstance(exercise, TranslationExercise)
+        prompt = mock_json.call_args.args[0][0]["content"]
+        self.assertIn("Brazilian Portuguese", prompt)
+        self.assertIn("A1", prompt)
+
+        with patch.object(
+            engine,
+            "_ollama_json",
+            return_value={
+                "equivalent": True,
+                "corrected_translation": "Eu viajei para Madri.",
+                "explanation_pt": "Equivalente.",
+                "grammar_topic": "",
+            },
+        ) as mock_json:
+            evaluation = engine.evaluate_translation(
+                "en", "A1", "to_pt", "I traveled to Madrid.", "Eu viajei para Madri."
+            )
+        self.assertIsInstance(evaluation, TranslationEvaluation)
+        self.assertTrue(evaluation.equivalent)
+        prompt = mock_json.call_args.args[0][0]["content"]
+        self.assertIn("I traveled to Madrid.", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()

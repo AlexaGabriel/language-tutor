@@ -39,6 +39,16 @@
     crossorigin
   />
 
+  <script>
+    // Aplica o tema salvo/sistema antes do primeiro paint (sem flash claro->escuro).
+    try {
+      var savedTheme = localStorage.getItem('mt-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) { /* localStorage indisponível: mantém o tema claro */ }
+  </script>
   <!-- CSS fatiado por base/layout/componentes/features (ordem = cascata original).
        Fontes: front/src (TS) compila para static/js/; folhas editáveis em static/css/. -->
   <link rel="stylesheet" href="/static/css/base.css" />
@@ -60,6 +70,7 @@
   <link rel="stylesheet" href="/static/css/components/selection-popover.css" />
   <link rel="stylesheet" href="/static/css/features/study.css" />
   <link rel="stylesheet" href="/static/css/features/lesson-activities.css" />
+  <link rel="stylesheet" href="/static/css/features/translation.css" />
   <script type="module" src="/static/js/main.js"></script>
 </head>
 <body>
@@ -102,6 +113,7 @@
       </label>
 
       <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">Novo papo</button>
+      <button type="button" id="themeToggle" class="btn btn-ghost btn-sm" aria-pressed="false" title="Alternar modo noturno">Modo noturno</button>
     </div>
   </header>
 
@@ -138,6 +150,17 @@
       aria-controls="view-read"
     >
       Leitura
+    </button>
+    <button
+      type="button"
+      id="tab-translate"
+      class="tab"
+      data-tab="translate"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-translate"
+    >
+      Tradução
     </button>
     <button
       type="button"
@@ -268,6 +291,37 @@
       </div>
 
       <div id="readingResult" class="reading-result" hidden></div>
+    </section>
+
+    <!-- Tradução -->
+    <section id="view-translate" class="view" role="tabpanel" aria-labelledby="tab-translate" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Tradução guiada</h2>
+            <p class="panel-subtitle">
+              Receba um texto no seu nível e traduza: do idioma alvo para o português, ou do português para o idioma alvo.
+            </p>
+          </div>
+        </div>
+
+        <form id="translationForm" class="inline-form">
+          <select id="translationDirection" class="text-input translation-direction" aria-label="Direção da tradução">
+            <option value="to_pt" selected>Idioma alvo → Português</option>
+            <option value="to_target">Português → Idioma alvo</option>
+          </select>
+          <input
+            id="translationTopic"
+            class="text-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Tema (ex: viagem, trabalho, rotina) ou deixe vazio..."
+          />
+          <button type="submit" id="btnGenTranslation" class="btn btn-primary">Gerar texto</button>
+        </form>
+      </div>
+
+      <div id="translationResult" class="translation-result" hidden></div>
     </section>
 
     <!-- Flashcards -->

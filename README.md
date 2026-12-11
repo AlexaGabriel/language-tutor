@@ -310,7 +310,7 @@ language-tutor/
 - [x] Editar e criar flashcards manualmente na interface
 - [ ] Exportar/importar flashcards (CSV/Anki)
 - [ ] Metas diárias e sequência de estudos
-- [ ] Modo noturno
+- [x] Modo noturno (toggle na topbar; preferência salva no navegador)
 - [ ] Testes automatizados da API
 - [ ] Empacotamento com Docker
 

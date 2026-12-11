@@ -78,6 +78,7 @@ from app.modules.lessons.schemas import (  # noqa: F401,E402
 )
 from app.modules.memory.schemas import MemoryExtraction, MemoryItem  # noqa: F401,E402
 from app.modules.reading.schemas import ReadingExercise, VocabularyItem  # noqa: F401,E402
+from app.modules.translation.schemas import TranslationEvaluation, TranslationExercise  # noqa: F401,E402
 
 # --- Configurações Pedagógicas e Cenários ---
 LEVEL_CONFIGS = {
@@ -1116,3 +1117,63 @@ Rules:
         0.3,
     )
     return TutorResponse.model_validate(data)
+
+
+def generate_translation_exercise(lang_code: str, level: str, direction: str, topic: str) -> TranslationExercise:
+    """Gera um texto curto para traduzir. direction: 'to_pt' (alvo -> português)
+    ou 'to_target' (português -> idioma alvo)."""
+    lang_name = LANGUAGES[lang_code]["name"]
+    clean_topic = (topic or "").strip()
+    topic_hint = f" about '{clean_topic}'" if clean_topic else ""
+    if direction == "to_target":
+        prompt = (
+            f"Write a short text in Brazilian Portuguese{topic_hint} for a {lang_name} student "
+            f"at CEFR {level} to translate into {lang_name}. Use 2 to 4 simple, natural sentences "
+            "whose ideas are easy to express at that level; avoid idioms for A1/A2. "
+            "Return only the fields of the schema: a short 'title' in Portuguese and the 'source_text'."
+        )
+    else:
+        prompt = (
+            f"Write a short CEFR {level} passage in {lang_name}{topic_hint} for a Brazilian student "
+            "to translate into Portuguese. Use 2 to 4 sentences, vocabulary and sentence length "
+            f"strictly adapted to {level}. Return only the fields of the schema: a short 'title' "
+            f"in {lang_name} and the 'source_text'."
+        )
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        TranslationExercise.model_json_schema(),
+        0.6,
+    )
+    return TranslationExercise.model_validate(data)
+
+
+def evaluate_translation(
+    lang_code: str,
+    level: str,
+    direction: str,
+    source_text: str,
+    user_translation: str,
+) -> TranslationEvaluation:
+    """Juiz semântico da tradução do aluno (aceita equivalentes naturais)."""
+    lang_name = LANGUAGES[lang_code]["name"]
+    if direction == "to_target":
+        source_lang, answer_lang = "Brazilian Portuguese", lang_name
+    else:
+        source_lang, answer_lang = lang_name, "Brazilian Portuguese"
+    prompt = f"""
+You are an expert {lang_name} tutor judging a translation exercise (student level {level}).
+
+Source text ({source_lang}): "{str(source_text or '').strip()[:1200]}"
+Student's translation ({answer_lang}): "{str(user_translation or '').strip()[:1200]}"
+
+Rules:
+1. Judge meaning, not wording: if the student's version is a natural, equivalent translation, set 'equivalent' to true.
+2. 'corrected_translation' must ALWAYS be the natural, correct version of the full translation in {answer_lang} (if equivalent, the best natural rendering of the same meaning).
+3. 'explanation_pt': 1-2 sentences in Portuguese — what to adjust, or a brief confirmation if equivalent. Set 'grammar_topic' to the main topic when not equivalent, otherwise "".
+"""
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        TranslationEvaluation.model_json_schema(),
+        0.2,
+    )
+    return TranslationEvaluation.model_validate(data)

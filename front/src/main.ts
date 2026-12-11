@@ -6,6 +6,7 @@ import { api } from './core/api.js';
 import { playBase64Wav, readAloud, stopAudio, toggleRate, toggleRecording, updateRateLabel } from './core/audio.js';
 import { $ } from './core/dom.js';
 import { state } from './core/state.js';
+import { initTheme } from './core/theme.js';
 import { initSession, sendText, updateChatMeta } from './features/chat.js';
 import { checkStudy, closeFlashcardEditor, deleteCard, exitStudy, gradeCard, gradeStudyCard, loadFlashcards, openFlashcardEditor, restartStudy, revealStudy, saveFlashcardEditor, startStudy } from './features/flashcards.js';
 import { advanceLesson, checkLessonAnswer, checkLessonReorder, closeLesson, lessonCurrentIndex, loadCurriculum, loadLessonActivityAudio, openLesson, renderLessonActivity, renderReorderPieces, resetLessonPractice, resetLessonSessionState, revealLessonAnswer, saveLessonCard } from './features/lesson.js';
@@ -13,6 +14,7 @@ import { clearMemory, deleteMemory, loadMemory, refreshMemory } from './features
 import { closeSelectionPopover, generateReading, handlePassageSelection, saveAllVocab, saveSelection, saveSingleVocab, selectionScopeFor, speakSelection, submitReadingAnswer } from './features/reading.js';
 import { loadReviews, markReviewDone } from './features/review.js';
 import { loadStats } from './features/stats.js';
+import { clearTranslationStage, generateTranslation, handleTranslationDirectionChange } from './features/translation.js';
 
 export function showTab(tab) {
   document.querySelectorAll<HTMLElement>('.tab').forEach((button) => {
@@ -70,6 +72,7 @@ export async function onLanguageChange() {
     $<HTMLDivElement>('flashcardsGrid').hidden = false;
   }
   clearLessonStage();
+  clearTranslationStage();
   stopAudio();
   await initSession();
 
@@ -299,6 +302,8 @@ export function handleActionClick(event) {
    -------------------------------------------------------------------------- */
 
 export function init() {
+  initTheme();
+
   document.querySelectorAll<HTMLElement>('.tab').forEach((button) => {
     button.addEventListener('click', () => showTab(button.dataset.tab));
   });
@@ -321,6 +326,12 @@ export function init() {
     event.preventDefault();
     generateReading();
   });
+
+  $<HTMLFormElement>('translationForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    generateTranslation();
+  });
+  $<HTMLSelectElement>('translationDirection').addEventListener('change', handleTranslationDirectionChange);
 
   document.addEventListener('submit', (event) => {
     const target = event.target as HTMLElement;
@@ -376,7 +387,7 @@ export function init() {
 
   window.addEventListener('hashchange', () => {
     const tab = window.location.hash.replace('#', '');
-    if (['chat', 'lesson', 'read', 'flashcards', 'review', 'stats'].includes(tab)) {
+    if (['chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(tab)) {
       showTab(tab);
     }
   });
@@ -386,7 +397,7 @@ export function init() {
   initSession();
 
   const initialTab = window.location.hash.replace('#', '');
-  if (['chat', 'lesson', 'read', 'flashcards', 'review', 'stats'].includes(initialTab)) {
+  if (['chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(initialTab)) {
     showTab(initialTab);
   }
 }

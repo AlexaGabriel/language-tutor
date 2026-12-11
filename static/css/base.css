@@ -83,6 +83,8 @@
   --correction-bg: #fdece7;
   --vocab-bg: #e4f4fa;
   --success: #1e7f5c;
+  --line: #c9d1d9;
+  color-scheme: light;
 
   --ink: var(--petrol);
   --border: 2px solid var(--ink);
@@ -128,6 +130,35 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Modo noturno: mesma base do tema claro (petrol + papel quente), com os
+   brancos/papel virando neutros escuros petrolizados e o texto em off-white
+   quente. --petrol/--on-dark ficam: superfícies já escuras (topbar, dock). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #06141a;         /* Fundo profundo derivado do seu --petrol */
+  --white: #0c222b;         /* Cards com elevação real sobre o fundo */
+  --card-2: #091b22;        /* Superfícies secundárias */
+  --ink: #f4efe4;           /* Papel quente para leitura confortável */
+  --text-2: #9db0b8;        /* Cinza-petróleo claro para subtítulos */
+  --line: #23414d;          /* Bordas visíveis (essencial para o estilo Zine) */
+
+  --correction-bg: #2e1914;
+  --vocab-bg: #0e2d3a;
+  --success: #34b384;
+  --cyan: #58c1eb;
+  --orange: #ff5c2b;
+
+  /* Sombras sólidas bem marcadas para manter o visual tátil */
+  --shadow-card: 4px 4px 0 #02080b;
+  --shadow-card-lg: 6px 6px 0 #02080b;
+  --shadow-btn: 3px 3px 0 #02080b;
+  --shadow-btn-hover: 5px 5px 0 #02080b;
+}
+
+:root[data-theme="dark"] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='0.7' fill='%23F4EFE4' fill-opacity='0.05'/%3E%3C/svg%3E");
 }
 
 button,

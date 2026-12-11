@@ -1,0 +1,151 @@
+/* Modo Tradução — folha da feature (ligada após lesson-activities.css).
+   Segue o mesmo vocabulário visual da Leitura (papel, sombra dura, serifada). */
+
+.translation-direction {
+  flex: 0 1 280px;
+}
+
+.translation-result {
+  margin-top: 16px;
+}
+
+.translation-paper {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 28px;
+}
+
+.translation-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.translation-title {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.translation-source {
+  max-width: 65ch;
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.translation-instruction {
+  margin: 0 0 10px;
+  padding-top: 16px;
+  border-top: var(--border);
+  font-weight: 700;
+}
+
+.translation-answer {
+  width: 100%;
+  min-height: 110px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 12px;
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.translation-answer:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.translation-answer:disabled {
+  opacity: 0.65;
+}
+
+.translation-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.translation-feedback {
+  margin-top: 16px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 14px;
+}
+
+.translation-feedback.is-ok {
+  border-color: var(--success);
+}
+
+.translation-feedback.is-wrong {
+  border-color: var(--orange);
+}
+
+.translation-verdict {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.translation-feedback.is-ok .translation-verdict {
+  color: var(--success);
+}
+
+.translation-feedback.is-wrong .translation-verdict {
+  color: var(--orange);
+}
+
+.translation-corrected {
+  margin-top: 10px;
+  background: var(--vocab-bg);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 12px;
+  white-space: pre-line;
+}
+
+.translation-corrected-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.translation-feedback p {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+
+.translation-topic {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--card-2);
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}

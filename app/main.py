@@ -32,6 +32,7 @@ from app.tutor_engine import (
     update_long_term_memory, extract_and_store_memories,
     generate_lesson_board, validate_board, sanitize_board,
     evaluate_activity, activity_feedback, judge_lesson_answer, normalize_answer,
+    generate_translation_exercise, evaluate_translation,
 )
 from app.modules.flashcards.api import router as flashcards_router
 from app.modules.lessons.domain import record_result as _record_result  # noqa: F401
@@ -71,6 +72,17 @@ class ReadingAnswerRequest(BaseModel):
     question: str
     answer: str
 
+class TranslationGenerateRequest(BaseModel):
+    lang: str
+    direction: str = "to_pt"
+    topic: str = ""
+
+class TranslationCheckRequest(BaseModel):
+    lang: str
+    direction: str = "to_pt"
+    source_text: str
+    user_translation: str
+
 class TTSRequest(BaseModel):
     lang: str
     text: str
@@ -101,6 +113,12 @@ def _require_level(level: str) -> str:
     if level not in LEVEL_CONFIGS:
         raise HTTPException(status_code=400, detail="Nível inválido.")
     return level
+
+
+def _require_direction(direction: str) -> str:
+    if direction not in ("to_pt", "to_target"):
+        raise HTTPException(status_code=400, detail="Direção inválida.")
+    return direction
 
 # --- Rotas ---
 @app.get("/")
@@ -254,6 +272,43 @@ def answer_reading(req: ReadingAnswerRequest):
     return {
         "tutor": tutor_resp.model_dump(),
         "audio_base64": audio_b64
+    }
+
+@app.post("/api/translation/generate")
+def create_translation_exercise(req: TranslationGenerateRequest):
+    _require_lang(req.lang)
+    _require_direction(req.direction)
+    level = get_level(req.lang)
+    exercise = generate_translation_exercise(req.lang, level, req.direction, req.topic)
+    return {
+        "level": level,
+        "direction": req.direction,
+        "exercise": exercise.model_dump(),
+    }
+
+@app.post("/api/translation/check")
+def check_translation(req: TranslationCheckRequest):
+    _require_lang(req.lang)
+    _require_direction(req.direction)
+    if not req.source_text.strip():
+        raise HTTPException(status_code=400, detail="Texto-fonte vazio.")
+    if not req.user_translation.strip():
+        raise HTTPException(status_code=400, detail="Escreva sua tradução primeiro.")
+    level = get_level(req.lang)
+    evaluation = evaluate_translation(
+        req.lang, level, req.direction, req.source_text, req.user_translation
+    )
+    if not evaluation.equivalent:
+        log_mistake(
+            req.lang, level, req.user_translation.strip(),
+            True, evaluation.corrected_translation,
+            evaluation.grammar_topic, evaluation.explanation_pt,
+        )
+        maybe_inject_remedials(req.lang)
+    return {
+        "level": level,
+        "direction": req.direction,
+        "evaluation": evaluation.model_dump(),
     }
 
 @app.post("/api/tts")
