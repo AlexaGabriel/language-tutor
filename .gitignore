@@ -18,6 +18,7 @@ env/
 # Banco de dados local (dados pessoais de estudo)
 study_logs.db
 study_logs.db-*
+data/dictionary.db
 
 # Modelos e vozes grandes (baixe separadamente — veja o README)
 *.gguf

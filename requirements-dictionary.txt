@@ -1,0 +1,4 @@
+# Opcional: tradução offline de frases (Argos Translate).
+# Instale modelos com: argospm update && argospm install translate-en_pt && argospm install translate-es_pt
+# Sem este pacote, o app usa dicionário local + cache e só cai para o Ollama em misses.
+argostranslate>=1.9

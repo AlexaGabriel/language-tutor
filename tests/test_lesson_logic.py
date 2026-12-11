@@ -46,6 +46,7 @@ def _install_audio_stubs():
 _install_audio_stubs()
 
 import app.database as database  # noqa: E402
+import app.dictionary as dictionary  # noqa: E402
 import app.tutor_engine as engine  # noqa: E402
 
 
@@ -171,6 +172,24 @@ class LessonEngineTests(unittest.TestCase):
 
     def test_normalize_answer_strips_accents_and_punctuation(self):
         self.assertEqual(engine.normalize_answer("  ¿Dónde   está? "), "donde esta")
+
+    def test_normalize_answer_preserves_spanish_enye(self):
+        self.assertEqual(engine.normalize_answer("El niño está"), "el niño esta")
+        self.assertNotEqual(
+            engine.normalize_answer("año"), engine.normalize_answer("ano")
+        )
+
+    def test_multiple_choice_options_are_shuffled(self):
+        not_first_seen = False
+        for module_id in range(1, 21):
+            activities = engine._postprocess_activities(
+                engine._fallback_activities(THEORY, MODULE), module_id
+            )
+            choice = next(item for item in activities if item["kind"] == "multiple_choice")
+            self.assertIn(choice["answer"], choice["options"])
+            if choice["options"] and choice["options"][0] != choice["answer"]:
+                not_first_seen = True
+        self.assertTrue(not_first_seen)
 
     def test_multiple_choice_is_exact_after_normalization(self):
         activity = {"kind": "multiple_choice", "answer": "She is here."}
@@ -357,7 +376,7 @@ class LessonDatabaseTests(unittest.TestCase):
         self.assertEqual(snapshot["progress"]["total"], 1)
         self.assertEqual(database.get_module(module["id"])["activity_results"][0]["status"], "correct")
 
-    def test_reset_clears_board_and_progress(self):
+    def test_reset_preserves_board_and_clears_progress(self):
         module = self._first_module()
         database.save_lesson_board(module["id"], {"title": "Board", "activities": []})
         database.update_module_progress(
@@ -367,9 +386,105 @@ class LessonDatabaseTests(unittest.TestCase):
         )
         database.reset_lesson(module["id"])
         snapshot = database.get_lesson_snapshot(module["id"])
-        self.assertIsNone(snapshot["board"])
+        self.assertEqual(snapshot["board"]["title"], "Board")
         self.assertEqual(snapshot["progress"]["activity_index"], 0)
         self.assertEqual(snapshot["progress"]["activity_results"], [])
+
+    def test_static_lessons_seed_validates_and_populates_db(self):
+        seed = database.load_lessons_seed()
+        self.assertEqual(len(seed.get("en", {})), 40)
+        self.assertEqual(len(seed.get("es", {})), 40)
+        for lang in ("en", "es"):
+            for board in seed[lang].values():
+                self.assertEqual(engine.validate_board(board, lang), [])
+        module = self._first_module()
+        snapshot = database.get_lesson_snapshot(module["id"])
+        self.assertIsNotNone(snapshot["board"])
+        self.assertEqual(snapshot["board"].get("source"), "static-v1")
+
+    def _flashcard_id(self, term):
+        connection = database.get_connection()
+        row = connection.execute(
+            "SELECT id FROM flashcards WHERE LOWER(term) = LOWER(?)", (term,)
+        ).fetchone()
+        connection.close()
+        return row["id"]
+
+    def test_flashcard_update_resets_srs_and_rejects_duplicate(self):
+        database.save_flashcard("en", "A1", "hello", "olá", "Greetings")
+        card_id = self._flashcard_id("hello")
+        database.grade_flashcard(card_id, "good")
+        updated = database.update_flashcard(card_id, "hello", "oi", "Greetings", "A1")
+        self.assertEqual(updated["translation"], "oi")
+        self.assertEqual(updated["mastered_count"], 0)
+        self.assertEqual(updated["reps"], 0)
+        self.assertIsNotNone(updated["next_review_at"])
+
+        database.save_flashcard("en", "A1", "bye", "tchau", "Greetings")
+        with self.assertRaises(ValueError):
+            database.update_flashcard(card_id, "bye", "oi", "Greetings")
+        self.assertIsNone(database.update_flashcard(999999, "x", "y"))
+
+    def test_grade_hard_increments_reps_and_missing_cards_return_false(self):
+        database.save_flashcard("en", "A1", "cat", "gato")
+        card_id = self._flashcard_id("cat")
+        self.assertTrue(database.grade_flashcard(card_id, "hard"))
+        connection = database.get_connection()
+        row = connection.execute(
+            "SELECT reps FROM flashcards WHERE id = ?", (card_id,)
+        ).fetchone()
+        connection.close()
+        self.assertEqual(row["reps"], 1)
+        self.assertFalse(database.grade_flashcard(999999, "good"))
+        self.assertFalse(database.delete_flashcard(999999))
+        self.assertTrue(database.delete_flashcard(card_id))
+        self.assertFalse(database.delete_flashcard(card_id))
+
+    def test_log_mistake_deduplicates_identical_errors(self):
+        for _ in range(3):
+            database.log_mistake("en", "B1", "I goed yesterday.", True, "I went yesterday.", "Past", "note")
+        items = database.get_review_items("en")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["attempts"], 3)
+
+    def test_translation_cache_and_dictionary_layers(self):
+        dictionary.store_cache("en", "hello", "olá", source="llm", context="Hello there")
+        self.assertEqual(dictionary.lookup_cache("en", "hello", "Hello there"), "olá")
+        self.assertIsNone(dictionary.lookup_cache("en", "hello", "other context"))
+        dictionary.store_cache("en", "hello", "olá", source="llm")
+        self.assertEqual(dictionary.lookup_cache("en", "hello", "other context"), "olá")
+
+        import json as _json
+
+        source_path = os.path.join(self._tmp.name, "kaikki.jsonl")
+        entries = [
+            {
+                "word": "run", "lang_code": "en", "pos": "verb",
+                "forms": [{"word": "ran"}],
+                "senses": [{"glosses": ["to move fast"], "translations": [
+                    {"lang_code": "pt", "word": "correr"},
+                    {"lang_code": "es", "word": "correr"},
+                ]}],
+            },
+            {
+                "word": "perro", "lang_code": "es", "pos": "noun",
+                "translations": [{"lang_code": "pt", "word": "cão"}],
+            },
+        ]
+        with open(source_path, "w", encoding="utf-8") as handle:
+            for entry in entries:
+                handle.write(_json.dumps(entry, ensure_ascii=False) + "\n")
+        db_path = os.path.join(self._tmp.name, "dictionary.db")
+        result = dictionary.build_dictionary_db([source_path], db_path)
+        self.assertGreaterEqual(result["entries"], 3)
+        found = dictionary.lookup_dictionary_db("en", "ran", db_path=db_path)
+        self.assertEqual(found["translation"], "correr")
+        self.assertEqual(found["source"], "dictionary")
+        found_es = dictionary.lookup_dictionary_db("es", "PERRO", db_path=db_path)
+        self.assertEqual(found_es["translation"], "cão")
+
+        database.save_flashcard("en", "A1", "run", "correr (meu card)")
+        self.assertEqual(dictionary.lookup_personal("en", "run"), "correr (meu card)")
 
     def test_seed_expands_to_40_and_migration_preserves_progress(self):
         module = self._first_module()

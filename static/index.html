@@ -39,8 +39,8 @@
     crossorigin
   />
 
-  <link rel="stylesheet" href="/static/styles.css?v=3" />
-  <script src="/static/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+  <script src="/static/app.js?v=4" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -279,6 +279,7 @@
           <option value="audio">Ouvir → termo</option>
         </select>
         <button type="button" id="startStudyBtn" class="btn btn-primary">Treinar agora</button>
+        <button type="button" class="btn btn-ghost" data-action="create-card">Novo card</button>
       </div>
 
       <div id="studyStage" class="study-stage" hidden></div>
@@ -358,6 +359,7 @@
       </button>
     </div>
     <p id="selectionTerm" class="selection-term"></p>
+    <p id="selectionSource" class="selection-source"></p>
     <label class="selection-label" for="selectionTranslation">Tradução</label>
     <input
       id="selectionTranslation"
@@ -370,6 +372,38 @@
       <button type="button" class="btn btn-sm btn-ghost" data-action="speak-selection">Ouvir</button>
       <button type="button" class="btn btn-sm btn-primary" data-action="save-selection">Salvar card</button>
     </div>
+  </div>
+
+  <!-- Editor de flashcard -->
+  <div id="flashcardEditor" class="flashcard-editor-overlay" hidden>
+    <form id="flashcardEditorForm" class="flashcard-editor" role="dialog" aria-modal="true" aria-labelledby="flashcardEditorTitle">
+      <div class="selection-popover-head">
+        <span class="mono-tag" id="flashcardEditorTitle">Editar flashcard</span>
+        <button type="button" class="icon-btn" data-action="close-flashcard-editor" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <label class="selection-label" for="flashcardTerm">Termo</label>
+      <input id="flashcardTerm" class="text-input selection-input" type="text" autocomplete="off" required />
+      <label class="selection-label" for="flashcardTranslation">Tradução</label>
+      <input id="flashcardTranslation" class="text-input selection-input" type="text" autocomplete="off" required />
+      <label class="selection-label" for="flashcardContext">Contexto (opcional)</label>
+      <input id="flashcardContext" class="text-input selection-input" type="text" autocomplete="off" />
+      <label class="selection-label" for="flashcardLevel">Nível</label>
+      <select id="flashcardLevel" class="selection-input">
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+        <option value="C1">C1</option>
+      </select>
+      <div class="selection-actions">
+        <button type="button" class="btn btn-sm btn-ghost" data-action="speak-flashcard-editor">Ouvir termo</button>
+        <button type="submit" id="flashcardSaveBtn" class="btn btn-sm btn-primary">Salvar</button>
+      </div>
+    </form>
   </div>
 
   <div id="toastHost" class="toast-host" aria-live="assertive" aria-atomic="false"></div>

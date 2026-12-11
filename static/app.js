@@ -41,6 +41,7 @@ const state = {
   history: [],
   currentReading: null,
   flashcards: [],
+  editingCardId: null,
   pendingSelection: null,
   study: {
     active: false,
@@ -66,6 +67,7 @@ const state = {
   lessonReorder: [],
   lessonReorderIndex: -1,
   lessonLoading: false,
+  lessonChecking: false,
   memory: null,
 };
 
@@ -102,7 +104,20 @@ function toast(message, type = 'info') {
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(path, options);
+  const { timeoutMs = 180000, ...fetchOptions } = options;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let response;
+  try {
+    response = await fetch(path, { ...fetchOptions, signal: controller.signal });
+  } catch (error) {
+    clearTimeout(timer);
+    if (error.name === 'AbortError') {
+      throw new Error('A requisição demorou demais. Tente novamente.');
+    }
+    throw error;
+  }
+  clearTimeout(timer);
   if (!response.ok) {
     let detail = `Erro ${response.status}`;
     try {
@@ -568,7 +583,7 @@ function renderLessonBoard(board, module, progress) {
         <strong>Aula concluída</strong>
         <span>O conteúdo desta aula foi concluído antes da revisão atual e não possui board salvo.</span>
         <div class="lesson-review-actions">
-          <button type="button" class="btn btn-primary" data-action="regenerate-lesson" data-id="${
+          <button type="button" class="btn btn-primary" data-action="reset-lesson" data-id="${
             module.id
           }">Refazer aula</button>
           <button type="button" class="btn btn-ghost" data-action="close-lesson">Voltar à trilha</button>
@@ -579,7 +594,7 @@ function renderLessonBoard(board, module, progress) {
     container.innerHTML = `<div class="empty-state">
       <strong>Aula sem conteúdo</strong>
       <span>Gere a aula novamente para começar a praticar.</span>
-      <button type="button" class="btn btn-primary" data-action="regenerate-lesson" data-id="${
+      <button type="button" class="btn btn-primary" data-action="reset-lesson" data-id="${
         module.id
       }">Gerar aula</button>
     </div>`;
@@ -645,6 +660,7 @@ function renderLessonBoard(board, module, progress) {
         <span class="mono-tag">${escapeHtml(module.level)}</span>
         <span class="mono-tag">${escapeHtml(type.tag)}</span>
         <span class="module-status">${escapeHtml(status.label)}</span>
+        ${board.source ? '<span class="mono-tag">AULA PRONTA</span>' : ''}
       </div>
     </div>
 
@@ -676,9 +692,9 @@ function renderLessonBoard(board, module, progress) {
     </div>
 
     <div class="lesson-board-actions">
-      <button type="button" class="btn btn-sm btn-ghost" data-action="regenerate-lesson" data-id="${
+      <button type="button" class="btn btn-sm btn-ghost" data-action="reset-lesson" data-id="${
         module.id
-      }">Regerar aula</button>
+      }">Refazer aula</button>
     </div>`;
 
   loadLessonVideos(module);
@@ -909,7 +925,7 @@ function renderLessonReview() {
         }
       </section>
       <div class="lesson-review-actions">
-        <button type="button" class="btn btn-primary" data-action="regenerate-lesson" data-id="${
+        <button type="button" class="btn btn-primary" data-action="reset-lesson" data-id="${
           module.id
         }">Refazer aula</button>
         <button type="button" class="btn btn-ghost" data-action="close-lesson">Voltar à trilha</button>
@@ -934,6 +950,7 @@ async function startLesson(moduleId) {
 }
 
 async function openLesson(moduleId) {
+  if (state.lessonLoading) return;
   const stage = document.getElementById('lessonStage');
   const path = document.getElementById('curriculumPath');
   const board = document.getElementById('lessonBoard');
@@ -951,9 +968,7 @@ async function openLesson(moduleId) {
 
   try {
     let data = await api(`/api/lessons/${moduleId}`);
-    const needsStart =
-      data.module.status !== 'completed' &&
-      (!data.board || data.module.status === 'available');
+    const needsStart = data.module.status !== 'completed' && !data.board;
     if (needsStart) {
       data = await api(`/api/lessons/${moduleId}/start`, { method: 'POST' });
     }
@@ -987,7 +1002,7 @@ function applyLessonResult(data, wasCompleted) {
   }
 }
 
-function recordLessonMistake(index, userAnswer, correctAnswer) {
+function recordLessonMistake(index, userAnswer, correctAnswer, explanationPt = '') {
   const lesson = state.activeLesson;
   const board = state.lessonBoard;
   const activity = (board?.activities || [])[index] || {};
@@ -995,9 +1010,10 @@ function recordLessonMistake(index, userAnswer, correctAnswer) {
   let translation = '';
   if (activity.kind === 'translate') {
     translation = String(activity.prompt || '').trim();
-  } else {
-    translation = String(activity.prompt || '').trim();
-    if (translation === term) translation = '';
+  }
+  if (!translation) {
+    const example = (board?.examples || []).find((item) => item.target_sentence === term);
+    translation = String(example?.portuguese_translation || explanationPt || '').trim();
   }
   if (!term) return;
   const existing = state.lessonMistakes.find((item) => item.index === index);
@@ -1019,7 +1035,8 @@ function recordLessonMistake(index, userAnswer, correctAnswer) {
 
 async function checkLessonAnswer(value) {
   const lesson = state.activeLesson;
-  if (!lesson) return;
+  if (!lesson || state.lessonChecking) return;
+  state.lessonChecking = true;
   const index = lessonCurrentIndex();
   const answer = String(value ?? '').trim();
   if (!answer) {
@@ -1045,12 +1062,14 @@ async function checkLessonAnswer(value) {
       state.lessonMistakes = state.lessonMistakes.filter((item) => item.index !== index);
       toast('Correto!', 'success');
     } else {
-      recordLessonMistake(index, answer, data.answer);
+      recordLessonMistake(index, answer, data.answer, data.explanation_pt);
       toast('Quase! Veja o feedback e tente novamente.', 'info');
     }
     applyLessonResult(data, wasCompleted);
   } catch (error) {
     toast(`Não foi possível conferir: ${error.message}`, 'error');
+  } finally {
+    state.lessonChecking = false;
   }
 }
 
@@ -1147,22 +1166,22 @@ async function saveLessonCard(index) {
   }
 }
 
-async function regenerateLesson(moduleId) {
-  if (!window.confirm('Regerar esta aula? O progresso das atividades será reiniciado.')) {
+async function resetLessonPractice(moduleId) {
+  if (!window.confirm('Refazer esta aula? O conteúdo é o mesmo; só o progresso das atividades será reiniciado.')) {
     return;
   }
   const board = document.getElementById('lessonBoard');
   const previous = board.innerHTML;
   board.innerHTML = '<div class="skeleton-card"></div>';
   try {
-    const data = await api(`/api/lessons/${moduleId}/regenerate`, { method: 'POST' });
+    const data = await api(`/api/lessons/${moduleId}/reset`, { method: 'POST' });
     resetLessonSessionState();
     renderLessonSnapshot(data);
-    toast('Aula regenerada.', 'success');
+    toast('Aula reiniciada.', 'success');
     loadCurriculum(true);
   } catch (error) {
     board.innerHTML = previous;
-    toast(`Falha ao regenerar: ${error.message}`, 'error');
+    toast(`Falha ao reiniciar: ${error.message}`, 'error');
   }
 }
 
@@ -1532,12 +1551,21 @@ function selectionScopeFor(node) {
   return element.closest('.reading-passage, .bubble, .correction, .lesson-board');
 }
 
-function selectionContextFor(scope) {
+function selectionContextFor(scope, term = '') {
   if (!scope) return '';
-  return (scope.innerText || scope.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 700);
+  const text = (scope.innerText || scope.textContent || '').replace(/\s+/g, ' ').trim();
+  if (term) {
+    const index = text.toLowerCase().indexOf(term.toLowerCase());
+    if (index >= 0) {
+      const start = Math.max(0, index - 250);
+      const end = Math.min(text.length, index + term.length + 250);
+      return text.slice(start, end);
+    }
+  }
+  return text.slice(0, 700);
 }
 
-function selectionMetaFor(scope) {
+function selectionMetaFor(scope, term = '') {
   if (scope && scope.classList.contains('reading-passage') && state.currentReading) {
     return {
       level: state.currentReading.level || state.level,
@@ -1550,10 +1578,10 @@ function selectionMetaFor(scope) {
     return {
       level: state.activeLesson.module.level || state.level,
       title: state.activeLesson.module.title || 'Aula',
-      context: selectionContextFor(scope),
+      context: selectionContextFor(scope, term),
     };
   }
-  return { level: state.level, title: 'Conversa', context: selectionContextFor(scope) };
+  return { level: state.level, title: 'Conversa', context: selectionContextFor(scope, term) };
 }
 
 function handlePassageSelection() {
@@ -1582,7 +1610,8 @@ function openSelectionPopover(term, rect, scope) {
     return;
   }
 
-  const meta = selectionMetaFor(scope);
+  const meta = selectionMetaFor(scope, term);
+  const sourceEl = document.getElementById('selectionSource');
   const vocabulary = state.currentReading?.reading?.key_vocabulary || [];
   const match = scope?.classList?.contains('reading-passage')
     ? vocabulary.find((item) => item.term.trim().toLowerCase() === term.toLowerCase())
@@ -1603,6 +1632,7 @@ function openSelectionPopover(term, rect, scope) {
   input.value = cached;
   input.placeholder = cached ? 'Tradução em português...' : 'Traduzindo…';
   input.classList.toggle('is-loading', !cached);
+  if (sourceEl) sourceEl.textContent = cached ? (match ? 'Vocabulário do texto' : 'Cache local') : 'Buscando no dicionário…';
 
   popover.hidden = false;
   positionSelectionPopover(popover, rect);
@@ -1642,12 +1672,30 @@ async function translateSelection(term, cacheKey) {
     translationCache.set(cacheKey, data.translation);
     if (state.pendingSelection && state.pendingSelection.term === term) {
       state.pendingSelection.translation = data.translation;
+      state.pendingSelection.source = data.source || '';
+      state.pendingSelection.alternatives = data.alternatives || [];
       input.value = data.translation;
       input.placeholder = 'Tradução em português...';
+      const sourceEl = document.getElementById('selectionSource');
+      if (sourceEl) {
+        const labels = {
+          dictionary: 'Dicionário local',
+          personal: 'Seus flashcards',
+          cache: 'Cache local',
+          argos: 'Offline (Argos)',
+          llm: 'IA local',
+        };
+        const alternatives = (data.alternatives || []).filter((item) => item !== data.translation);
+        sourceEl.textContent =
+          (labels[data.source] || 'Tradução') +
+          (alternatives.length ? ` · alternativas: ${alternatives.join(' · ')}` : '');
+      }
     }
   } catch (error) {
     if (state.pendingSelection && state.pendingSelection.term === term) {
       input.placeholder = 'IA indisponível — escreva a tradução';
+      const sourceEl = document.getElementById('selectionSource');
+      if (sourceEl) sourceEl.textContent = 'Não encontrada — edite manualmente';
       toast('Não foi possível traduzir automaticamente. Edite a tradução manualmente.', 'info');
     }
   } finally {
@@ -1890,6 +1938,7 @@ function flashcardTemplate(card) {
       <div class="flashcard-actions">
         <div class="flashcard-tools">
           <button type="button" class="btn btn-sm btn-ghost" data-action="speak" data-text="${term}">Ouvir</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="edit-card" data-id="${card.id}">Editar</button>
           <button type="button" class="icon-btn danger" data-action="delete-card" data-id="${card.id}" aria-label="Excluir flashcard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/>
@@ -1978,6 +2027,73 @@ async function deleteCard(id, button) {
   }
 }
 
+/* ----- Editar / criar flashcard ----- */
+
+function openFlashcardEditor(card) {
+  const overlay = document.getElementById('flashcardEditor');
+  if (!overlay) return;
+  state.editingCardId = card ? card.id : null;
+  document.getElementById('flashcardEditorTitle').textContent = card ? 'Editar flashcard' : 'Novo flashcard';
+  document.getElementById('flashcardTerm').value = card?.term || '';
+  document.getElementById('flashcardTranslation').value = card?.translation || '';
+  document.getElementById('flashcardContext').value = card?.context_title || '';
+  document.getElementById('flashcardLevel').value = card?.level || state.level || 'B1';
+  overlay.hidden = false;
+  document.getElementById('flashcardTerm').focus();
+}
+
+function closeFlashcardEditor() {
+  const overlay = document.getElementById('flashcardEditor');
+  if (overlay) overlay.hidden = true;
+  state.editingCardId = null;
+}
+
+async function saveFlashcardEditor(button) {
+  const term = document.getElementById('flashcardTerm').value.trim();
+  const translation = document.getElementById('flashcardTranslation').value.trim();
+  if (!term || !translation) {
+    toast('Informe termo e tradução.', 'info');
+    return;
+  }
+  const payload = {
+    lang: state.lang,
+    level: document.getElementById('flashcardLevel').value,
+    term,
+    translation,
+    context_title: document.getElementById('flashcardContext').value.trim(),
+  };
+  if (button) button.disabled = true;
+  try {
+    if (state.editingCardId) {
+      await api(`/api/flashcards/${state.editingCardId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      toast('Flashcard atualizado.', 'success');
+    } else {
+      const data = await api('/api/flashcards', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      toast(data.created === false ? 'Esse card já existia.' : 'Flashcard criado.', 'success');
+    }
+    const termKey = term.toLowerCase();
+    for (const key of [...translationCache.keys()]) {
+      if (key.startsWith(`${state.lang}|`) && key.toLowerCase().includes(termKey)) {
+        translationCache.delete(key);
+      }
+    }
+    closeFlashcardEditor();
+    await loadFlashcards();
+  } catch (error) {
+    toast(`Não foi possível salvar o card: ${error.message}`, 'error');
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
 /* ----- Sessão de treino ----- */
 
 const STUDY_MODE_META = {
@@ -1989,8 +2105,10 @@ const STUDY_MODE_META = {
 function normalizeAnswer(value) {
   return String(value ?? '')
     .toLowerCase()
+    .replaceAll('ñ', '\ue000')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replaceAll('\ue000', 'ñ')
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -2216,7 +2334,7 @@ function reviewTemplate(item) {
     <article class="review-card">
       <div class="review-head">
         <span class="review-topic">${escapeHtml(item.topic || 'Geral')}</span>
-        <span class="review-count">Revisado ${item.reviewed_count}x</span>
+        <span class="review-count">Revisado ${item.reviewed_count}x${item.attempts > 1 ? ` · erro ${item.attempts}x` : ''}</span>
       </div>
       <p class="review-wrong">${escapeHtml(item.user_input)}</p>
       <p class="review-right">✓ ${escapeHtml(item.corrected)}</p>
@@ -2527,6 +2645,20 @@ function handleActionClick(event) {
     case 'delete-card':
       deleteCard(Number(button.dataset.id), button);
       break;
+    case 'edit-card': {
+      const card = (state.flashcards || []).find((item) => item.id === Number(button.dataset.id));
+      openFlashcardEditor(card || null);
+      break;
+    }
+    case 'create-card':
+      openFlashcardEditor(null);
+      break;
+    case 'close-flashcard-editor':
+      closeFlashcardEditor();
+      break;
+    case 'speak-flashcard-editor':
+      readAloud(document.getElementById('flashcardTerm')?.value || '');
+      break;
     case 'mark-review':
       markReviewDone(Number(button.dataset.id), button);
       break;
@@ -2536,8 +2668,8 @@ function handleActionClick(event) {
     case 'close-lesson':
       closeLesson();
       break;
-    case 'regenerate-lesson':
-      regenerateLesson(Number(button.dataset.id));
+    case 'reset-lesson':
+      resetLessonPractice(Number(button.dataset.id));
       break;
     case 'lesson-answer-choice':
       checkLessonAnswer(button.dataset.value || '');
@@ -2664,6 +2796,10 @@ function init() {
       event.preventDefault();
       checkLessonAnswer(document.getElementById('lessonAnswerInput')?.value || '');
     }
+    if (event.target.id === 'flashcardEditorForm') {
+      event.preventDefault();
+      saveFlashcardEditor(document.getElementById('flashcardSaveBtn'));
+    }
   });
 
   document.getElementById('stopAudioBtn').addEventListener('click', stopAudio);
@@ -2687,7 +2823,10 @@ function init() {
     closeSelectionPopover();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeSelectionPopover();
+    if (event.key === 'Escape') {
+      closeSelectionPopover();
+      closeFlashcardEditor();
+    }
   });
   window.addEventListener('scroll', () => {
     const popover = document.getElementById('selectionPopover');

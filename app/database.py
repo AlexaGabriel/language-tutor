@@ -5,9 +5,11 @@ from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 
-DB_PATH = "study_logs.db"
+DB_PATH = str(Path(__file__).resolve().parent.parent / "study_logs.db")
 BASE_DIR = Path(__file__).resolve().parent
 CURRICULUM_SEED_PATH = BASE_DIR / "curriculum_seed.json"
+LESSONS_SEED_PATH = BASE_DIR / "lessons_seed.json"
+LESSONS_CACHE: dict | None = None
 
 LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"]
 RECENT_MISTAKE_DAYS = 30
@@ -41,9 +43,11 @@ STOPWORDS = {
 
 
 def get_connection():
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False, timeout=15)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA journal_mode = WAL")
+    conn.execute("PRAGMA busy_timeout = 15000")
     return conn
 
 
@@ -94,6 +98,39 @@ def init_db():
             topic TEXT,
             explanation TEXT,
             reviewed_count INTEGER DEFAULT 0
+        )
+    """)
+    mistake_columns = {
+        row[1] for row in cursor.execute("PRAGMA table_info(mistakes)").fetchall()
+    }
+    if "attempts" not in mistake_columns:
+        cursor.execute(
+            "ALTER TABLE mistakes ADD COLUMN attempts INTEGER DEFAULT 1"
+        )
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS translation_cache (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            language TEXT NOT NULL,
+            source_norm TEXT NOT NULL,
+            context_hash TEXT NOT NULL DEFAULT '',
+            translation TEXT NOT NULL,
+            source TEXT NOT NULL DEFAULT 'llm',
+            created_at TEXT,
+            updated_at TEXT,
+            UNIQUE(language, source_norm, context_hash)
+        )
+    """)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS lesson_judgements (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            module_key TEXT NOT NULL,
+            activity_index INTEGER NOT NULL,
+            answer_norm TEXT NOT NULL,
+            equivalent INTEGER NOT NULL DEFAULT 0,
+            corrected TEXT DEFAULT '',
+            explanation_pt TEXT DEFAULT '',
+            created_at TEXT,
+            UNIQUE(module_key, activity_index, answer_norm)
         )
     """)
     cursor.execute("""
@@ -239,6 +276,7 @@ def init_db():
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_memories_lang_category ON student_memories(language, category)")
 
     _seed_curriculum(conn)
+    _seed_lesson_boards(conn)
     conn.commit()
     conn.close()
 
@@ -606,7 +644,6 @@ def reset_lesson(module_id: int) -> dict:
         raise ValueError("Este módulo ainda está bloqueado.")
     conn = get_connection()
     conn.execute("DELETE FROM lesson_messages WHERE module_id = ?", (module_id,))
-    conn.execute("DELETE FROM lesson_boards WHERE module_id = ?", (module_id,))
     conn.execute(
         """UPDATE curriculum_modules
            SET status = 'in_progress', score = 0, mastered_concepts = '[]',
@@ -647,6 +684,53 @@ def get_lesson_board(module_id: int) -> dict | None:
     except (TypeError, ValueError):
         return None
     return board if isinstance(board, dict) else None
+
+
+def load_lessons_seed() -> dict:
+    global LESSONS_CACHE
+    if LESSONS_CACHE is not None:
+        return LESSONS_CACHE
+    if not LESSONS_SEED_PATH.exists():
+        LESSONS_CACHE = {}
+        return LESSONS_CACHE
+    try:
+        with LESSONS_SEED_PATH.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        LESSONS_CACHE = {}
+        return LESSONS_CACHE
+    LESSONS_CACHE = data if isinstance(data, dict) else {}
+    return LESSONS_CACHE
+
+
+def get_static_lesson_board(module: dict) -> dict | None:
+    seed = load_lessons_seed().get(module.get("language", ""), {})
+    if not isinstance(seed, dict):
+        return None
+    board = seed.get(str(module.get("order_index")))
+    return dict(board) if isinstance(board, dict) else None
+
+
+def _seed_lesson_boards(conn) -> None:
+    seed = load_lessons_seed()
+    if not seed:
+        return
+    rows = conn.execute(
+        """SELECT cm.id, cm.language, cm.order_index
+           FROM curriculum_modules cm
+           LEFT JOIN lesson_boards lb ON lb.module_id = cm.id
+           WHERE lb.module_id IS NULL"""
+    ).fetchall()
+    for row in rows:
+        board = seed.get(row["language"], {}).get(str(row["order_index"]))
+        if not isinstance(board, dict):
+            continue
+        conn.execute(
+            """INSERT INTO lesson_boards (module_id, board_json, version, created_at)
+               VALUES (?, ?, 3, ?)
+               ON CONFLICT(module_id) DO NOTHING""",
+            (row["id"], json.dumps(board, ensure_ascii=False), _now()),
+        )
 
 
 def delete_lesson_board(module_id: int):
@@ -713,12 +797,24 @@ def log_mistake(lang: str, level: str, user_input: str, has_error: bool, correct
     if not has_error:
         return
     conn = get_connection()
-    conn.execute(
-        """INSERT INTO mistakes
-           (timestamp, language, level, user_input, corrected, topic, explanation, reviewed_count)
-           VALUES (?, ?, ?, ?, ?, ?, ?, 0)""",
-        (datetime.now().isoformat(), lang, level, user_input, corrected, topic, explanation)
-    )
+    existing = conn.execute(
+        """SELECT id FROM mistakes
+           WHERE language = ? AND user_input = ? AND corrected = ? AND topic = ?
+           ORDER BY id DESC LIMIT 1""",
+        (lang, user_input, corrected, topic),
+    ).fetchone()
+    if existing is not None:
+        conn.execute(
+            "UPDATE mistakes SET attempts = COALESCE(attempts, 1) + 1, timestamp = ? WHERE id = ?",
+            (_now(), existing["id"]),
+        )
+    else:
+        conn.execute(
+            """INSERT INTO mistakes
+               (timestamp, language, level, user_input, corrected, topic, explanation, reviewed_count, attempts)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 0, 1)""",
+            (_now(), lang, level, user_input, corrected, topic, explanation),
+        )
     conn.commit()
     conn.close()
 
@@ -736,7 +832,7 @@ def get_top_weaknesses(lang_code: str, limit: int = 3) -> list[str]:
 def get_review_items(lang_code: str, limit: int = 5) -> list[dict]:
     conn = get_connection()
     rows = conn.execute(
-        "SELECT id, user_input, corrected, topic, explanation, reviewed_count FROM mistakes WHERE language = ? ORDER BY reviewed_count ASC, id DESC LIMIT ?",
+        "SELECT id, user_input, corrected, topic, explanation, reviewed_count, COALESCE(attempts, 1) AS attempts FROM mistakes WHERE language = ? ORDER BY reviewed_count ASC, id DESC LIMIT ?",
         (lang_code, limit)
     ).fetchall()
     conn.close()
@@ -834,14 +930,16 @@ def get_flashcards(lang_code: str) -> list[dict]:
     return [dict(r) for r in rows]
 
 
-def increment_flashcard(card_id: int):
+def increment_flashcard(card_id: int) -> bool:
     conn = get_connection()
-    conn.execute("UPDATE flashcards SET mastered_count = mastered_count + 1 WHERE id = ?", (card_id,))
+    cursor = conn.execute("UPDATE flashcards SET mastered_count = mastered_count + 1 WHERE id = ?", (card_id,))
     conn.commit()
+    found = cursor.rowcount > 0
     conn.close()
+    return found
 
 
-def grade_flashcard(card_id: int, grade: str):
+def grade_flashcard(card_id: int, grade: str) -> bool:
     conn = get_connection()
     row = conn.execute(
         "SELECT interval_days, ease, reps, lapses FROM flashcards WHERE id = ?",
@@ -849,7 +947,7 @@ def grade_flashcard(card_id: int, grade: str):
     ).fetchone()
     if row is None:
         conn.close()
-        return
+        return False
     interval = float(row["interval_days"] or 0)
     ease = float(row["ease"] or 2.5)
     reps = int(row["reps"] or 0)
@@ -868,6 +966,7 @@ def grade_flashcard(card_id: int, grade: str):
     elif grade == "hard":
         interval = max(1.0, round((interval or 1.0) * 1.2, 2))
         ease = max(1.3, ease - 0.05)
+        reps += 1
         due = now + timedelta(days=interval)
         conn.execute(
             """UPDATE flashcards SET mastered_count = MAX(0, mastered_count - 1),
@@ -889,13 +988,144 @@ def grade_flashcard(card_id: int, grade: str):
         )
     conn.commit()
     conn.close()
+    return True
 
 
-def delete_flashcard(card_id: int):
+def update_flashcard(
+    card_id: int,
+    term: str,
+    translation: str,
+    context_title: str = "",
+    level: str | None = None,
+) -> dict | None:
+    clean_term = str(term or "").strip()
+    clean_translation = str(translation or "").strip()
+    clean_context = str(context_title or "").strip()
+    if not clean_term or not clean_translation:
+        raise ValueError("Termo e tradução são obrigatórios.")
     conn = get_connection()
-    conn.execute("DELETE FROM flashcards WHERE id = ?", (card_id,))
+    row = conn.execute("SELECT * FROM flashcards WHERE id = ?", (card_id,)).fetchone()
+    if row is None:
+        conn.close()
+        return None
+    duplicate = conn.execute(
+        """SELECT id FROM flashcards
+           WHERE language = ? AND LOWER(term) = LOWER(?) AND id != ?""",
+        (row["language"], clean_term, card_id),
+    ).fetchone()
+    if duplicate is not None:
+        conn.close()
+        raise ValueError("TERMO_DUPLICADO")
+    content_changed = (
+        clean_term != (row["term"] or "").strip()
+        or clean_translation != (row["translation"] or "").strip()
+    )
+    new_level = level if level else row["level"]
+    if content_changed:
+        conn.execute(
+            """UPDATE flashcards
+               SET term = ?, translation = ?, context_title = ?, level = ?,
+                   mastered_count = 0, interval_days = 0, reps = 0, next_review_at = ?
+               WHERE id = ?""",
+            (clean_term, clean_translation, clean_context, new_level, _now(), card_id),
+        )
+    else:
+        conn.execute(
+            """UPDATE flashcards
+               SET term = ?, translation = ?, context_title = ?, level = ?
+               WHERE id = ?""",
+            (clean_term, clean_translation, clean_context, new_level, card_id),
+        )
+    conn.commit()
+    updated = conn.execute("SELECT * FROM flashcards WHERE id = ?", (card_id,)).fetchone()
+    conn.close()
+    return dict(updated) if updated else None
+
+
+def get_cached_translation(lang: str, source_norm: str, context_hash: str = "") -> str | None:
+    conn = get_connection()
+    row = conn.execute(
+        """SELECT translation FROM translation_cache
+           WHERE language = ? AND source_norm = ? AND context_hash = ?
+           LIMIT 1""",
+        (lang, source_norm, context_hash),
+    ).fetchone()
+    if row is None and context_hash:
+        row = conn.execute(
+            """SELECT translation FROM translation_cache
+               WHERE language = ? AND source_norm = ? AND context_hash = ''
+               LIMIT 1""",
+            (lang, source_norm),
+        ).fetchone()
+    conn.close()
+    return row["translation"] if row else None
+
+
+def set_cached_translation(
+    lang: str, source_norm: str, translation: str, source: str = "llm", context_hash: str = ""
+) -> None:
+    clean = str(translation or "").strip()
+    if not clean or not source_norm:
+        return
+    conn = get_connection()
+    conn.execute(
+        """INSERT INTO translation_cache
+               (language, source_norm, context_hash, translation, source, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(language, source_norm, context_hash) DO UPDATE SET
+               translation = excluded.translation,
+               source = excluded.source,
+               updated_at = excluded.updated_at""",
+        (lang, source_norm, context_hash, clean, source, _now(), _now()),
+    )
     conn.commit()
     conn.close()
+
+
+def get_lesson_judgement(module_key: str, activity_index: int, answer_norm: str) -> dict | None:
+    conn = get_connection()
+    row = conn.execute(
+        """SELECT equivalent, corrected, explanation_pt FROM lesson_judgements
+           WHERE module_key = ? AND activity_index = ? AND answer_norm = ?""",
+        (module_key, int(activity_index), answer_norm),
+    ).fetchone()
+    conn.close()
+    if row is None:
+        return None
+    return {
+        "equivalent": bool(row["equivalent"]),
+        "corrected": row["corrected"] or "",
+        "explanation_pt": row["explanation_pt"] or "",
+    }
+
+
+def set_lesson_judgement(
+    module_key: str, activity_index: int, answer_norm: str,
+    equivalent: bool, corrected: str = "", explanation_pt: str = "",
+) -> None:
+    conn = get_connection()
+    conn.execute(
+        """INSERT INTO lesson_judgements
+               (module_key, activity_index, answer_norm, equivalent, corrected, explanation_pt, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(module_key, activity_index, answer_norm) DO UPDATE SET
+               equivalent = excluded.equivalent,
+               corrected = excluded.corrected,
+               explanation_pt = excluded.explanation_pt""",
+        (module_key, int(activity_index), answer_norm, 1 if equivalent else 0,
+         corrected or "", explanation_pt or "", _now()),
+    )
+    conn.commit()
+    conn.close()
+
+
+def delete_flashcard(card_id: int) -> bool:
+    conn = get_connection()
+    cursor = conn.execute("DELETE FROM flashcards WHERE id = ?", (card_id,))
+    conn.commit()
+    deleted = cursor.rowcount > 0
+    conn.close()
+    return deleted
 
 
 def get_session_context(lang_code: str) -> dict:

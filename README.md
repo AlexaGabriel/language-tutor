@@ -42,11 +42,11 @@ bordas sólidas e sombras deslocadas. Sem gradientes neon, sem glassmorphism, se
 | Recurso | O que faz |
 | --- | --- |
 | **Conversa com correção** | O tutor responde no idioma alvo, adapta o vocabulário ao seu nível CEFR e corrige erros com explicação em português. |
-| **Modo Professor** | Trilha adaptativa A1–C1 com 40 módulos base por idioma, organizados em unidades e temas gerais, com aulas guiadas, diálogos, checkpoints, missões e reforço automático. |
+| **Modo Professor** | Trilha adaptativa A1–C1 com 40 aulas prontas por idioma (seed local, sem esperar o modelo ao abrir), correção determinística nas atividades objetivas e juiz de IA apenas nas respostas abertas de tradução. |
 | **Voz de ida e volta** | Fale pelo microfone (Whisper/faster-whisper) e ouça as respostas (Piper TTS), com velocidade ajustável. |
 | **Leitura guiada** | Gera textos no seu nível sobre qualquer tema, com vocabulário-chave e pergunta de compreensão. |
-| **Flashcards** | Salve expressões da leitura, ouça a pronúncia e avalie seu domínio com Errei / Difícil / Dominei. |
-| **Tradução por seleção** | Selecione texto na conversa, leitura ou aula para traduzir, ouvir e salvar como card. |
+| **Flashcards** | Salve expressões da leitura, ouça a pronúncia, avalie seu domínio com Errei / Difícil / Dominei e edite ou crie cards manualmente. |
+| **Tradução por seleção** | Selecione texto na conversa, leitura ou aula para traduzir no dicionário offline/cache local (com fallback para IA), ouvir e salvar como card. |
 | **Vídeos com contexto** | Cada aula sugere links externos curados por nível/tema e uma busca no YouTube sobre o assunto. |
 | **Revisão de erros** | Todos os erros viram itens de revisão com a versão corrigida e a explicação. |
 | **Progresso** | XP, módulos concluídos, erros, revisões, tópicos de atenção e módulo atual. |
@@ -79,6 +79,12 @@ flowchart LR
 O front-end chama a API, que monta o prompt com nível, cenário, erros recorrentes, memória do aluno e
 contexto da trilha. A resposta do modelo é validada com Pydantic antes de ser salva e devolvida à
 interface. O currículo, as aulas, a memória estruturada e o XP ficam no mesmo SQLite local.
+
+As 80 aulas base são um seed estático (`app/lessons_seed.json`) inserido no banco na inicialização;
+o Ollama só é chamado ao abrir uma aula se ela ainda não tiver board e não existir no seed (aulas de
+reforço pessoais). "Refazer aula" reutiliza o mesmo board e só limpa o progresso. Para regerar o seed
+com conteúdo revisado pela IA local, rode uma vez `scripts/pregenerate_lessons.py` com o servidor
+parado.
 
 ## Demonstração
 
@@ -185,6 +191,20 @@ Abra [http://127.0.0.1:8010](http://127.0.0.1:8010).
 O motor detecta CUDA automaticamente via `ctranslate2`. Com GPU, usa `float16`; sem GPU, usa `int8` em CPU.
 As dependências `nvidia-*` do `requirements.txt` são opcionais — remova-as se quiser uma instalação apenas de CPU.
 
+## Dicionário offline (opcional)
+
+A tradução por seleção consulta, nesta ordem: seus flashcards, cache persistente no SQLite,
+`data/dictionary.db` local e (para frases) Argos Translate — só então cai para o Ollama, gravando o
+resultado no cache. Para construir o dicionário local a partir do Wiktionary (Kaikki/Wiktextract):
+
+```powershell
+.\venv\Scripts\python.exe scripts\build_dictionary.py --input-en <enwiktionary.jsonl.gz> --input-es <eswiktionary.jsonl.gz>
+```
+
+Sem o arquivo, o app continua funcionando com flashcards + cache + IA. Para tradução offline de
+frases, instale `requirements-dictionary.txt` e os modelos `translate-en_pt` / `translate-es_pt` do
+Argos. `data/dictionary.db` não é versionado (ver `.gitignore`); a fonte é CC BY-SA (Wiktionary).
+
 ## Uso rápido
 
 1. Escolha **idioma**, **nível** e **cenário** no topo.
@@ -206,9 +226,15 @@ language-tutor/
 │  ├─ main.py            # rotas da API e montagem do front
 │  ├─ tutor_engine.py    # Ollama, Whisper, Piper e prompts
 │  ├─ database.py        # SQLite: currículo, aulas, memória, erros e progresso
+│  ├─ dictionary.py      # dicionário offline em camadas (pessoal/cache/SQLite/Argos)
 │  ├─ curriculum_seed.json # 40 módulos base por idioma (A1–C1)
+│  ├─ lessons_seed.json  # 80 aulas prontas validadas (40 por idioma)
 │  ├─ videos_seed.json   # catálogo curado de canais e vídeos por nível/tema
 │  └─ __init__.py
+├─ scripts/
+│  ├─ build_lessons_seed.py    # regenera lessons_seed.json (determinístico)
+│  ├─ pregenerate_lessons.py   # pré-geração única com IA local para o seed
+│  └─ build_dictionary.py      # constrói data/dictionary.db do Wiktionary
 ├─ static/
 │  ├─ index.html         # estrutura da interface
 │  ├─ styles.css         # design system editorial
@@ -240,18 +266,20 @@ language-tutor/
 | `POST` | `/api/chat/reset/{lang}` | Salva a memória e inicia uma nova conversa. |
 | `GET` | `/api/curriculum/{lang}` | Retorna a trilha adaptativa com módulos e progresso. |
 | `GET` | `/api/lessons/{id}` | Carrega o quadro, o histórico e o progresso de uma aula. |
-| `POST` | `/api/lessons/{id}/start` | Inicia ou retoma uma aula e gera o quadro se necessário. |
-| `POST` | `/api/lessons/{id}/turn` | Avalia uma resposta, atualiza XP e avança o passo. |
-| `POST` | `/api/lessons/{id}/audio` | Transcreve e avalia uma resposta falada na aula. |
-| `POST` | `/api/lessons/{id}/reset` | Reinicia a aula sem apagar o XP já conquistado. |
+| `POST` | `/api/lessons/{id}/start` | Inicia ou retoma uma aula; usa a aula pronta do seed quando existe. |
+| `POST` | `/api/lessons/{id}/check` | Confere a resposta da atividade atual (com juiz de IA cacheado apenas em tradução aberta). |
+| `POST` | `/api/lessons/{id}/reveal` | Revela a resposta da atividade atual. |
+| `POST` | `/api/lessons/{id}/advance` | Avança para a próxima atividade. |
+| `POST` | `/api/lessons/{id}/reset` | Refaz a mesma aula (sem gerar novo conteúdo), sem apagar o XP já conquistado. |
 | `POST` | `/api/read` | Gera um texto de leitura no nível atual. |
 | `POST` | `/api/read/answer` | Avalia a resposta de compreensão. |
-| `POST` | `/api/translate` | Traduz um termo ou texto para português (com cache local). |
+| `POST` | `/api/translate` | Traduz um termo ou texto para português (dicionário/cache local primeiro; retorna `source` e `alternatives`). |
 | `GET` | `/api/videos/{lang}` | Retorna vídeos externos curados por nível/tema e uma busca no YouTube. |
 | `POST` | `/api/tts` | Gera áudio para um texto qualquer. |
 | `GET` | `/api/review/{lang}` | Lista os erros para revisão. |
 | `POST` | `/api/review/{id}/done` | Marca um erro como revisado. |
 | `POST` | `/api/flashcards` | Salva um flashcard. |
+| `PUT` | `/api/flashcards/{id}` | Edita termo/tradução/contexto/nível (404 se não existe; 409 se o termo colide no idioma). |
 | `GET` | `/api/flashcards/{lang}` | Lista os flashcards do idioma. |
 | `POST` | `/api/flashcards/{id}/grade` | Avalia um card: `again`, `hard` ou `good`. |
 | `POST` | `/api/flashcards/{id}/master` | Incrementa o domínio do card (compatibilidade). |
@@ -273,6 +301,9 @@ language-tutor/
 ## Roadmap
 
 - [ ] Mais idiomas além de inglês e espanhol
+- [x] Aulas base prontas em seed local (sem gerar com IA ao abrir)
+- [x] Dicionário offline em camadas para tradução por seleção
+- [x] Editar e criar flashcards manualmente na interface
 - [ ] Exportar/importar flashcards (CSV/Anki)
 - [ ] Metas diárias e sequência de estudos
 - [ ] Modo noturno

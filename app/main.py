@@ -1,6 +1,8 @@
 import os
 import json
 import tempfile
+import threading
+from pathlib import Path
 from urllib.parse import quote_plus
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -11,7 +13,8 @@ from app.database import (
     init_db, get_level, set_level, log_mistake,
     get_review_items, increment_review, get_stats,
     save_flashcard, get_flashcards, increment_flashcard, grade_flashcard,
-    delete_flashcard,
+    update_flashcard, delete_flashcard,
+    get_static_lesson_board, get_lesson_judgement, set_lesson_judgement,
     get_session_context, update_session_scenario, save_chat_message,
     get_chat_history, clear_chat_history, update_session_summary,
     get_curriculum, get_module, set_module_in_progress,
@@ -23,15 +26,17 @@ from app.database import (
 from app.tutor_engine import (
     LANGUAGES, LEVEL_CONFIGS, SCENARIOS, synthesize_base64_wav,
     transcribe_audio_file, generate_tutor_turn,
-    generate_reading_exercise, evaluate_reading_answer, translate_term, translate_text,
+    generate_reading_exercise, evaluate_reading_answer,
+    translate_term_detailed, translate_text_detailed,
     update_long_term_memory, extract_and_store_memories,
     generate_lesson_board, validate_board, sanitize_board,
-    evaluate_activity, activity_feedback,
+    evaluate_activity, activity_feedback, judge_lesson_answer, normalize_answer,
 )
 
 init_db()
 app = FastAPI(title="Personal AI Language Tutor")
-app.mount("/static", StaticFiles(directory="static"), name="static")
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 # --- Schemas ---
 class ChatRequest(BaseModel):
@@ -87,13 +92,32 @@ class LessonRevealRequest(BaseModel):
 class LessonAdvanceRequest(BaseModel):
     activity_index: int
 
+class FlashcardUpdateRequest(BaseModel):
+    term: str
+    translation: str
+    context_title: str = ""
+    level: str | None = None
+
+
+def _require_lang(lang: str) -> str:
+    if lang not in LANGUAGES:
+        raise HTTPException(status_code=400, detail="Idioma não suportado.")
+    return lang
+
+
+def _require_level(level: str) -> str:
+    if level not in LEVEL_CONFIGS:
+        raise HTTPException(status_code=400, detail="Nível inválido.")
+    return level
+
 # --- Rotas ---
 @app.get("/")
 def serve_home():
-    return FileResponse("static/index.html")
+    return FileResponse(str(STATIC_DIR / "index.html"))
 
 @app.get("/api/init/{lang}")
 def init_session(lang: str):
+    _require_lang(lang)
     level = get_level(lang)
     ctx = get_session_context(lang)
     scenario = ctx.get("scenario", "daily")
@@ -119,25 +143,34 @@ def init_session(lang: str):
 
 @app.post("/api/level")
 def update_level(req: LevelRequest):
-    if req.level in LEVEL_CONFIGS and req.lang in LANGUAGES:
-        set_level(req.lang, req.level)
+    _require_lang(req.lang)
+    _require_level(req.level)
+    set_level(req.lang, req.level)
     return init_session(req.lang)
 
 @app.post("/api/scenario")
 def change_scenario(req: ScenarioRequest):
-    if req.scenario in SCENARIOS and req.lang in LANGUAGES:
-        update_session_scenario(req.lang, req.scenario)
+    _require_lang(req.lang)
+    if req.scenario not in SCENARIOS:
+        raise HTTPException(status_code=400, detail="Cenário inválido.")
+    update_session_scenario(req.lang, req.scenario)
     return init_session(req.lang)
 
 @app.post("/api/chat/reset/{lang}")
 def reset_chat(lang: str):
+    _require_lang(lang)
     old_history = get_chat_history(lang, limit=12)
     if len(old_history) >= 2:
-        update_long_term_memory(lang, [{"role": m["role"], "content": m["content"]} for m in old_history])
+        threading.Thread(
+            target=update_long_term_memory,
+            args=(lang, [{"role": m["role"], "content": m["content"]} for m in old_history]),
+            daemon=True,
+        ).start()
     clear_chat_history(lang)
     return init_session(lang)
 
 def _process_turn(lang: str, user_text: str) -> dict:
+    _require_lang(lang)
     level = get_level(lang)
     ctx = get_session_context(lang)
     scenario = ctx.get("scenario", "daily")
@@ -158,11 +191,15 @@ def _process_turn(lang: str, user_text: str) -> dict:
     updated_hist = get_chat_history(lang, limit=20)
     user_turns = sum(1 for message in updated_hist if message["role"] == "user")
     if user_turns and user_turns % 4 == 0:
-        extract_and_store_memories(
-            lang,
-            [{"role": m["role"], "content": m["content"]} for m in updated_hist],
-            source="chat",
-        )
+        threading.Thread(
+            target=extract_and_store_memories,
+            args=(
+                lang,
+                [{"role": m["role"], "content": m["content"]} for m in updated_hist],
+            ),
+            kwargs={"source": "chat"},
+            daemon=True,
+        ).start()
 
     audio_b64 = synthesize_base64_wav(tutor_resp.spoken_reply, lang, level)
     return {
@@ -200,6 +237,7 @@ async def chat_audio(
 
 @app.post("/api/read")
 def create_reading(req: ReadRequest):
+    _require_lang(req.lang)
     level = get_level(req.lang)
     reading = generate_reading_exercise(req.lang, level, req.topic)
     question_audio = synthesize_base64_wav(reading.comprehension_question, req.lang, level)
@@ -211,6 +249,7 @@ def create_reading(req: ReadRequest):
 
 @app.post("/api/read/answer")
 def answer_reading(req: ReadingAnswerRequest):
+    _require_lang(req.lang)
     level = get_level(req.lang)
     tutor_resp = evaluate_reading_answer(req.lang, level, req.passage_text, req.question, req.answer)
     log_mistake(
@@ -227,12 +266,14 @@ def answer_reading(req: ReadingAnswerRequest):
 
 @app.post("/api/tts")
 def speak_custom_text(req: TTSRequest):
+    _require_lang(req.lang)
     level = get_level(req.lang)
     audio_b64 = synthesize_base64_wav(req.text, req.lang, level)
     return {"audio_base64": audio_b64}
 
 @app.get("/api/review/{lang}")
 def get_reviews(lang: str):
+    _require_lang(lang)
     return {"items": get_review_items(lang)}
 
 @app.post("/api/review/{mistake_id}/done")
@@ -243,12 +284,19 @@ def mark_reviewed(mistake_id: int):
 @app.post("/api/translate")
 @app.post("/api/flashcards/translate")
 def translate_flashcard_term(req: TranslateRequest):
+    _require_lang(req.lang)
+    if not req.term.strip():
+        raise HTTPException(status_code=400, detail="Informe o termo para traduzir.")
     level = get_level(req.lang)
     if req.mode == "text":
-        translation = translate_text(req.lang, req.term, level)
+        result = translate_text_detailed(req.lang, req.term, level)
     else:
-        translation = translate_term(req.lang, req.term, req.context, level)
-    return {"translation": translation}
+        result = translate_term_detailed(req.lang, req.term, req.context, level)
+    return {
+        "translation": result.get("translation", ""),
+        "alternatives": result.get("alternatives", []),
+        "source": result.get("source", "llm"),
+    }
 
 
 @app.get("/api/videos/{lang}")
@@ -256,7 +304,7 @@ def lesson_videos(lang: str, level: str = "A1", theme: str = "", title: str = ""
     if lang not in ("en", "es"):
         raise HTTPException(status_code=404, detail="Idioma não suportado.")
     try:
-        with open(os.path.join("app", "videos_seed.json"), encoding="utf-8") as handle:
+        with open(Path(__file__).resolve().parent / "videos_seed.json", encoding="utf-8") as handle:
             catalog = json.load(handle)
     except (OSError, ValueError):
         return {"videos": [], "search_url": ""}
@@ -279,28 +327,52 @@ def lesson_videos(lang: str, level: str = "A1", theme: str = "", title: str = ""
 
 @app.post("/api/flashcards")
 def add_flashcard(req: FlashcardCreateRequest):
+    _require_lang(req.lang)
+    _require_level(req.level)
+    if not req.term.strip() or not req.translation.strip():
+        raise HTTPException(status_code=400, detail="Termo e tradução são obrigatórios.")
     created = save_flashcard(req.lang, req.level, req.term, req.translation, req.context_title)
     return {"ok": True, "created": created}
 
 @app.get("/api/flashcards/{lang}")
 def list_flashcards(lang: str):
+    _require_lang(lang)
     return {"cards": get_flashcards(lang)}
+
+@app.put("/api/flashcards/{card_id}")
+def edit_flashcard(card_id: int, req: FlashcardUpdateRequest):
+    if not req.term.strip() or not req.translation.strip():
+        raise HTTPException(status_code=400, detail="Termo e tradução são obrigatórios.")
+    if req.level is not None:
+        _require_level(req.level)
+    try:
+        updated = update_flashcard(card_id, req.term, req.translation, req.context_title, req.level)
+    except ValueError as error:
+        if str(error) == "TERMO_DUPLICADO":
+            raise HTTPException(status_code=409, detail="Já existe um flashcard com esse termo neste idioma.")
+        raise HTTPException(status_code=400, detail=str(error))
+    if updated is None:
+        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
+    return {"ok": True, "card": updated}
 
 @app.post("/api/flashcards/{card_id}/master")
 def master_flashcard(card_id: int):
-    increment_flashcard(card_id)
+    if not increment_flashcard(card_id):
+        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
     return {"ok": True}
 
 @app.post("/api/flashcards/{card_id}/grade")
 def grade_flashcard_route(card_id: int, req: FlashcardGradeRequest):
     if req.grade not in {"again", "hard", "good"}:
         raise HTTPException(status_code=400, detail="grade deve ser 'again', 'hard' ou 'good'")
-    grade_flashcard(card_id, req.grade)
+    if not grade_flashcard(card_id, req.grade):
+        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
     return {"ok": True}
 
 @app.delete("/api/flashcards/{card_id}")
 def remove_flashcard(card_id: int):
-    delete_flashcard(card_id)
+    if not delete_flashcard(card_id):
+        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
     return {"ok": True}
 
 @app.get("/api/stats")
@@ -325,9 +397,16 @@ def _lesson_payload(module_id: int) -> dict:
 def _ensure_lesson_board(module: dict) -> dict:
     board = get_lesson_board(module["id"])
     errors = validate_board(board, module["language"]) if board else ["board ausente"]
-    if errors:
+    if not errors:
+        return board
+    had_board = board is not None
+    static_board = get_static_lesson_board(module)
+    if static_board and not validate_board(static_board, module["language"]):
+        board = static_board
+    else:
         board = generate_lesson_board(module).model_dump()
-        save_lesson_board(module["id"], board)
+    save_lesson_board(module["id"], board)
+    if had_board:
         update_module_progress(
             module["id"],
             score=0,
@@ -460,7 +539,7 @@ def _require_active_lesson(module: dict):
     if module["status"] == "completed":
         raise HTTPException(
             status_code=400,
-            detail="Esta aula já foi concluída. Use 'Regerar' para praticar novamente.",
+            detail="Esta aula já foi concluída. Use 'Refazer' para praticar novamente.",
         )
 
 def _activity_at(board: dict, index: int) -> dict:
@@ -491,6 +570,28 @@ def check_activity_route(module_id: int, req: LessonCheckRequest):
         raise HTTPException(status_code=400, detail="Escreva uma resposta antes de enviar.")
 
     correct = evaluate_activity(activity, answer)
+    judge_feedback = ""
+    judge_used = False
+    if not correct and activity.get("kind") == "translate":
+        module_key = f"{module['language']}:{module.get('order_index')}"
+        answer_norm = normalize_answer(answer)
+        cached_judgement = get_lesson_judgement(module_key, req.activity_index, answer_norm)
+        try:
+            if cached_judgement is None:
+                judgement = judge_lesson_answer(activity, answer, module["language"], module["level"])
+                cached_judgement = judgement.model_dump()
+                set_lesson_judgement(
+                    module_key, req.activity_index, answer_norm,
+                    bool(cached_judgement.get("equivalent")),
+                    str(cached_judgement.get("corrected_sentence", "")),
+                    str(cached_judgement.get("explanation_pt", "")),
+                )
+            judge_used = True
+            correct = bool(cached_judgement.get("equivalent"))
+            judge_feedback = str(cached_judgement.get("explanation_pt", "")) or ""
+        except Exception:
+            judge_used = False
+            correct = False
     results = _record_result(
         module.get("activity_results") or [],
         req.activity_index,
@@ -517,11 +618,12 @@ def check_activity_route(module_id: int, req: LessonCheckRequest):
     payload.update({
         "activity_index": req.activity_index,
         "correct": correct,
-        "feedback": activity_feedback(
+        "feedback": judge_feedback or activity_feedback(
             module["language"], correct, activity.get("answer", "")
         ),
         "answer": activity.get("answer", ""),
         "explanation_pt": activity.get("explanation_pt", ""),
+        "judge_used": judge_used,
     })
     return payload
 

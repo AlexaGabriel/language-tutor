@@ -118,6 +118,11 @@ O **Modo Professor** organiza o estudo em uma trilha A1–C1 com **40 módulos b
 divididos em duas unidades por nível. Cada unidade combina gramática, chunks de vocabulário,
 diálogos, prática aplicada e uma missão de checkpoint, sempre com contextos gerais.
 
+As aulas base são **prontas** (seed local validado): abrir um módulo não espera o modelo local gerar
+nada. A IA entra na hora apenas na conversa, na leitura e, nas aulas, para julgar respostas abertas
+de tradução que não bateram com as respostas esperadas. Aulas de reforço pessoais continuam sendo
+geradas sob demanda.
+
 ### Como funciona a trilha
 
 - O módulo atual aparece destacado.
@@ -142,7 +147,8 @@ calcula o XP e a precisão, não o modelo.
 ### Progresso e revisão
 
 - A barra de passos mostra quantos exercícios você já acertou.
-- **Refazer aula** limpa o histórico da aula, mas **não remove o XP já conquistado**.
+- **Refazer aula** limpa o histórico da aula, mas **não remove o XP já conquistado**. O conteúdo é o
+  mesmo (aula pronta), sem gerar nada novo.
 - O XP total aparece no topo da aba Aula e na aba Progresso.
 
 ### Áudio da aula
@@ -202,6 +208,13 @@ Clique no card para alternar entre frente (termo) e verso (tradução e contexto
 ### Ouvir
 
 Clique em **Ouvir** para gerar a pronúncia do termo.
+
+### Editar e criar cards
+
+- **Editar** (em cada card): ajusta termo, tradução, contexto e nível. Se o termo ou a tradução
+  mudarem, o agendamento de revisão é reiniciado (o card volta para revisão imediata).
+- **Novo card**: cria um card manualmente, sem precisar selecionar um texto primeiro.
+- A tradução editada passa a ter prioridade nas próximas traduções por seleção daquele termo.
 
 ### Avaliar o domínio
 
@@ -323,11 +336,10 @@ Navegadores bloqueiam autoplay antes de uma interação do usuário. Clique em *
 - O modelo local precisa ser carregado na memória na primeira chamada.
 - Em CPU, a geração é mais lenta. Uma GPU NVIDIA com CUDA 12 acelera bastante.
 
-### A aba Aula não gera o quadro
+### A aba Aula não abre o quadro
 
-- Confirme que o Ollama está rodando e que o modelo `meu-tutor` existe.
-- A primeira geração de cada módulo pode levar alguns segundos.
-- Se o quadro falhar, feche a aula e clique em **Começar** novamente.
+- As aulas base são prontas e não dependem do Ollama para abrir; se uma aula de **reforço** pessoal
+  não gerar, confirme que o Ollama está rodando e que o modelo `meu-tutor` existe, e tente de novo.
 - O XP e o histórico da aula ficam salvos; reiniciar não apaga o que você já conquistou.
 
 ### GPU não está sendo usada
@@ -353,7 +365,8 @@ Não há login. Apague `study_logs.db` com o servidor parado.
 ## 14. Limitações atuais
 
 - Apenas inglês e espanhol.
-- Os flashcards podem ser criados a partir de leituras, da conversa e das aulas, usando a tradução por seleção.
+- Os flashcards podem ser criados a partir de leituras, da conversa e das aulas, usando a tradução
+  por seleção, e podem ser editados ou criados manualmente na aba Flashcards.
 - O áudio é gerado por vozes locais do Piper; a qualidade varia por idioma.
 - A memória combina um resumo curto e fatos estruturados; não é um histórico completo.
 - A trilha tem 40 módulos base por idioma, além de reforços criados automaticamente.

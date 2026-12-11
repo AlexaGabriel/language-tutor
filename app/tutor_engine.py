@@ -36,6 +36,7 @@ from app.database import (
     upsert_memory,
     get_curriculum,
 )
+from app.dictionary import translate_offline, translate_argos, store_cache
 
 # --- Contratos Pydantic ---
 class TutorResponse(BaseModel):
@@ -154,11 +155,11 @@ LEVEL_CONFIGS = {
 LANGUAGES = {
     "en": {
         "name": "Inglês",
-        "voice_model": "voices/en_US-lessac-medium.onnx",
+        "voice_model": Path(__file__).resolve().parent.parent / "voices" / "en_US-lessac-medium.onnx",
     },
     "es": {
         "name": "Espanhol",
-        "voice_model": "voices/es_ES-davefx-medium.onnx",
+        "voice_model": Path(__file__).resolve().parent.parent / "voices" / "es_ES-davefx-medium.onnx",
     }
 }
 
@@ -222,18 +223,27 @@ SCENARIOS = {
     }
 }
 
-# --- Inicialização de Áudio (Whisper CUDA + Piper TTS) ---
+# --- Inicialização de Áudio (Whisper CUDA + Piper TTS, carregados sob demanda) ---
 device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
 compute_type = "float16" if device == "cuda" else "int8"
-print(f"[Engine] Carregando Whisper ('small' em {device.upper()}) e Piper TTS...")
+whisper_model = None
+voices: dict = {}
 
-whisper_model = WhisperModel("small", device=device, compute_type=compute_type)
-voices = {
-    "en": PiperVoice.load(LANGUAGES["en"]["voice_model"]),
-    "es": PiperVoice.load(LANGUAGES["es"]["voice_model"]),
-}
+
+def _ensure_audio_models() -> None:
+    global whisper_model, voices
+    if whisper_model is None:
+        print(f"[Engine] Carregando Whisper ('small' em {device.upper()}) e Piper TTS...")
+        whisper_model = WhisperModel("small", device=device, compute_type=compute_type)
+    if not voices:
+        voices = {
+            "en": PiperVoice.load(str(LANGUAGES["en"]["voice_model"])),
+            "es": PiperVoice.load(str(LANGUAGES["es"]["voice_model"])),
+        }
+
 
 def synthesize_base64_wav(text: str, lang_code: str, level: str) -> str:
+    _ensure_audio_models()
     voice = voices[lang_code]
     speed_scale = LEVEL_CONFIGS.get(level, LEVEL_CONFIGS["B1"])["speed_scale"]
     syn_config = SynthesisConfig(length_scale=speed_scale)
@@ -255,6 +265,7 @@ def synthesize_base64_wav(text: str, lang_code: str, level: str) -> str:
     return base64.b64encode(buf.getvalue()).decode("utf-8")
 
 def transcribe_audio_file(file_path: str, lang_code: str) -> str:
+    _ensure_audio_models()
     with wave.open(file_path, "rb") as wf:
         frames = wf.readframes(wf.getnframes())
         audio_np = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
@@ -435,14 +446,8 @@ def generate_tutor_turn(lang_code: str, level: str, history: list[dict], user_te
     messages.extend(history[-10:])
     messages.append({"role": "user", "content": user_text})
 
-    response = ollama.chat(
-        model="meu-tutor",
-        messages=messages,
-        format=TutorResponse.model_json_schema(),
-        think=False,
-        options={"temperature": 0.35}
-    )
-    return TutorResponse.model_validate_json(response.message.content)
+    data = _ollama_json(messages, TutorResponse.model_json_schema(), 0.35)
+    return TutorResponse.model_validate(data)
 
 # --- Modo Professor ---
 LESSON_ACTIVITY_PLAN = [
@@ -457,8 +462,9 @@ LESSON_ACTIVITY_PLAN = [
 
 
 def normalize_answer(value: str) -> str:
-    text = unicodedata.normalize("NFKD", str(value or ""))
+    text = unicodedata.normalize("NFKD", str(value or "").replace("ñ", "\ue000").replace("Ñ", "\ue000"))
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.replace("\ue000", "ñ")
     text = text.lower()
     text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)
     text = re.sub(r"\s+", " ", text).strip()
@@ -495,6 +501,7 @@ PORTUGUESE_MARKERS = {
     "ola", "prazer", "como", "esta", "isso", "aqui", "tambem", "mas", "por",
     "tudo", "bem", "bom", "dia", "noite", "tarde", "onde", "quando", "porque",
     "sim", "nome", "chamo", "gosta", "poderia", "favor",
+    "ela", "ele", "eles", "elas", "desde", "ja", "tem", "foi", "era", "seu", "sua",
 }
 
 
@@ -775,6 +782,41 @@ def activity_feedback(lang_code: str, correct: bool, answer: str) -> str:
     return "¡Correcto! Muy bien." if correct else f"Casi. La respuesta correcta es: {answer}"
 
 
+class LessonJudgeResult(BaseModel):
+    equivalent: bool = False
+    corrected_sentence: str = ""
+    explanation_pt: str = ""
+
+
+def judge_lesson_answer(activity: dict, user_answer: str, lang_code: str, level: str) -> LessonJudgeResult:
+    """Juiz semântico usado só quando a comparação exata falha em atividade aberta."""
+    lang_name = LANGUAGES[lang_code]["name"]
+    acceptable = [activity.get("answer", "")] + list(activity.get("acceptable_answers") or [])
+    prompt = f"""
+You are judging a student's answer to a {lang_name} lesson activity (CEFR {level}).
+Activity kind: {activity.get('kind')}
+Prompt shown to the student: "{activity.get('prompt', '')}"
+Success criteria: "{activity.get('success_criteria', '')}"
+Expected answer: "{activity.get('answer', '')}"
+Other acceptable answers: {json.dumps(acceptable[1:], ensure_ascii=False)}
+Student answer: "{user_answer}"
+
+Rules:
+- equivalent=true ONLY if the student answer has the same meaning AND uses grammar
+  appropriate to the pattern being practiced. Ignore capitalization and punctuation.
+- If the answer is in Portuguese/another language, has the wrong person/tense, or
+  translates word-by-word into unnatural {lang_name}, equivalent=false.
+- corrected_sentence: the natural {lang_name} version (the expected answer if equivalent).
+- explanation_pt: one short sentence in Brazilian Portuguese explaining the verdict.
+"""
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        LessonJudgeResult.model_json_schema(),
+        0.1,
+    )
+    return LessonJudgeResult.model_validate(data)
+
+
 def sanitize_board(board: dict) -> dict:
     if not isinstance(board, dict):
         return {}
@@ -799,6 +841,7 @@ def sanitize_board(board: dict) -> dict:
         "examples": board.get("examples") or [],
         "common_pitfall_pt": board.get("common_pitfall_pt", ""),
         "consolidation_prompt": board.get("consolidation_prompt", ""),
+        "source": board.get("source", ""),
         "activities": activities,
     }
 
@@ -897,6 +940,8 @@ def _postprocess_activities(activities: list, module_id: int) -> list[dict]:
                 deduped.append(item["answer"])
             if len(deduped) < 2:
                 deduped.append("—")
+            if len(deduped) >= 2:
+                random.Random(module_id * 1000 + index * 37 + len(item["answer"])).shuffle(deduped)
             item["options"] = deduped
         elif kind == "listen":
             if not item["audio_text"]:
@@ -1282,7 +1327,7 @@ def _fallback_activities(theory: dict, module: dict) -> list[dict]:
         },
     ]
 
-def generate_lesson_board(module: dict) -> LessonBoard:
+def generate_lesson_board(module: dict, allow_fallback: bool = True) -> LessonBoard:
     lang_code = module["language"]
     level = module["level"]
     all_modules = get_curriculum(lang_code)["modules"]
@@ -1313,9 +1358,23 @@ def generate_lesson_board(module: dict) -> LessonBoard:
             lambda payload: _validate_theory(_repair_theory(payload, module)),
         )
     except Exception:
+        if not allow_fallback:
+            raise
         theory = {}
+    if not allow_fallback and not theory:
+        raise ValueError("strict: teoria não gerada")
     theory = _repair_theory(theory, module)
     theory["examples"] = _generate_missing_examples(theory, module, lang_code, level)
+    if not allow_fallback:
+        bank_keys = {
+            normalize_answer(item["target_sentence"])
+            for item in _fallback_examples_for(lang_code, level)
+        }
+        if any(
+            normalize_answer(item.get("target_sentence", "")) in bank_keys
+            for item in theory["examples"]
+        ):
+            raise ValueError("strict: exemplo veio do banco genérico de fallback")
 
     try:
         activities_data = _generate_with_validation(
@@ -1355,6 +1414,8 @@ def generate_lesson_board(module: dict) -> LessonBoard:
     board_dict["activities"] = _postprocess_activities(board_dict["activities"], module["id"])
 
     errors = validate_board(board_dict, lang_code)
+    if errors and not allow_fallback and any(not error.startswith("atividade") for error in errors):
+        raise ValueError("Board inválido (strict): " + "; ".join(errors))
     if errors:
         board_dict["activities"] = _postprocess_activities(
             _fallback_activities(theory, module), module["id"]
@@ -1369,33 +1430,27 @@ def generate_reading_exercise(lang_code: str, level: str, topic: str) -> Reading
     clean_topic = topic.strip() or "everyday travel, technology trends, culture, or science"
     prompt = f"Generate a short CEFR {level}-level reading passage in {lang_name} about '{clean_topic}'. Adapt sentence length and vocabulary strictly to {level}."
 
-    response = ollama.chat(
-        model="meu-tutor",
-        messages=[{"role": "user", "content": prompt}],
-        format=ReadingExercise.model_json_schema(),
-        think=False,
-        options={"temperature": 0.6}
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        ReadingExercise.model_json_schema(),
+        0.6,
     )
-    return ReadingExercise.model_validate_json(response.message.content)
+    return ReadingExercise.model_validate(data)
 
-_TRANSLATION_CACHE: dict[tuple, str] = {}
-
-def _remember_translation(key: tuple, translation: str):
-    if not translation:
-        return
-    if len(_TRANSLATION_CACHE) >= 500:
-        _TRANSLATION_CACHE.clear()
-    _TRANSLATION_CACHE[key] = translation
-
-def translate_term(lang_code: str, term: str, context: str, level: str) -> str:
+def translate_term_detailed(lang_code: str, term: str, context: str, level: str) -> dict:
     lang_name = LANGUAGES[lang_code]["name"]
     clean_term = term.strip()
     if not clean_term:
-        return ""
+        return {"translation": "", "alternatives": [], "source": "none"}
     clean_context = (context or "").strip()[:600]
-    cache_key = ("term", lang_code, clean_term.casefold(), clean_context.casefold(), level)
-    if cache_key in _TRANSLATION_CACHE:
-        return _TRANSLATION_CACHE[cache_key]
+    offline = translate_offline(lang_code, clean_term, clean_context, mode="term")
+    if offline:
+        return offline
+    if " " in clean_term:
+        argos = translate_argos(lang_code, clean_term)
+        if argos:
+            store_cache(lang_code, clean_term, argos, source="argos", context=clean_context)
+            return {"translation": argos, "alternatives": [argos], "source": "argos"}
     prompt = f"""
 Translate the following {lang_name} term/expression into Brazilian Portuguese.
 Term: "{clean_term}"
@@ -1407,27 +1462,28 @@ Rules:
 - If it is an expression, translate the whole expression naturally, not word by word.
 - Do not add explanations, quotes or extra punctuation.
 """
-    response = ollama.chat(
-        model="meu-tutor",
-        messages=[{"role": "user", "content": prompt}],
-        format=TranslationResult.model_json_schema(),
-        think=False,
-        options={"temperature": 0.2},
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        TranslationResult.model_json_schema(),
+        0.2,
     )
-    data = TranslationResult.model_validate_json(response.message.content)
-    translation = data.translation.strip()
-    _remember_translation(cache_key, translation)
-    return translation
+    translation = TranslationResult.model_validate(data).translation.strip()
+    store_cache(lang_code, clean_term, translation, source="llm", context=clean_context)
+    return {"translation": translation, "alternatives": [translation] if translation else [], "source": "llm"}
 
 
-def translate_text(lang_code: str, text: str, level: str) -> str:
+def translate_term(lang_code: str, term: str, context: str, level: str) -> str:
+    return translate_term_detailed(lang_code, term, context, level)["translation"]
+
+
+def translate_text_detailed(lang_code: str, text: str, level: str) -> dict:
     lang_name = LANGUAGES[lang_code]["name"]
     clean_text = (text or "").strip()[:1200]
     if not clean_text:
-        return ""
-    cache_key = ("text", lang_code, clean_text.casefold(), level)
-    if cache_key in _TRANSLATION_CACHE:
-        return _TRANSLATION_CACHE[cache_key]
+        return {"translation": "", "alternatives": [], "source": "none"}
+    offline = translate_offline(lang_code, clean_text, "", mode="text")
+    if offline:
+        return offline
     prompt = f"""
 Translate the following {lang_name} text into natural Brazilian Portuguese.
 Text: "{clean_text}"
@@ -1438,17 +1494,18 @@ Rules:
 - Do not add explanations, quotes, labels or extra punctuation.
 - If the text is already Portuguese, return it unchanged.
 """
-    response = ollama.chat(
-        model="meu-tutor",
-        messages=[{"role": "user", "content": prompt}],
-        format=TranslationResult.model_json_schema(),
-        think=False,
-        options={"temperature": 0.2},
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        TranslationResult.model_json_schema(),
+        0.2,
     )
-    data = TranslationResult.model_validate_json(response.message.content)
-    translation = data.translation.strip()
-    _remember_translation(cache_key, translation)
-    return translation
+    translation = TranslationResult.model_validate(data).translation.strip()
+    store_cache(lang_code, clean_text, translation, source="llm")
+    return {"translation": translation, "alternatives": [translation] if translation else [], "source": "llm"}
+
+
+def translate_text(lang_code: str, text: str, level: str) -> str:
+    return translate_text_detailed(lang_code, text, level)["translation"]
 
 
 def evaluate_reading_answer(lang_code: str, level: str, passage_text: str, question: str, user_answer: str) -> TutorResponse:
@@ -1464,11 +1521,9 @@ Rules:
 1. In 'spoken_reply', respond ONLY in {target_lang} (adapted to {level}): confirm if they understood the passage correctly, give brief encouraging feedback, and end with 1 follow-up question about the topic.
 2. If the student made a grammar/vocabulary error appropriate to correct at {level} level, set 'has_error' to true, provide the natural {target_lang} sentence in 'corrected_sentence', and a 1-sentence explanation in PORTUGUESE in 'explanation_pt'.
 """
-    response = ollama.chat(
-        model="meu-tutor",
-        messages=[{"role": "user", "content": prompt}],
-        format=TutorResponse.model_json_schema(),
-        think=False,
-        options={"temperature": 0.3}
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        TutorResponse.model_json_schema(),
+        0.3,
     )
-    return TutorResponse.model_validate_json(response.message.content)
+    return TutorResponse.model_validate(data)
