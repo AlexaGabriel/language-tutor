@@ -1,0 +1,107 @@
+/* Fatiado de static/styles.css (linhas 2540-2644).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Seleção no texto -> flashcard
+   -------------------------------------------------------------------------- */
+
+.reading-select-hint {
+  margin: -12px auto 20px;
+  max-width: 65ch;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.selection-popover {
+  position: fixed;
+  z-index: 90;
+  width: min(300px, calc(100vw - 24px));
+  padding: 14px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.selection-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.selection-term {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.selection-label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.selection-input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.selection-input.is-loading {
+  opacity: 0.7;
+}
+
+.selection-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.selection-source {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.flashcard-editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(1, 33, 45, 0.45);
+}
+
+.flashcard-editor-overlay[hidden] {
+  display: none;
+}
+
+.flashcard-editor {
+  width: min(420px, 100%);
+  padding: 18px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.flashcard-editor select.selection-input {
+  width: 100%;
+}
+

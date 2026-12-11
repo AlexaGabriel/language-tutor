@@ -1,0 +1,273 @@
+/* Fatiado de static/styles.css (linhas 579-849).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Chat
+   -------------------------------------------------------------------------- */
+
+.chat-shell {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-btn);
+  overflow: hidden;
+}
+
+.chat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--card-2);
+  border-bottom: var(--border);
+}
+
+.chat-meta-hint {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  min-height: 340px;
+  max-height: 56vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  max-width: min(78%, 680px);
+  animation: msg-in 0.22s ease;
+}
+
+.msg-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-tutor {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.msg-tag {
+  margin: 0 0 4px 2px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.bubble {
+  border: var(--border);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+
+.bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bubble-translation {
+  margin-top: 10px !important;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line, #c9d1d9);
+  color: var(--text-2);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.bubble-tutor {
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--cyan);
+}
+
+.bubble-user {
+  background: var(--petrol);
+  color: var(--on-dark);
+  box-shadow: 3px 3px 0 var(--orange);
+}
+
+.audio-link {
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 2px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--petrol);
+  cursor: pointer;
+}
+
+.bubble-user .audio-link {
+  color: var(--on-dark);
+}
+
+.audio-link:hover {
+  color: var(--orange);
+}
+
+.correction {
+  margin-top: 10px;
+  width: 100%;
+  background: var(--correction-bg);
+  border: var(--border);
+  border-left: 6px solid var(--orange);
+  border-radius: var(--radius-btn);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.correction-head {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.correction-wrong {
+  margin: 0 0 4px;
+  color: var(--text-2);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.correction-right {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.correction-note {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 20px;
+}
+
+.typing span {
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Composer / dock de voz */
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--petrol);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.composer .text-input {
+  flex: 1;
+  min-width: 0;
+  box-shadow: none;
+}
+
+.composer .text-input:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.composer .text-input:disabled {
+  opacity: 0.6;
+}
+
+.mic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange);
+  color: var(--white);
+  border: 2px solid var(--white);
+  border-radius: var(--radius-btn);
+  padding: 9px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--cyan);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease,
+    color 0.12s ease;
+}
+
+.mic-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--cyan);
+}
+
+.mic-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.mic-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mic-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.mic-btn.is-recording {
+  background: var(--white);
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+.mic-btn.is-recording .rec-dot {
+  animation: rec-pulse 0.9s steps(2, jump-none) infinite;
+}
+

@@ -1,0 +1,243 @@
+/* Fatiado de static/styles.css (linhas 2645-2885).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Treino de flashcards
+   -------------------------------------------------------------------------- */
+
+.flashcard-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-due.is-hot {
+  background: var(--cyan);
+}
+
+.study-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+}
+
+.study-mode-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.study-controls select {
+  flex: 1;
+  min-width: 180px;
+}
+
+.study-stage {
+  margin-top: 16px;
+}
+
+.study-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.study-progress-text {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-right: auto;
+}
+
+.study-progress {
+  height: 8px;
+  margin-bottom: 16px;
+  background: var(--card-2);
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  overflow: hidden;
+}
+
+.study-progress span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  transition: width 0.25s ease;
+}
+
+.study-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 20px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card-lg);
+  text-align: center;
+}
+
+.study-level {
+  align-self: flex-start;
+}
+
+.study-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.study-term {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.study-audio-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.study-input {
+  width: min(420px, 100%);
+  text-align: center;
+}
+
+.study-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: var(--border);
+}
+
+.study-verdict {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.study-verdict.is-correct {
+  color: var(--success);
+}
+
+.study-verdict.is-wrong {
+  color: var(--orange);
+}
+
+.study-reveal-term {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.study-reveal-translation {
+  font-size: 1rem;
+  background: var(--cyan);
+  border-radius: var(--radius-badge);
+  padding: 2px 8px;
+}
+
+.study-context {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.study-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.study-grades {
+  width: min(420px, 100%);
+}
+
+.study-summary-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+}
+
+.study-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(420px, 100%);
+}
+
+.study-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+}
+
+.study-stat strong {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+}
+
+.study-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
+  .selection-popover {
+    width: calc(100vw - 24px);
+  }
+
+  .study-card {
+    padding: 20px 14px;
+  }
+
+  .study-term {
+    font-size: 1.6rem;
+  }
+
+  .lesson-activity,
+  .lesson-review {
+    padding: 14px;
+  }
+}
+

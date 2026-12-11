@@ -1,0 +1,107 @@
+/* Fatiado de static/styles.css (linhas 263-367).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Botões
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 9px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-primary {
+  background: var(--cyan);
+}
+
+.btn-accent {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.btn-ghost {
+  background: var(--white);
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.76rem;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-sm:hover:not(:disabled) {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-sm:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+.btn.is-saved {
+  background: var(--success);
+  color: var(--white);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.icon-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.icon-btn.danger:hover:not(:disabled) {
+  background: var(--correction-bg);
+  border-color: var(--orange);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+

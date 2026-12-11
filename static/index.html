@@ -39,8 +39,28 @@
     crossorigin
   />
 
-  <link rel="stylesheet" href="/static/styles.css?v=4" />
-  <script src="/static/app.js?v=4" defer></script>
+  <!-- CSS fatiado por base/layout/componentes/features (ordem = cascata original).
+       Fontes: front/src (TS) compila para static/js/; folhas editáveis em static/css/. -->
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/layout.css" />
+  <link rel="stylesheet" href="/static/css/components/buttons.css" />
+  <link rel="stylesheet" href="/static/css/components/tags.css" />
+  <link rel="stylesheet" href="/static/css/components/tabs.css" />
+  <link rel="stylesheet" href="/static/css/layout/workspace.css" />
+  <link rel="stylesheet" href="/static/css/features/chat.css" />
+  <link rel="stylesheet" href="/static/css/components/audio-dock.css" />
+  <link rel="stylesheet" href="/static/css/features/reading.css" />
+  <link rel="stylesheet" href="/static/css/features/flashcards.css" />
+  <link rel="stylesheet" href="/static/css/features/review.css" />
+  <link rel="stylesheet" href="/static/css/features/stats.css" />
+  <link rel="stylesheet" href="/static/css/components/ui-states.css" />
+  <link rel="stylesheet" href="/static/css/features/lesson.css" />
+  <link rel="stylesheet" href="/static/css/features/memory.css" />
+  <link rel="stylesheet" href="/static/css/responsive.css" />
+  <link rel="stylesheet" href="/static/css/components/selection-popover.css" />
+  <link rel="stylesheet" href="/static/css/features/study.css" />
+  <link rel="stylesheet" href="/static/css/features/lesson-activities.css" />
+  <script type="module" src="/static/js/main.js"></script>
 </head>
 <body>
   <header class="topbar">

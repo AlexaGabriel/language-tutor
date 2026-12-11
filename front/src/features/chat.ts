@@ -1,0 +1,232 @@
+// Fatiado de static/app.js na migração para TypeScript.
+// Editar aqui e rodar `npm run build` em front/ (saída em static/js/).
+
+import { toast } from '../components/Toast.js';
+import { api } from '../core/api.js';
+import { playBase64Wav } from '../core/audio.js';
+import { SCENARIO_META } from '../core/constants.js';
+import { $, escapeHtml } from '../core/dom.js';
+import { state } from '../core/state.js';
+import { init } from '../main.js';
+
+export function appendMessage(role: string, text: string, correction: any = null, audioBase64: string | null = null, options: any = {}) {
+  const box = $<HTMLDivElement>('chatBox');
+  const isUser = role === 'user';
+
+  const wrapper = document.createElement('div');
+  wrapper.className = `msg ${isUser ? 'msg-user' : 'msg-tutor'}`;
+
+  if (!isUser) {
+    const tag = document.createElement('span');
+    tag.className = 'msg-tag';
+    tag.textContent = 'tutor';
+    wrapper.appendChild(tag);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = `bubble ${isUser ? 'bubble-user' : 'bubble-tutor'}`;
+
+  const paragraph = document.createElement('p');
+  paragraph.textContent = text;
+  bubble.appendChild(paragraph);
+
+  if (!isUser && audioBase64) {
+    const listen = document.createElement('button');
+    listen.type = 'button';
+    listen.className = 'audio-link';
+    listen.textContent = 'Ouvir resposta';
+    listen.addEventListener('click', () => playBase64Wav(audioBase64, 'Resposta do tutor'));
+    bubble.appendChild(listen);
+  }
+
+  if (!isUser && text.trim()) {
+    const translate = document.createElement('button');
+    translate.type = 'button';
+    translate.className = 'audio-link';
+    translate.textContent = 'Traduzir mensagem';
+    translate.addEventListener('click', () => translateMessage(translate, text, bubble));
+    bubble.appendChild(translate);
+  }
+
+  wrapper.appendChild(bubble);
+
+  if (!isUser && correction && correction.has_error) {
+    const block = document.createElement('div');
+    block.className = 'correction';
+
+    const head = document.createElement('div');
+    head.className = 'correction-head';
+    head.textContent = `Correção · ${correction.grammar_topic || 'gramática'}`;
+    block.appendChild(head);
+
+    if (options.wrongText) {
+      const wrong = document.createElement('p');
+      wrong.className = 'correction-wrong';
+      wrong.textContent = options.wrongText;
+      block.appendChild(wrong);
+    }
+
+    if (correction.corrected_sentence) {
+      const right = document.createElement('p');
+      right.className = 'correction-right';
+      right.textContent = `✓ ${correction.corrected_sentence}`;
+      block.appendChild(right);
+    }
+
+    if (correction.explanation_pt) {
+      const note = document.createElement('p');
+      note.className = 'correction-note';
+      note.textContent = correction.explanation_pt;
+      block.appendChild(note);
+    }
+
+    wrapper.appendChild(block);
+  }
+
+  box.appendChild(wrapper);
+  box.scrollTop = box.scrollHeight;
+}
+
+export function showTyping() {
+  const box = $<HTMLDivElement>('chatBox');
+  const wrapper = document.createElement('div');
+  wrapper.id = 'typingIndicator';
+  wrapper.className = 'msg msg-tutor';
+  wrapper.innerHTML =
+    '<div class="bubble bubble-tutor"><div class="typing" aria-label="Tutor digitando"><span></span><span></span><span></span></div></div>';
+  box.appendChild(wrapper);
+  box.scrollTop = box.scrollHeight;
+}
+
+export function hideTyping() {
+  const node = document.getElementById('typingIndicator');
+  if (node) node.remove();
+}
+
+export function updateChatMeta() {
+  const tag = $<HTMLSpanElement>('chatScenarioTag');
+  const hint = $<HTMLSpanElement>('chatLevelHint');
+  if (tag) tag.textContent = (SCENARIO_META[state.scenario] || SCENARIO_META.daily).tag;
+  if (hint) hint.textContent = `Nível ${state.level}`;
+}
+
+export function setComposerBusy(busy) {
+  const input = $<HTMLInputElement>('textInput');
+  const send = $<HTMLButtonElement>('sendBtn');
+  const mic = $<HTMLButtonElement>('micBtn');
+  input.disabled = busy || state.recording;
+  send.disabled = busy || state.recording;
+  mic.disabled = busy;
+  send.textContent = busy ? 'Enviando…' : 'Enviar';
+}
+
+export async function initSession() {
+  const box = $<HTMLDivElement>('chatBox');
+  box.innerHTML =
+    '<div class="chat-loading"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div>';
+  state.history = [];
+
+  try {
+    const data = await api(`/api/init/${state.lang}`);
+    state.level = data.level;
+    state.scenario = data.scenario;
+
+    $<HTMLSelectElement>('levelSelect').value = data.level;
+    $<HTMLSelectElement>('scenarioSelect').value = data.scenario;
+    updateChatMeta();
+
+    box.innerHTML = '';
+    let lastUserText = '';
+
+    data.history.forEach((message, index) => {
+      const isLast = index === data.history.length - 1;
+      if (message.role === 'user') lastUserText = message.content;
+      appendMessage(
+        message.role,
+        message.content,
+        message.correction,
+        isLast ? data.audio_base64 : null,
+        { wrongText: message.role === 'assistant' ? lastUserText : '' }
+      );
+      state.history.push({ role: message.role, content: message.content });
+    });
+
+    if (data.audio_base64) {
+      playBase64Wav(data.audio_base64, 'Abertura do tutor', { silent: true });
+    }
+  } catch (error) {
+    box.innerHTML = `<div class="empty-state"><strong>Não foi possível carregar a sessão</strong><span>Verifique se o servidor e o Ollama estão rodando.</span><span class="mono">${escapeHtml(
+      (error as Error).message
+    )}</span></div>`;
+    toast('Falha ao iniciar a sessão.', 'error');
+  }
+}
+
+export async function sendText() {
+  const input = $<HTMLInputElement>('textInput');
+  const message = input.value.trim();
+  if (!message) return;
+  if (state.recording) {
+    toast('Pare a gravação antes de enviar texto.', 'info');
+    return;
+  }
+
+  input.value = '';
+  appendMessage('user', message);
+  state.history.push({ role: 'user', content: message });
+  showTyping();
+  setComposerBusy(true);
+
+  try {
+    const data = await api('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lang: state.lang, message, history: state.history }),
+    });
+
+    hideTyping();
+    state.history.push({ role: 'assistant', content: data.tutor.spoken_reply });
+    appendMessage('assistant', data.tutor.spoken_reply, data.tutor, data.audio_base64, {
+      wrongText: message,
+    });
+    playBase64Wav(data.audio_base64, 'Resposta do tutor');
+  } catch (error) {
+    hideTyping();
+    toast(`Não foi possível enviar: ${(error as Error).message}`, 'error');
+  } finally {
+    setComposerBusy(false);
+    input.focus();
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Modo Professor
+   -------------------------------------------------------------------------- */
+
+export async function translateMessage(button, text, host) {
+  const existing = host.querySelector('.bubble-translation');
+  if (existing) {
+    existing.hidden = !existing.hidden;
+    return;
+  }
+
+  const original = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Traduzindo…';
+  try {
+    const data = await api('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lang: state.lang, term: text, context: '', mode: 'text' }),
+    });
+    const note = document.createElement('p');
+    note.className = 'bubble-translation';
+    note.textContent = data.translation;
+    host.appendChild(note);
+  } catch (error) {
+    toast(`Não foi possível traduzir a mensagem: ${(error as Error).message}`, 'error');
+  } finally {
+    button.disabled = false;
+    button.textContent = original;
+  }
+}

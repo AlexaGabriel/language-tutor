@@ -1,0 +1,193 @@
+/* Fatiado de static/styles.css (linhas 2175-2365).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Memória e progresso estendido
+   -------------------------------------------------------------------------- */
+
+.memory-head {
+  margin-top: 16px;
+}
+
+.memory-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.danger-text {
+  color: var(--orange);
+}
+
+.memory-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.memory-summary {
+  padding: 10px 12px;
+  background: var(--paper);
+  border: var(--border);
+  border-left: 6px solid var(--cyan);
+  border-radius: var(--radius-btn);
+}
+
+.memory-summary p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+}
+
+.memory-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.memory-item {
+  padding: 10px 12px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.memory-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memory-category {
+  padding: 2px 5px;
+  background: var(--cyan);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-badge);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.memory-date {
+  margin-left: auto;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+
+.memory-item p {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.memory-item .icon-btn {
+  width: 26px;
+  height: 26px;
+}
+
+.stat-current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+}
+
+.stat-current-label {
+  display: block;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-current strong {
+  font-size: 0.82rem;
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+

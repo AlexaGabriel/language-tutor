@@ -1,0 +1,176 @@
+/* Fatiado de static/styles.css (linhas 2366-2539).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Responsivo
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  .workspace {
+    border-radius: 0 0 8px 8px;
+  }
+
+  .lesson-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-messages {
+    max-height: 46vh;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .topbar {
+    padding: 18px 12px 12px;
+    gap: 14px;
+  }
+
+  .brand-title {
+    font-size: 1.45rem;
+  }
+
+  .tabs {
+    padding: 0 12px;
+  }
+
+  .tab {
+    padding: 8px 13px 11px;
+    font-size: 0.78rem;
+  }
+
+  .workspace {
+    min-height: auto;
+    margin: 0 8px;
+    padding: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  #view-chat .chat-box,
+  .chat-box {
+    max-height: 52vh;
+    padding: 12px;
+  }
+
+  .msg {
+    max-width: 90%;
+  }
+
+  .composer {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .composer .text-input {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .composer .btn {
+    flex: 1;
+  }
+
+  .reading-paper {
+    padding: 18px;
+  }
+
+  .reading-passage {
+    font-size: 1.05rem;
+  }
+
+  .reading-head,
+  .question-head,
+  .vocab-head {
+    align-items: flex-start;
+  }
+
+  .inline-form {
+    flex-wrap: wrap;
+  }
+
+  .inline-form .text-input {
+    flex-basis: 100%;
+  }
+
+  .inline-form .btn {
+    flex: 1;
+  }
+
+  .vocab-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .vocab-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .audio-dock {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+
+  .audio-dock-label {
+    max-width: 130px;
+  }
+
+  .stat-metrics {
+    gap: 8px;
+  }
+
+  .module-grid,
+  .memory-list {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-meta {
+    width: 100%;
+  }
+
+  .lesson-board {
+    padding: 14px;
+  }
+
+  .lesson-title {
+    font-size: 1.3rem;
+  }
+
+  .lesson-progress {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .memory-head {
+    align-items: flex-start;
+  }
+
+  .memory-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

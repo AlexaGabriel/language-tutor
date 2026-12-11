@@ -1,0 +1,36 @@
+/* Fatiado de static/styles.css (linhas 368-401).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Tags e pills
+   -------------------------------------------------------------------------- */
+
+.mono-tag,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.mono-tag {
+  background: var(--cyan);
+}
+
+.pill {
+  background: var(--card-2);
+}
+
+.muted {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+

@@ -1,0 +1,99 @@
+/* Fatiado de static/styles.css (linhas 850-946).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Audio dock (TTS)
+   -------------------------------------------------------------------------- */
+
+.audio-dock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 10px 14px;
+  background: var(--petrol);
+  color: var(--on-dark);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-cyan);
+}
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.eq span {
+  width: 4px;
+  height: 100%;
+  background: var(--cyan);
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+.eq span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.eq span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.eq span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.eq span:nth-child(4) {
+  animation-delay: 0.54s;
+}
+
+.audio-dock:not(.is-playing) .eq span {
+  animation-play-state: paused;
+}
+
+.audio-dock-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.audio-dock-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
+}
+
+.audio-dock-sub {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.dock-btn {
+  background: transparent;
+  color: var(--on-dark);
+  border: 2px solid var(--cyan);
+  border-radius: var(--radius-badge);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.dock-btn:hover {
+  background: var(--cyan);
+  color: var(--ink);
+}
+

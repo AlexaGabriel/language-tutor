@@ -1,0 +1,312 @@
+/* Fatiado de static/styles.css (linhas 2886-3195).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Modo Professor v2: atividades, correção e revisão
+   -------------------------------------------------------------------------- */
+
+.lesson-board-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--ink);
+}
+
+.lesson-activity,
+.lesson-review {
+  min-width: 0;
+  padding: 18px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.lesson-activity-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.lesson-activity-top .mono {
+  margin-left: auto;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.lesson-activity-instruction {
+  margin: 0 0 6px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lesson-activity-prompt {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.lesson-options {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lesson-option {
+  padding: 10px 12px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.lesson-option:hover:not(:disabled) {
+  background: var(--white);
+  box-shadow: var(--shadow-btn);
+  transform: translateY(-1px);
+}
+
+.lesson-option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.lesson-answer-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lesson-answer-form .text-input {
+  flex: 1 1 240px;
+}
+
+.lesson-reorder-answer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 54px;
+  margin-bottom: 8px;
+  padding: 8px;
+  background: var(--paper);
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius-btn);
+}
+
+.lesson-reorder-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.lesson-chip {
+  padding: 6px 10px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.lesson-chip.is-selected {
+  background: var(--cyan);
+}
+
+.lesson-chip:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.lesson-reorder-empty {
+  color: var(--text-2);
+  font-size: 0.78rem;
+}
+
+.lesson-reorder-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lesson-activity-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--ink);
+}
+
+.lesson-step.is-revealed {
+  background: var(--cyan);
+  border-color: var(--ink);
+}
+
+.lesson-step.is-wrong {
+  background: var(--correction-bg);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.lesson-feedback {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: var(--border);
+  border-left: 6px solid var(--ink);
+  border-radius: var(--radius-btn);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.lesson-feedback strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lesson-feedback p {
+  margin: 0 0 4px;
+}
+
+.lesson-feedback p:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-feedback.is-correct {
+  border-left-color: var(--success);
+  color: var(--ink);
+}
+
+.lesson-feedback.is-correct strong {
+  color: var(--success);
+}
+
+.lesson-feedback.is-retry {
+  border-left-color: var(--orange);
+  color: var(--ink);
+}
+
+.lesson-feedback.is-retry strong {
+  color: var(--orange);
+}
+
+.lesson-feedback.is-help {
+  border-left-color: var(--cyan);
+  color: var(--ink);
+}
+
+.lesson-feedback.is-help strong {
+  color: var(--cyan);
+}
+
+.lesson-answer {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lesson-review-card h2 {
+  margin: 6px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+}
+
+.lesson-review-score {
+  margin: 0 0 10px;
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.lesson-review-score strong {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+}
+
+.lesson-review-prompt {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: var(--vocab-bg);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.lesson-review-mistakes {
+  margin-top: 16px;
+}
+
+.lesson-review-mistakes h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lesson-mistake {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+}
+
+.lesson-mistake-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lesson-mistake-text strong {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.lesson-mistake-text span {
+  color: var(--text-2);
+  font-size: 0.78rem;
+}
+
+.lesson-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--ink);
+}

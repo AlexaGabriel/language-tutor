@@ -39,6 +39,22 @@ if ($missingVoices.Count -gt 0) {
     Write-Host "Veja a secao 'Vozes' no README para baixar." -ForegroundColor Yellow
 }
 
+$frontDir = Join-Path $root "front"
+if ((Test-Path (Join-Path $frontDir "node_modules")) -and (Get-Command npm -ErrorAction SilentlyContinue)) {
+    Write-Host "Compilando front TypeScript (front/src -> static/js)..." -ForegroundColor Cyan
+    Push-Location $frontDir
+    npm run build
+    $buildExit = $LASTEXITCODE
+    Pop-Location
+    if ($buildExit -ne 0) {
+        Write-Host "Falha no build do front (codigo $buildExit). Rode 'npm run typecheck' em front\ para detalhes." -ForegroundColor Red
+        exit $buildExit
+    }
+} else {
+    Write-Host "Aviso: front/node_modules ausente — usando o JS ja compilado em static/js." -ForegroundColor Yellow
+    Write-Host "Para recompilar apos editar front/src: npm install (em front\) e npm run build." -ForegroundColor Yellow
+}
+
 Write-Host "Iniciando servidor em http://127.0.0.1:$port" -ForegroundColor Green
 Write-Host "Pressione Ctrl+C para parar." -ForegroundColor DarkGray
 Write-Host ""

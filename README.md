@@ -235,10 +235,14 @@ language-tutor/
 │  ├─ build_lessons_seed.py    # regenera lessons_seed.json (determinístico)
 │  ├─ pregenerate_lessons.py   # pré-geração única com IA local para o seed
 │  └─ build_dictionary.py      # constrói data/dictionary.db do Wiktionary
+├─ front/
+│  ├─ src/                # TypeScript por feature/componente (core/, components/, features/, main.ts)
+│  ├─ package.json        # build do front: npm run build -> static/js/
+│  └─ tsconfig.json
 ├─ static/
 │  ├─ index.html         # estrutura da interface
-│  ├─ styles.css         # design system editorial
-│  ├─ app.js             # estado, chamadas de API e interações
+│  ├─ css/               # folhas fatiadas por base/layout/componentes/features
+│  ├─ js/                # saída compilada de front/src (versionada)
 │  ├─ favicon.svg
 │  └─ fonts/             # Fraunces, Plus Jakarta Sans, JetBrains Mono
 ├─ docs/

@@ -1,0 +1,144 @@
+/* Fatiado de static/styles.css (linhas 947-1088).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Leitura
+   -------------------------------------------------------------------------- */
+
+.reading-result {
+  margin-top: 16px;
+}
+
+.reading-paper {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 28px;
+}
+
+.reading-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.reading-title {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.reading-passage {
+  max-width: 65ch;
+  margin: 0 auto 24px;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.vocab-block {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+}
+
+.vocab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.vocab-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.vocab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vocab-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 8px 10px;
+  font-size: 0.88rem;
+}
+
+.vocab-term {
+  background: var(--vocab-bg);
+  border-bottom: 2px solid var(--cyan);
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.vocab-arrow {
+  color: var(--text-2);
+  margin: 0 4px;
+}
+
+.vocab-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.question-block {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: var(--border);
+}
+
+.question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.question-text {
+  margin: 0;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.feedback-card {
+  margin-top: 12px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 14px;
+}
+
+.feedback-card p {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+

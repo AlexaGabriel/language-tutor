@@ -1,0 +1,138 @@
+/* Fatiado de static/styles.css (linhas 443-578).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Workspace
+   -------------------------------------------------------------------------- */
+
+.workspace {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--max-width);
+  min-height: calc(100vh - 240px);
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 0 8px 8px 8px;
+  box-shadow: var(--shadow-card-lg);
+}
+
+.view {
+  animation: view-in 0.22s ease;
+}
+
+.view.is-active {
+  display: block;
+}
+
+#view-chat.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#view-chat .chat-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+#view-chat .chat-box {
+  flex: 1;
+  max-height: none;
+}
+
+.panel {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-btn);
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.panel-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 0.82rem;
+}
+
+.inline-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.inline-form .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 18px 20px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 0.78rem;
+}
+
+.footer .mono {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--card-2);
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  padding: 2px 8px;
+  color: var(--ink);
+}
+
+.footer code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--card-2);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+

@@ -1,0 +1,43 @@
+/* Fatiado de static/styles.css (linhas 402-442).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Abas estilo fichário
+   -------------------------------------------------------------------------- */
+
+.tabs {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tab {
+  flex: 0 0 auto;
+  position: relative;
+  background: var(--card-2);
+  border: var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 9px 18px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.tab:hover {
+  background: var(--white);
+}
+
+.tab.is-active {
+  background: var(--cyan);
+  margin-bottom: -2px;
+}
+

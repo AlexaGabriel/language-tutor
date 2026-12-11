@@ -1,0 +1,75 @@
+/* Fatiado de static/styles.css (linhas 1282-1354).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Revisão
+   -------------------------------------------------------------------------- */
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.review-topic {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--correction-bg);
+  border: var(--border);
+  border-color: var(--orange);
+  border-radius: var(--radius-badge);
+  padding: 3px 8px;
+  color: var(--orange);
+  overflow-wrap: anywhere;
+}
+
+.review-count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.review-wrong {
+  margin: 0;
+  color: var(--text-2);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.review-right {
+  margin: 0;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.review-note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.review-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+

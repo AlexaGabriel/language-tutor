@@ -1,0 +1,100 @@
+/* Fatiado de static/styles.css (linhas 1355-1452).
+   A ordem dos <link> em index.html preserva a cascata original. */
+/* --------------------------------------------------------------------------
+   Progresso
+   -------------------------------------------------------------------------- */
+
+.stat-card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 18px;
+}
+
+.stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.metric {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 10px;
+  text-align: center;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.metric-label {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.topics-title {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.topic-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+
+.topic-row .mono {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-2);
+}
+
+.topic-bar {
+  grid-column: 1 / -1;
+  height: 8px;
+  background: var(--card-2);
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  overflow: hidden;
+}
+
+.topic-bar span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+
