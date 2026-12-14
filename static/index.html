@@ -72,6 +72,7 @@
   <link rel="stylesheet" href="/static/css/features/lesson-activities.css" />
   <link rel="stylesheet" href="/static/css/features/translation.css" />
   <link rel="stylesheet" href="/static/css/features/today.css" />
+  <link rel="stylesheet" href="/static/css/features/placement.css" />
   <script type="module" src="/static/js/main.js"></script>
 </head>
 <body>
@@ -129,6 +130,17 @@
       aria-controls="view-today"
     >
       Hoje
+    </button>
+    <button
+      type="button"
+      id="tab-placement"
+      class="tab"
+      data-tab="placement"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-placement"
+    >
+      Teste de nível
     </button>
     <button
       type="button"
@@ -221,6 +233,23 @@
           <span class="mono-tag" id="todayLevelTag">—</span>
         </div>
         <div id="todayResult">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teste de nível -->
+    <section id="view-placement" class="view" role="tabpanel" aria-labelledby="tab-placement" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Teste de nível</h2>
+            <p class="panel-subtitle" id="placementSubtitle">Descubra seu CEFR atual em inglês com gramática, vocabulário, leitura, escuta e escrita.</p>
+          </div>
+          <span class="mono-tag" id="placementLevelTag">—</span>
+        </div>
+        <div id="placementResult">
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
         </div>

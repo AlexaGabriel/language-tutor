@@ -36,6 +36,7 @@ from app.tutor_engine import (
     generate_translation_exercise, evaluate_translation,
 )
 from app.modules.flashcards.api import router as flashcards_router
+from app.modules.placement.api import router as placement_router
 from app.modules.lessons.domain import (
     record_result as _record_result,
     results_map as _results_map,
@@ -51,6 +52,7 @@ app.state.container = container
 STATIC_DIR = settings.static_dir
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(flashcards_router)
+app.include_router(placement_router)
 
 # --- Schemas ---
 class ChatRequest(BaseModel):

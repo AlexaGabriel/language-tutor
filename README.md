@@ -42,6 +42,7 @@ bordas sólidas e sombras deslocadas. Sem gradientes neon, sem glassmorphism, se
 | Recurso | O que faz |
 | --- | --- |
 | **Hoje** | Tela inicial com streak, meta diária de ações, XP e um plano do dia (continuar aula, cards vencidos, erros recentes e sugestões de leitura/tradução/conversa). |
+| **Teste de nível** | 30 questões objetivas (gramática, vocabulário, leitura e escuta do A1 ao C1, sorteadas de um banco validado) + uma escrita curta avaliada por juiz; estima o CEFR atual com subscores, pontos fortes/fracos e botão para aplicar o nível à trilha. |
 | **Conversa com correção** | O tutor responde no idioma alvo, adapta o vocabulário ao seu nível CEFR e corrige erros com explicação em português. |
 | **Modo Professor** | Trilha adaptativa A1–C1 com 40 aulas prontas por idioma (seed local, sem esperar o modelo ao abrir), correção determinística nas atividades objetivas e juiz de IA apenas nas respostas abertas de tradução. |
 | **Voz de ida e volta** | Fale pelo microfone (Whisper/faster-whisper) e ouça as respostas (Piper TTS), com velocidade ajustável. |
@@ -291,6 +292,9 @@ language-tutor/
 | `POST` | `/api/flashcards/{id}/master` | Incrementa o domínio do card (compatibilidade). |
 | `DELETE` | `/api/flashcards/{id}` | Remove um flashcard. |
 | `GET` | `/api/stats` | XP, módulos, erros, revisões e tópicos por idioma. |
+| `POST` | `/api/placement/start` | Sorteia o teste de nível (inglês) de um banco validado, sem expor o gabarito. |
+| `POST` | `/api/placement/submit` | Corrige as objetivas, avalia a escrita e devolve o CEFR estimado com subscores. |
+| `GET` | `/api/placement/history/{lang}` | Histórico de testes de nível concluídos. |
 | `GET` | `/api/memory/{lang}` | Lista o resumo e os fatos estruturados da memória. |
 | `POST` | `/api/memory/{lang}/refresh` | Extrai memórias novas do histórico recente. |
 | `DELETE` | `/api/memory/{lang}/{id}` | Remove um fato específico da memória. |

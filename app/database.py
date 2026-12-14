@@ -282,6 +282,22 @@ def init_db():
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_lesson_messages_module ON lesson_messages(module_id, id)")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_mistakes_lang_topic ON mistakes(language, topic)")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_memories_lang_category ON student_memories(language, category)")
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS placement_attempts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            language TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending',
+            created_at TEXT,
+            estimated_level TEXT DEFAULT '',
+            confidence TEXT DEFAULT '',
+            scores_json TEXT DEFAULT '{}',
+            answers_json TEXT DEFAULT '{}',
+            writing_prompt_id TEXT DEFAULT '',
+            writing_text TEXT DEFAULT '',
+            writing_level TEXT DEFAULT ''
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_placement_lang_created ON placement_attempts(language, created_at)")
 
     _seed_curriculum(conn)
     _seed_lesson_boards(conn)
@@ -1421,6 +1437,82 @@ def clear_memories(lang_code: str):
     conn.execute("DELETE FROM student_memories WHERE language = ?", (lang_code,))
     conn.commit()
     conn.close()
+
+
+# --- Teste de nível (placement): tentativas pendentes/concluídas ---
+
+def _row_to_placement_attempt(row) -> dict | None:
+    if row is None:
+        return None
+    item = dict(row)
+    for field in ("scores_json", "answers_json"):
+        try:
+            item[field] = json.loads(item.get(field) or "{}")
+        except (TypeError, ValueError):
+            item[field] = {}
+    return item
+
+
+def create_placement_attempt(lang_code: str, answers_json: dict) -> int:
+    conn = get_connection()
+    cursor = conn.execute(
+        "INSERT INTO placement_attempts (language, status, created_at, answers_json) VALUES (?, 'pending', ?, ?)",
+        (lang_code, _now(), json.dumps(answers_json, ensure_ascii=False)),
+    )
+    conn.commit()
+    attempt_id = cursor.lastrowid
+    conn.close()
+    return int(attempt_id)
+
+
+def get_placement_attempt(attempt_id: int) -> dict | None:
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT * FROM placement_attempts WHERE id = ?", (attempt_id,)
+    ).fetchone()
+    conn.close()
+    return _row_to_placement_attempt(row)
+
+
+def save_placement_result(
+    attempt_id: int,
+    estimated_level: str,
+    confidence: str,
+    scores: dict,
+    answers: dict,
+    writing_text: str = "",
+    writing_level: str = "",
+) -> None:
+    conn = get_connection()
+    conn.execute(
+        """UPDATE placement_attempts
+           SET status = 'done', estimated_level = ?, confidence = ?,
+               scores_json = ?, answers_json = ?, writing_text = ?, writing_level = ?
+           WHERE id = ?""",
+        (
+            estimated_level,
+            confidence,
+            json.dumps(scores, ensure_ascii=False),
+            json.dumps(answers, ensure_ascii=False),
+            writing_text,
+            writing_level,
+            attempt_id,
+        ),
+    )
+    conn.commit()
+    conn.close()
+
+
+def list_placement_attempts(lang_code: str, limit: int = 20) -> list[dict]:
+    conn = get_connection()
+    rows = conn.execute(
+        """SELECT * FROM placement_attempts
+           WHERE language = ? AND status = 'done'
+           ORDER BY id DESC LIMIT ?""",
+        (lang_code, limit),
+    ).fetchall()
+    conn.close()
+    return [_row_to_placement_attempt(row) for row in rows]
 
 
 # --- Eventos de estudo + dashboard "Hoje" (streak/meta/plano) ---
