@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="/static/css/features/study.css" />
   <link rel="stylesheet" href="/static/css/features/lesson-activities.css" />
   <link rel="stylesheet" href="/static/css/features/translation.css" />
+  <link rel="stylesheet" href="/static/css/features/today.css" />
   <script type="module" src="/static/js/main.js"></script>
 </head>
 <body>
@@ -120,11 +121,22 @@
   <nav class="tabs" role="tablist" aria-label="Seções do tutor">
     <button
       type="button"
-      id="tab-chat"
+      id="tab-today"
       class="tab is-active"
-      data-tab="chat"
+      data-tab="today"
       role="tab"
       aria-selected="true"
+      aria-controls="view-today"
+    >
+      Hoje
+    </button>
+    <button
+      type="button"
+      id="tab-chat"
+      class="tab"
+      data-tab="chat"
+      role="tab"
+      aria-selected="false"
       aria-controls="view-chat"
     >
       Conversa
@@ -198,8 +210,25 @@
   </nav>
 
   <main class="workspace">
+    <!-- Hoje -->
+    <section id="view-today" class="view is-active" role="tabpanel" aria-labelledby="tab-today">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Hoje</h2>
+            <p class="panel-subtitle" id="todaySubtitle">Seu plano de estudo do dia.</p>
+          </div>
+          <span class="mono-tag" id="todayLevelTag">—</span>
+        </div>
+        <div id="todayResult">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Conversa -->
-    <section id="view-chat" class="view is-active" role="tabpanel" aria-labelledby="tab-chat">
+    <section id="view-chat" class="view" role="tabpanel" aria-labelledby="tab-chat" hidden>
       <div class="chat-shell">
         <div class="chat-meta">
           <span class="mono-tag" id="chatScenarioTag">DAILY</span>

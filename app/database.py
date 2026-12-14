@@ -268,6 +268,16 @@ def init_db():
     cursor.execute("INSERT OR IGNORE INTO student_progress (language, xp, updated_at) VALUES ('en', 0, ?)", (_now(),))
     cursor.execute("INSERT OR IGNORE INTO student_progress (language, xp, updated_at) VALUES ('es', 0, ?)", (_now(),))
 
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            language TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            xp_delta INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_study_events_lang_created ON study_events(language, created_at)")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_curriculum_lang_order ON curriculum_modules(language, order_index)")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_lesson_messages_module ON lesson_messages(module_id, id)")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_mistakes_lang_topic ON mistakes(language, topic)")
@@ -1411,3 +1421,168 @@ def clear_memories(lang_code: str):
     conn.execute("DELETE FROM student_memories WHERE language = ?", (lang_code,))
     conn.commit()
     conn.close()
+
+
+# --- Eventos de estudo + dashboard "Hoje" (streak/meta/plano) ---
+
+DAILY_ACTION_GOAL = 5
+
+
+def record_study_event(lang_code: str, kind: str, xp_delta: int = 0, created_at: str | None = None) -> None:
+    """Registra uma ação de estudo (base do streak e da meta do Hoje).
+
+    Best-effort por design: qualquer falha apenas encerra o registro — um erro
+    de telemetria nunca pode quebrar o fluxo de estudo que o originou.
+    """
+    if not lang_code or not kind:
+        return
+    conn = get_connection()
+    try:
+        conn.execute(
+            "INSERT INTO study_events (language, kind, xp_delta, created_at) VALUES (?, ?, ?, ?)",
+            (lang_code, kind, int(xp_delta or 0), created_at or _now()),
+        )
+        conn.commit()
+    except sqlite3.Error:
+        return
+    finally:
+        conn.close()
+
+
+def _parse_day(value):
+    try:
+        return datetime.fromisoformat(str(value)).date()
+    except (TypeError, ValueError):
+        return None
+
+
+def _compute_streak(days_desc: list, today) -> int:
+    """Dias consecutivos até hoje (ou até ontem, mantendo a sequência viva)."""
+    if not days_desc:
+        return 0
+    first = _parse_day(days_desc[0])
+    if first is None:
+        return 0
+    if first < today - timedelta(days=1):
+        return 0
+    streak = 0
+    expected = first
+    for value in days_desc:
+        if _parse_day(value) != expected:
+            break
+        streak += 1
+        expected -= timedelta(days=1)
+    return streak
+
+
+def _current_module_for_today(conn, lang_code: str, level: str):
+    row = conn.execute(
+        """SELECT id, title, level, status, order_index FROM curriculum_modules
+           WHERE language = ? AND status = 'in_progress' ORDER BY order_index LIMIT 1""",
+        (lang_code,),
+    ).fetchone()
+    if row is not None:
+        return dict(row)
+    row = conn.execute(
+        """SELECT id, title, level, status, order_index FROM curriculum_modules
+           WHERE language = ? AND status = 'available' AND level = ? ORDER BY order_index LIMIT 1""",
+        (lang_code, level),
+    ).fetchone()
+    return dict(row) if row is not None else None
+
+
+def _build_today_plan(current_module, due_flashcards: int, pending_mistakes: int) -> list[dict]:
+    plan: list[dict] = []
+    if current_module is not None:
+        plan.append({
+            "type": "continue_lesson",
+            "title": current_module["title"],
+            "detail": f"{current_module['level']} · aula atual da trilha",
+            "module_id": current_module["id"],
+            "cta": "Continuar aula",
+        })
+    if due_flashcards > 0:
+        plan.append({
+            "type": "review_flashcards",
+            "title": "Flashcards vencidos",
+            "detail": f"{due_flashcards} para revisar hoje",
+            "cta": "Revisar agora",
+        })
+    if pending_mistakes > 0:
+        plan.append({
+            "type": "review_mistakes",
+            "title": "Erros recentes",
+            "detail": f"{pending_mistakes} sem revisão",
+            "cta": "Ver erros",
+        })
+    plan.append({
+        "type": "translation",
+        "title": "Tradução guiada",
+        "detail": "Traduza um texto curto no seu nível",
+        "cta": "Traduzir",
+    })
+    plan.append({
+        "type": "reading",
+        "title": "Leitura guiada",
+        "detail": "Leia e responda à pergunta de compreensão",
+        "cta": "Ler",
+    })
+    plan.append({
+        "type": "chat",
+        "title": "Conversa com o tutor",
+        "detail": "Pratique falando ou escrevendo no idioma alvo",
+        "cta": "Conversar",
+    })
+    return plan
+
+
+def get_today_dashboard(lang_code: str) -> dict:
+    today = datetime.now().date()
+    today_key = today.isoformat()
+    level = get_level(lang_code)
+    conn = get_connection()
+    try:
+        day_rows = conn.execute(
+            """SELECT DISTINCT substr(created_at, 1, 10) AS day FROM study_events
+               WHERE language = ? ORDER BY day DESC""",
+            (lang_code,),
+        ).fetchall()
+        today_rows = conn.execute(
+            """SELECT kind, COUNT(*) AS total, COALESCE(SUM(xp_delta), 0) AS xp
+               FROM study_events WHERE language = ? AND substr(created_at, 1, 10) = ?
+               GROUP BY kind""",
+            (lang_code, today_key),
+        ).fetchall()
+        due_row = conn.execute(
+            """SELECT COUNT(*) AS total FROM flashcards WHERE language = ?
+               AND (next_review_at IS NULL OR next_review_at <= ?)""",
+            (lang_code, _now()),
+        ).fetchone()
+        pending_row = conn.execute(
+            "SELECT COUNT(*) AS total FROM mistakes WHERE language = ? AND COALESCE(reviewed_count, 0) = 0",
+            (lang_code,),
+        ).fetchone()
+        current_module = _current_module_for_today(conn, lang_code, level)
+    finally:
+        conn.close()
+
+    by_kind = {row["kind"]: row["total"] for row in today_rows}
+    today_events = sum(by_kind.values())
+    today_xp = sum(int(row["xp"] or 0) for row in today_rows)
+    due_flashcards = int(due_row["total"] or 0)
+    pending_mistakes = int(pending_row["total"] or 0)
+    return {
+        "lang": lang_code,
+        "level": level,
+        "date": today_key,
+        "streak_days": _compute_streak([row["day"] for row in day_rows], today),
+        "studied_today": today_events > 0,
+        "daily_goal": DAILY_ACTION_GOAL,
+        "today": {"events": today_events, "xp": today_xp, "by_kind": by_kind},
+        "xp_total": get_student_progress(lang_code)["xp"],
+        "due_flashcards": due_flashcards,
+        "pending_mistakes": pending_mistakes,
+        "current_module": current_module,
+        "weaknesses": get_top_weaknesses(lang_code, 3),
+        "plan": _build_today_plan(current_module, due_flashcards, pending_mistakes),
+    }

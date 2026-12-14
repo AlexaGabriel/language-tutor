@@ -41,10 +41,12 @@ bordas sólidas e sombras deslocadas. Sem gradientes neon, sem glassmorphism, se
 
 | Recurso | O que faz |
 | --- | --- |
+| **Hoje** | Tela inicial com streak, meta diária de ações, XP e um plano do dia (continuar aula, cards vencidos, erros recentes e sugestões de leitura/tradução/conversa). |
 | **Conversa com correção** | O tutor responde no idioma alvo, adapta o vocabulário ao seu nível CEFR e corrige erros com explicação em português. |
 | **Modo Professor** | Trilha adaptativa A1–C1 com 40 aulas prontas por idioma (seed local, sem esperar o modelo ao abrir), correção determinística nas atividades objetivas e juiz de IA apenas nas respostas abertas de tradução. |
 | **Voz de ida e volta** | Fale pelo microfone (Whisper/faster-whisper) e ouça as respostas (Piper TTS), com velocidade ajustável. |
 | **Leitura guiada** | Gera textos no seu nível sobre qualquer tema, com vocabulário-chave e pergunta de compreensão. |
+| **Tradução guiada** | O app envia um texto no seu nível e você traduz — do idioma alvo para o português ou o contrário — com correção semântica, versão natural e explicação. |
 | **Flashcards** | Salve expressões da leitura, ouça a pronúncia, avalie seu domínio com Errei / Difícil / Dominei e edite ou crie cards manualmente. |
 | **Tradução por seleção** | Selecione texto na conversa, leitura ou aula para traduzir no dicionário offline/cache local (com fallback para IA), ouvir e salvar como card. |
 | **Vídeos com contexto** | Cada aula sugere links externos curados por nível/tema e uma busca no YouTube sobre o assunto. |
@@ -309,7 +311,7 @@ language-tutor/
 - [x] Dicionário offline em camadas para tradução por seleção
 - [x] Editar e criar flashcards manualmente na interface
 - [ ] Exportar/importar flashcards (CSV/Anki)
-- [ ] Metas diárias e sequência de estudos
+- [x] Metas diárias e sequência de estudos (tela Hoje, sobre a trilha de eventos `study_events`)
 - [x] Modo noturno (toggle na topbar; preferência salva no navegador)
 - [ ] Testes automatizados da API
 - [ ] Empacotamento com Docker

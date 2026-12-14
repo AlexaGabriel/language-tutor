@@ -23,6 +23,7 @@ from app.database import (
     update_module_progress, unlock_next_module,
     reset_lesson, add_xp, get_student_progress, maybe_inject_remedials,
     get_memories, delete_memory, clear_memories,
+    record_study_event, get_today_dashboard,
 )
 from app.tutor_engine import (
     LANGUAGES, LEVEL_CONFIGS, SCENARIOS, synthesize_base64_wav,
@@ -35,7 +36,10 @@ from app.tutor_engine import (
     generate_translation_exercise, evaluate_translation,
 )
 from app.modules.flashcards.api import router as flashcards_router
-from app.modules.lessons.domain import record_result as _record_result  # noqa: F401
+from app.modules.lessons.domain import (
+    record_result as _record_result,
+    results_map as _results_map,
+)  # noqa: F401
 from app.modules.lessons.service import persist_lesson_state
 
 settings = get_settings()
@@ -197,6 +201,7 @@ def _process_turn(lang: str, user_text: str) -> dict:
         tutor_resp.grammar_topic, tutor_resp.explanation_pt
     )
     maybe_inject_remedials(lang)
+    record_study_event(lang, "chat_turn")
 
     updated_hist = get_chat_history(lang, limit=20)
     user_turns = sum(1 for message in updated_hist if message["role"] == "user")
@@ -268,6 +273,7 @@ def answer_reading(req: ReadingAnswerRequest):
         tutor_resp.grammar_topic, tutor_resp.explanation_pt
     )
     maybe_inject_remedials(req.lang)
+    record_study_event(req.lang, "reading_answered")
     audio_b64 = synthesize_base64_wav(tutor_resp.spoken_reply, req.lang, level)
     return {
         "tutor": tutor_resp.model_dump(),
@@ -305,6 +311,9 @@ def check_translation(req: TranslationCheckRequest):
             evaluation.grammar_topic, evaluation.explanation_pt,
         )
         maybe_inject_remedials(req.lang)
+    record_study_event(
+        req.lang, "translation_checked", xp_delta=5 if evaluation.equivalent else 0
+    )
     return {
         "level": level,
         "direction": req.direction,
@@ -378,6 +387,11 @@ def lesson_videos(lang: str, level: str = "A1", theme: str = "", title: str = ""
 def fetch_stats():
     return get_stats()
 
+@app.get("/api/today/{lang}")
+def fetch_today(lang: str):
+    _require_lang(lang)
+    return get_today_dashboard(lang)
+
 # --- Modo Professor ---
 def _lesson_payload(module_id: int) -> dict:
     snapshot = get_lesson_snapshot(module_id)
@@ -419,13 +433,21 @@ def _ensure_lesson_board(module: dict) -> dict:
 # vivem em app.modules.lessons.domain (importados no topo, nomes com underscore mantidos).
 
 def _persist_lesson_state(module: dict, board: dict, results: list[dict], activity_index: int) -> dict:
-    return persist_lesson_state(
+    state = persist_lesson_state(
         module, board, results, activity_index,
         update_progress=update_module_progress,
         unlock_next=unlock_next_module,
         add_xp=add_xp,
         get_xp=get_student_progress,
     )
+    if not state.get("completed"):
+        return state
+    if module.get("status") == "completed":
+        return state
+    record_study_event(
+        module["language"], "lesson_completed", xp_delta=int(state.get("xp_earned") or 0)
+    )
+    return state
 
 @app.get("/api/curriculum/{lang}")
 def get_curriculum_route(lang: str):

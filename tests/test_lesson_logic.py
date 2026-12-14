@@ -956,5 +956,84 @@ class TranslationModeTests(unittest.TestCase):
         self.assertIn("I traveled to Madrid.", prompt)
 
 
+class TodayDashboardTests(unittest.TestCase):
+    """Hoje: eventos de estudo, streak, meta diária e plano do dia."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self._prev_db_path = database.DB_PATH
+        database.DB_PATH = os.path.join(self._tmp.name, "study.db")
+        database.LESSONS_CACHE = None
+        database.init_db()
+
+    def tearDown(self):
+        database.DB_PATH = self._prev_db_path
+        self._tmp.cleanup()
+
+    @staticmethod
+    def _days_ago(days: int) -> str:
+        from datetime import datetime, timedelta
+
+        return (datetime.now() - timedelta(days=days)).isoformat()
+
+    def test_streak_counts_consecutive_days_ending_today(self):
+        for days_ago in (2, 1, 0, 0):
+            database.record_study_event(
+                "en", "chat_turn", created_at=self._days_ago(days_ago)
+            )
+        dashboard = database.get_today_dashboard("en")
+        self.assertEqual(dashboard["streak_days"], 3)
+        self.assertTrue(dashboard["studied_today"])
+        self.assertEqual(dashboard["today"]["events"], 2)
+        self.assertEqual(dashboard["today"]["by_kind"], {"chat_turn": 2})
+        self.assertEqual(dashboard["daily_goal"], database.DAILY_ACTION_GOAL)
+
+    def test_streak_stays_alive_from_yesterday_but_breaks_after_gap(self):
+        database.record_study_event("en", "chat_turn", created_at=self._days_ago(1))
+        dashboard = database.get_today_dashboard("en")
+        self.assertEqual(dashboard["streak_days"], 1)
+        self.assertFalse(dashboard["studied_today"])
+
+        database.record_study_event("es", "chat_turn", created_at=self._days_ago(3))
+        self.assertEqual(database.get_today_dashboard("es")["streak_days"], 0)
+
+    def test_record_study_event_ignores_empty_lang_or_kind(self):
+        database.record_study_event("", "chat_turn")
+        database.record_study_event("en", "")
+        self.assertEqual(database.get_today_dashboard("en")["today"]["events"], 0)
+
+    def test_plan_includes_lesson_due_cards_mistakes_and_suggestions(self):
+        database.save_flashcard("en", "B1", "hello", "olá")
+        database.log_mistake(
+            "en", "B1", "I has a car", True, "I have a car",
+            "subject-verb agreement", "Use 'have' com I.",
+        )
+        dashboard = database.get_today_dashboard("en")
+        self.assertGreaterEqual(dashboard["due_flashcards"], 1)
+        self.assertGreaterEqual(dashboard["pending_mistakes"], 1)
+        plan_types = {item["type"] for item in dashboard["plan"]}
+        self.assertTrue(
+            {"review_flashcards", "review_mistakes", "translation", "reading", "chat"}
+            <= plan_types
+        )
+        self.assertIn("continue_lesson", plan_types)
+        lesson_item = next(
+            item for item in dashboard["plan"] if item["type"] == "continue_lesson"
+        )
+        self.assertTrue(lesson_item["module_id"])
+
+    def test_today_route_returns_dashboard_and_validates_lang(self):
+        import app.main as main_module
+        from fastapi.testclient import TestClient
+
+        client = TestClient(main_module.app, raise_server_exceptions=False)
+        response = client.get("/api/today/en")
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertIn("streak_days", payload)
+        self.assertIn("plan", payload)
+        self.assertEqual(client.get("/api/today/xx").status_code, 400)
+
+
 if __name__ == "__main__":
     unittest.main()

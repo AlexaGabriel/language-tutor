@@ -25,18 +25,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: She is at home.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I like coffee.",
-      "They are friends.",
-      "She is at home."
+      "Ela está em casa.",
+      "Eu gosto de café.",
+      "Eles são amigos."
      ],
-     "answer": "She is at home.",
+     "answer": "Ela está em casa.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Terceira pessoa do singular.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -89,15 +89,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eles são amigos.",
+     "prompt": "Ela está em casa.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "They are friends.",
+     "answer": "She is at home.",
      "acceptable_answers": [
-      "They are friends."
+      "She is at home."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -156,18 +156,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: They are friends.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "He has a book.",
-      "I like coffee.",
-      "They are friends."
+      "Eles são amigos.",
+      "Eu gosto de café.",
+      "Ele tem um livro."
      ],
-     "answer": "They are friends.",
+     "answer": "Eles são amigos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Plural com they.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -220,15 +220,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu gosto de café.",
+     "prompt": "Eles são amigos.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I like coffee.",
+     "answer": "They are friends.",
      "acceptable_answers": [
-      "I like coffee."
+      "They are friends."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -287,18 +287,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I like coffee.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "He has a book.",
-      "We eat lunch together.",
-      "I like coffee."
+      "Eu gosto de café.",
+      "Ele tem um livro.",
+      "Nós almoçamos juntos."
      ],
-     "answer": "I like coffee.",
+     "answer": "Eu gosto de café.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Gosto com verbo simples.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -352,15 +352,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ele tem um livro.",
+     "prompt": "Eu gosto de café.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "He has a book.",
+     "answer": "I like coffee.",
      "acceptable_answers": [
-      "He has a book."
+      "I like coffee."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -419,18 +419,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: He has a book.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "He has a book.",
-      "We eat lunch together.",
-      "I am a student."
+      "Ele tem um livro.",
+      "Eu sou estudante.",
+      "Nós almoçamos juntos."
      ],
-     "answer": "He has a book.",
+     "answer": "Ele tem um livro.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Terceira pessoa com has.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -484,15 +484,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Nós almoçamos juntos.",
+     "prompt": "Ele tem um livro.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "We eat lunch together.",
+     "answer": "He has a book.",
      "acceptable_answers": [
-      "We eat lunch together."
+      "He has a book."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -551,18 +551,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: We eat lunch together.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I am a student.",
-      "We eat lunch together.",
-      "She is at home."
+      "Nós almoçamos juntos.",
+      "Eu sou estudante.",
+      "Ela está em casa."
      ],
-     "answer": "We eat lunch together.",
+     "answer": "Nós almoçamos juntos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Ação habitual.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -616,15 +616,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu sou estudante.",
+     "prompt": "Nós almoçamos juntos.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I am a student.",
+     "answer": "We eat lunch together.",
      "acceptable_answers": [
-      "I am a student."
+      "We eat lunch together."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -683,18 +683,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I am a student.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "She is at home.",
-      "I am a student.",
-      "They are friends."
+      "Eu sou estudante.",
+      "Eles são amigos.",
+      "Ela está em casa."
      ],
-     "answer": "I am a student.",
+     "answer": "Eu sou estudante.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Frase simples com o verbo to be.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -748,15 +748,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela está em casa.",
+     "prompt": "Eu sou estudante.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "She is at home.",
+     "answer": "I am a student.",
      "acceptable_answers": [
-      "She is at home."
+      "I am a student."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -815,18 +815,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: She is at home.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "They are friends.",
-      "I like coffee.",
-      "She is at home."
+      "Ela está em casa.",
+      "Eles são amigos.",
+      "Eu gosto de café."
      ],
-     "answer": "She is at home.",
+     "answer": "Ela está em casa.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Terceira pessoa do singular.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -879,15 +879,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eles são amigos.",
+     "prompt": "Ela está em casa.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "They are friends.",
+     "answer": "She is at home.",
      "acceptable_answers": [
-      "They are friends."
+      "She is at home."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -946,18 +946,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: They are friends.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "He has a book.",
-      "They are friends.",
-      "I like coffee."
+      "Eu gosto de café.",
+      "Eles são amigos.",
+      "Ele tem um livro."
      ],
-     "answer": "They are friends.",
+     "answer": "Eles são amigos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Plural com they.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1010,15 +1010,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu gosto de café.",
+     "prompt": "Eles são amigos.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I like coffee.",
+     "answer": "They are friends.",
      "acceptable_answers": [
-      "I like coffee."
+      "They are friends."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -1077,18 +1077,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: She bought a new phone yesterday.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I usually take the bus to work.",
-      "She bought a new phone yesterday.",
-      "Can you help me, please?"
+      "Você pode me ajudar, por favor?",
+      "Eu costumo pegar o ônibus para o trabalho.",
+      "Ela comprou um celular novo ontem."
      ],
-     "answer": "She bought a new phone yesterday.",
+     "answer": "Ela comprou um celular novo ontem.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Passado simples com ontem.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1143,15 +1143,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Você pode me ajudar, por favor?",
+     "prompt": "Ela comprou um celular novo ontem.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Can you help me, please?",
+     "answer": "She bought a new phone yesterday.",
      "acceptable_answers": [
-      "Can you help me, please?"
+      "She bought a new phone yesterday."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -1210,18 +1210,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Can you help me, please?",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I usually take the bus to work.",
-      "I visited my family last weekend.",
-      "Can you help me, please?"
+      "Eu visitei minha família no fim de semana passado.",
+      "Você pode me ajudar, por favor?",
+      "Eu costumo pegar o ônibus para o trabalho."
      ],
-     "answer": "Can you help me, please?",
+     "answer": "Você pode me ajudar, por favor?",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Pedido educado.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1278,15 +1278,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu costumo pegar o ônibus para o trabalho.",
+     "prompt": "Você pode me ajudar, por favor?",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I usually take the bus to work.",
+     "answer": "Can you help me, please?",
      "acceptable_answers": [
-      "I usually take the bus to work."
+      "Can you help me, please?"
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -1345,18 +1345,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I usually take the bus to work.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I usually take the bus to work.",
-      "We are planning a trip to the beach.",
-      "I visited my family last weekend."
+      "Eu costumo pegar o ônibus para o trabalho.",
+      "Estamos planejando uma viagem para a praia.",
+      "Eu visitei minha família no fim de semana passado."
      ],
-     "answer": "I usually take the bus to work.",
+     "answer": "Eu costumo pegar o ônibus para o trabalho.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Hábito com usually.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1412,15 +1412,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu visitei minha família no fim de semana passado.",
+     "prompt": "Eu costumo pegar o ônibus para o trabalho.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I visited my family last weekend.",
+     "answer": "I usually take the bus to work.",
      "acceptable_answers": [
-      "I visited my family last weekend."
+      "I usually take the bus to work."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -1479,18 +1479,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I visited my family last weekend.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "We are planning a trip to the beach.",
-      "I visited my family last weekend.",
-      "This city is more beautiful than mine."
+      "Estamos planejando uma viagem para a praia.",
+      "Esta cidade é mais bonita que a minha.",
+      "Eu visitei minha família no fim de semana passado."
      ],
-     "answer": "I visited my family last weekend.",
+     "answer": "Eu visitei minha família no fim de semana passado.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Passado simples.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1548,15 +1548,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Estamos planejando uma viagem para a praia.",
+     "prompt": "Eu visitei minha família no fim de semana passado.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "We are planning a trip to the beach.",
+     "answer": "I visited my family last weekend.",
      "acceptable_answers": [
-      "We are planning a trip to the beach."
+      "I visited my family last weekend."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -1615,18 +1615,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: We are planning a trip to the beach.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "She bought a new phone yesterday.",
-      "This city is more beautiful than mine.",
-      "We are planning a trip to the beach."
+      "Esta cidade é mais bonita que a minha.",
+      "Ela comprou um celular novo ontem.",
+      "Estamos planejando uma viagem para a praia."
      ],
-     "answer": "We are planning a trip to the beach.",
+     "answer": "Estamos planejando uma viagem para a praia.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Plano futuro próximo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1683,15 +1683,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Esta cidade é mais bonita que a minha.",
+     "prompt": "Estamos planejando uma viagem para a praia.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "This city is more beautiful than mine.",
+     "answer": "We are planning a trip to the beach.",
      "acceptable_answers": [
-      "This city is more beautiful than mine."
+      "We are planning a trip to the beach."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -1750,18 +1750,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: This city is more beautiful than mine.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "This city is more beautiful than mine.",
-      "Can you help me, please?",
-      "She bought a new phone yesterday."
+      "Esta cidade é mais bonita que a minha.",
+      "Você pode me ajudar, por favor?",
+      "Ela comprou um celular novo ontem."
      ],
-     "answer": "This city is more beautiful than mine.",
+     "answer": "Esta cidade é mais bonita que a minha.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Comparativo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1817,15 +1817,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela comprou um celular novo ontem.",
+     "prompt": "Esta cidade é mais bonita que a minha.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "She bought a new phone yesterday.",
+     "answer": "This city is more beautiful than mine.",
      "acceptable_answers": [
-      "She bought a new phone yesterday."
+      "This city is more beautiful than mine."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -1884,18 +1884,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: She bought a new phone yesterday.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I usually take the bus to work.",
-      "Can you help me, please?",
-      "She bought a new phone yesterday."
+      "Você pode me ajudar, por favor?",
+      "Ela comprou um celular novo ontem.",
+      "Eu costumo pegar o ônibus para o trabalho."
      ],
-     "answer": "She bought a new phone yesterday.",
+     "answer": "Ela comprou um celular novo ontem.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Passado simples com ontem.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -1950,15 +1950,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Você pode me ajudar, por favor?",
+     "prompt": "Ela comprou um celular novo ontem.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Can you help me, please?",
+     "answer": "She bought a new phone yesterday.",
      "acceptable_answers": [
-      "Can you help me, please?"
+      "She bought a new phone yesterday."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2017,18 +2017,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Can you help me, please?",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Can you help me, please?",
-      "I visited my family last weekend.",
-      "I usually take the bus to work."
+      "Você pode me ajudar, por favor?",
+      "Eu visitei minha família no fim de semana passado.",
+      "Eu costumo pegar o ônibus para o trabalho."
      ],
-     "answer": "Can you help me, please?",
+     "answer": "Você pode me ajudar, por favor?",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Pedido educado.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -2085,15 +2085,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu costumo pegar o ônibus para o trabalho.",
+     "prompt": "Você pode me ajudar, por favor?",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I usually take the bus to work.",
+     "answer": "Can you help me, please?",
      "acceptable_answers": [
-      "I usually take the bus to work."
+      "Can you help me, please?"
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2152,18 +2152,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I need to finish this project today.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "If I had more time, I would study more.",
-      "I have worked here for three years.",
-      "I need to finish this project today."
+      "Se eu tivesse mais tempo, eu estudaria mais.",
+      "Preciso terminar este projeto hoje.",
+      "Eu trabalho aqui há três anos."
      ],
-     "answer": "I need to finish this project today.",
+     "answer": "Preciso terminar este projeto hoje.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Necessidade presente.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -2220,15 +2220,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu trabalho aqui há três anos.",
+     "prompt": "Preciso terminar este projeto hoje.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I have worked here for three years.",
+     "answer": "I need to finish this project today.",
      "acceptable_answers": [
-      "I have worked here for three years."
+      "I need to finish this project today."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2287,18 +2287,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I have worked here for three years.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "If I had more time, I would study more.",
-      "She said she was going to call me.",
-      "I have worked here for three years."
+      "Ela disse que ia me ligar.",
+      "Se eu tivesse mais tempo, eu estudaria mais.",
+      "Eu trabalho aqui há três anos."
      ],
-     "answer": "I have worked here for three years.",
+     "answer": "Eu trabalho aqui há três anos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Present perfect com for.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -2357,15 +2357,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu tivesse mais tempo, eu estudaria mais.",
+     "prompt": "Eu trabalho aqui há três anos.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "If I had more time, I would study more.",
+     "answer": "I have worked here for three years.",
      "acceptable_answers": [
-      "If I had more time, I would study more."
+      "I have worked here for three years."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2424,18 +2424,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: If I had more time, I would study more.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Have you ever traveled abroad?",
-      "She said she was going to call me.",
-      "If I had more time, I would study more."
+      "Ela disse que ia me ligar.",
+      "Se eu tivesse mais tempo, eu estudaria mais.",
+      "Você já viajou para o exterior?"
      ],
-     "answer": "If I had more time, I would study more.",
+     "answer": "Se eu tivesse mais tempo, eu estudaria mais.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Condicional hipotético.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -2493,15 +2493,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela disse que ia me ligar.",
+     "prompt": "Se eu tivesse mais tempo, eu estudaria mais.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "She said she was going to call me.",
+     "answer": "If I had more time, I would study more.",
      "acceptable_answers": [
-      "She said she was going to call me."
+      "If I had more time, I would study more."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2560,18 +2560,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: She said she was going to call me.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Although it was raining, we went out.",
-      "She said she was going to call me.",
-      "Have you ever traveled abroad?"
+      "Você já viajou para o exterior?",
+      "Ela disse que ia me ligar.",
+      "Embora estivesse chovendo, saímos."
      ],
-     "answer": "She said she was going to call me.",
+     "answer": "Ela disse que ia me ligar.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Discurso indireto.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -2626,15 +2626,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Você já viajou para o exterior?",
+     "prompt": "Ela disse que ia me ligar.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Have you ever traveled abroad?",
+     "answer": "She said she was going to call me.",
      "acceptable_answers": [
-      "Have you ever traveled abroad?"
+      "She said she was going to call me."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2693,18 +2693,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Have you ever traveled abroad?",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Have you ever traveled abroad?",
-      "I need to finish this project today.",
-      "Although it was raining, we went out."
+      "Você já viajou para o exterior?",
+      "Preciso terminar este projeto hoje.",
+      "Embora estivesse chovendo, saímos."
      ],
-     "answer": "Have you ever traveled abroad?",
+     "answer": "Você já viajou para o exterior?",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Experiência de vida.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -2761,15 +2761,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Embora estivesse chovendo, saímos.",
+     "prompt": "Você já viajou para o exterior?",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Although it was raining, we went out.",
+     "answer": "Have you ever traveled abroad?",
      "acceptable_answers": [
-      "Although it was raining, we went out."
+      "Have you ever traveled abroad?"
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2828,18 +2828,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Although it was raining, we went out.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I need to finish this project today.",
-      "I have worked here for three years.",
-      "Although it was raining, we went out."
+      "Eu trabalho aqui há três anos.",
+      "Preciso terminar este projeto hoje.",
+      "Embora estivesse chovendo, saímos."
      ],
-     "answer": "Although it was raining, we went out.",
+     "answer": "Embora estivesse chovendo, saímos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Contraste com although.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -2896,15 +2896,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Preciso terminar este projeto hoje.",
+     "prompt": "Embora estivesse chovendo, saímos.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I need to finish this project today.",
+     "answer": "Although it was raining, we went out.",
      "acceptable_answers": [
-      "I need to finish this project today."
+      "Although it was raining, we went out."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -2963,18 +2963,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I need to finish this project today.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "I need to finish this project today.",
-      "I have worked here for three years.",
-      "If I had more time, I would study more."
+      "Eu trabalho aqui há três anos.",
+      "Preciso terminar este projeto hoje.",
+      "Se eu tivesse mais tempo, eu estudaria mais."
      ],
-     "answer": "I need to finish this project today.",
+     "answer": "Preciso terminar este projeto hoje.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Necessidade presente.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3031,15 +3031,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu trabalho aqui há três anos.",
+     "prompt": "Preciso terminar este projeto hoje.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "I have worked here for three years.",
+     "answer": "I need to finish this project today.",
      "acceptable_answers": [
-      "I have worked here for three years."
+      "I need to finish this project today."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -3098,18 +3098,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: I have worked here for three years.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "If I had more time, I would study more.",
-      "She said she was going to call me.",
-      "I have worked here for three years."
+      "Ela disse que ia me ligar.",
+      "Eu trabalho aqui há três anos.",
+      "Se eu tivesse mais tempo, eu estudaria mais."
      ],
-     "answer": "I have worked here for three years.",
+     "answer": "Eu trabalho aqui há três anos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Present perfect com for.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3168,15 +3168,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu tivesse mais tempo, eu estudaria mais.",
+     "prompt": "Eu trabalho aqui há três anos.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "If I had more time, I would study more.",
+     "answer": "I have worked here for three years.",
      "acceptable_answers": [
-      "If I had more time, I would study more."
+      "I have worked here for three years."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -3235,18 +3235,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: In my opinion, technology makes our lives easier.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "In my opinion, technology makes our lives easier.",
-      "The report was written by the team.",
-      "Although the results were positive, we need more data."
+      "Embora os resultados fossem positivos, precisamos de mais dados.",
+      "O relatório foi escrito pela equipe.",
+      "Na minha opinião, a tecnologia facilita nossas vidas."
      ],
-     "answer": "In my opinion, technology makes our lives easier.",
+     "answer": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Opinião com conectivo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3305,15 +3305,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
+     "prompt": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Although the results were positive, we need more data.",
+     "answer": "In my opinion, technology makes our lives easier.",
      "acceptable_answers": [
-      "Although the results were positive, we need more data."
+      "In my opinion, technology makes our lives easier."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -3372,18 +3372,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Although the results were positive, we need more data.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "The report was written by the team.",
-      "If I were you, I would accept the offer.",
-      "Although the results were positive, we need more data."
+      "Se eu fosse você, aceitaria a proposta.",
+      "O relatório foi escrito pela equipe.",
+      "Embora os resultados fossem positivos, precisamos de mais dados."
      ],
-     "answer": "Although the results were positive, we need more data.",
+     "answer": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Contraste com although.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3440,15 +3440,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O relatório foi escrito pela equipe.",
+     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "The report was written by the team.",
+     "answer": "Although the results were positive, we need more data.",
      "acceptable_answers": [
-      "The report was written by the team."
+      "Although the results were positive, we need more data."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -3507,18 +3507,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: The report was written by the team.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "The report was written by the team.",
-      "She has been leading the project since January.",
-      "If I were you, I would accept the offer."
+      "Se eu fosse você, aceitaria a proposta.",
+      "O relatório foi escrito pela equipe.",
+      "Ela lidera o projeto desde janeiro."
      ],
-     "answer": "The report was written by the team.",
+     "answer": "O relatório foi escrito pela equipe.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Voz passiva.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3577,15 +3577,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu fosse você, aceitaria a proposta.",
+     "prompt": "O relatório foi escrito pela equipe.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "If I were you, I would accept the offer.",
+     "answer": "The report was written by the team.",
      "acceptable_answers": [
-      "If I were you, I would accept the offer."
+      "The report was written by the team."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -3644,18 +3644,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: If I were you, I would accept the offer.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "She has been leading the project since January.",
-      "The project was completed ahead of schedule.",
-      "If I were you, I would accept the offer."
+      "Se eu fosse você, aceitaria a proposta.",
+      "O projeto foi concluído antes do prazo.",
+      "Ela lidera o projeto desde janeiro."
      ],
-     "answer": "If I were you, I would accept the offer.",
+     "answer": "Se eu fosse você, aceitaria a proposta.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Conselho hipotético.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3713,15 +3713,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela lidera o projeto desde janeiro.",
+     "prompt": "Se eu fosse você, aceitaria a proposta.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "She has been leading the project since January.",
+     "answer": "If I were you, I would accept the offer.",
      "acceptable_answers": [
-      "She has been leading the project since January."
+      "If I were you, I would accept the offer."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -3780,18 +3780,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: She has been leading the project since January.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "She has been leading the project since January.",
-      "The project was completed ahead of schedule.",
-      "In my opinion, technology makes our lives easier."
+      "Na minha opinião, a tecnologia facilita nossas vidas.",
+      "O projeto foi concluído antes do prazo.",
+      "Ela lidera o projeto desde janeiro."
      ],
-     "answer": "She has been leading the project since January.",
+     "answer": "Ela lidera o projeto desde janeiro.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Duração até o presente.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3848,15 +3848,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O projeto foi concluído antes do prazo.",
+     "prompt": "Ela lidera o projeto desde janeiro.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "The project was completed ahead of schedule.",
+     "answer": "She has been leading the project since January.",
      "acceptable_answers": [
-      "The project was completed ahead of schedule."
+      "She has been leading the project since January."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -3915,18 +3915,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: The project was completed ahead of schedule.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "In my opinion, technology makes our lives easier.",
-      "The project was completed ahead of schedule.",
-      "Although the results were positive, we need more data."
+      "O projeto foi concluído antes do prazo.",
+      "Na minha opinião, a tecnologia facilita nossas vidas.",
+      "Embora os resultados fossem positivos, precisamos de mais dados."
      ],
-     "answer": "The project was completed ahead of schedule.",
+     "answer": "O projeto foi concluído antes do prazo.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Voz passiva.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -3984,15 +3984,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Na minha opinião, a tecnologia facilita nossas vidas.",
+     "prompt": "O projeto foi concluído antes do prazo.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "In my opinion, technology makes our lives easier.",
+     "answer": "The project was completed ahead of schedule.",
      "acceptable_answers": [
-      "In my opinion, technology makes our lives easier."
+      "The project was completed ahead of schedule."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -4051,18 +4051,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: In my opinion, technology makes our lives easier.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Although the results were positive, we need more data.",
-      "In my opinion, technology makes our lives easier.",
-      "The report was written by the team."
+      "O relatório foi escrito pela equipe.",
+      "Embora os resultados fossem positivos, precisamos de mais dados.",
+      "Na minha opinião, a tecnologia facilita nossas vidas."
      ],
-     "answer": "In my opinion, technology makes our lives easier.",
+     "answer": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Opinião com conectivo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -4121,15 +4121,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
+     "prompt": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Although the results were positive, we need more data.",
+     "answer": "In my opinion, technology makes our lives easier.",
      "acceptable_answers": [
-      "Although the results were positive, we need more data."
+      "In my opinion, technology makes our lives easier."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -4188,18 +4188,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Although the results were positive, we need more data.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "The report was written by the team.",
-      "Although the results were positive, we need more data.",
-      "If I were you, I would accept the offer."
+      "Embora os resultados fossem positivos, precisamos de mais dados.",
+      "O relatório foi escrito pela equipe.",
+      "Se eu fosse você, aceitaria a proposta."
      ],
-     "answer": "Although the results were positive, we need more data.",
+     "answer": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Contraste com although.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -4256,15 +4256,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O relatório foi escrito pela equipe.",
+     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "The report was written by the team.",
+     "answer": "Although the results were positive, we need more data.",
      "acceptable_answers": [
-      "The report was written by the team."
+      "Although the results were positive, we need more data."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -4323,18 +4323,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Had I known, I would have acted differently.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "The committee, which met twice, reached a consensus.",
-      "Rarely has such a clear explanation been given.",
-      "Had I known, I would have acted differently."
+      "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+      "Se eu soubesse, teria agido diferente.",
+      "Raramente uma explicação tão clara foi dada."
      ],
-     "answer": "Had I known, I would have acted differently.",
+     "answer": "Se eu soubesse, teria agido diferente.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Condicional invertido.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -4392,15 +4392,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+     "prompt": "Se eu soubesse, teria agido diferente.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "The committee, which met twice, reached a consensus.",
+     "answer": "Had I known, I would have acted differently.",
      "acceptable_answers": [
-      "The committee, which met twice, reached a consensus."
+      "Had I known, I would have acted differently."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -4459,18 +4459,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: The committee, which met twice, reached a consensus.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "The committee, which met twice, reached a consensus.",
-      "Rarely has such a clear explanation been given.",
-      "Not only did she finish early, but she also helped the team."
+      "Raramente uma explicação tão clara foi dada.",
+      "Ela não apenas terminou cedo, mas também ajudou a equipe.",
+      "O comitê, que se reuniu duas vezes, chegou a um consenso."
      ],
-     "answer": "The committee, which met twice, reached a consensus.",
+     "answer": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Oração explicativa.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -4528,15 +4528,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Raramente uma explicação tão clara foi dada.",
+     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Rarely has such a clear explanation been given.",
+     "answer": "The committee, which met twice, reached a consensus.",
      "acceptable_answers": [
-      "Rarely has such a clear explanation been given."
+      "The committee, which met twice, reached a consensus."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -4595,18 +4595,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Rarely has such a clear explanation been given.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Rarely has such a clear explanation been given.",
-      "Not only did she finish early, but she also helped the team.",
-      "What surprised me most was the clarity of his argument."
+      "Raramente uma explicação tão clara foi dada.",
+      "O que mais me surpreendeu foi a clareza do argumento dele.",
+      "Ela não apenas terminou cedo, mas também ajudou a equipe."
      ],
-     "answer": "Rarely has such a clear explanation been given.",
+     "answer": "Raramente uma explicação tão clara foi dada.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Inversão com rarely.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -4668,15 +4668,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela não apenas terminou cedo, mas também ajudou a equipe.",
+     "prompt": "Raramente uma explicação tão clara foi dada.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Not only did she finish early, but she also helped the team.",
+     "answer": "Rarely has such a clear explanation been given.",
      "acceptable_answers": [
-      "Not only did she finish early, but she also helped the team."
+      "Rarely has such a clear explanation been given."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -4735,18 +4735,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Not only did she finish early, but she also helped the team.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "The rapid pace of innovation calls for continuous adaptation.",
-      "What surprised me most was the clarity of his argument.",
-      "Not only did she finish early, but she also helped the team."
+      "O ritmo acelerado da inovação exige adaptação contínua.",
+      "O que mais me surpreendeu foi a clareza do argumento dele.",
+      "Ela não apenas terminou cedo, mas também ajudou a equipe."
      ],
-     "answer": "Not only did she finish early, but she also helped the team.",
+     "answer": "Ela não apenas terminou cedo, mas também ajudou a equipe.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Inversão com not only.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -4806,15 +4806,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O que mais me surpreendeu foi a clareza do argumento dele.",
+     "prompt": "Ela não apenas terminou cedo, mas também ajudou a equipe.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "What surprised me most was the clarity of his argument.",
+     "answer": "Not only did she finish early, but she also helped the team.",
      "acceptable_answers": [
-      "What surprised me most was the clarity of his argument."
+      "Not only did she finish early, but she also helped the team."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -4873,18 +4873,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: What surprised me most was the clarity of his argument.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "What surprised me most was the clarity of his argument.",
-      "Had I known, I would have acted differently.",
-      "The rapid pace of innovation calls for continuous adaptation."
+      "Se eu soubesse, teria agido diferente.",
+      "O ritmo acelerado da inovação exige adaptação contínua.",
+      "O que mais me surpreendeu foi a clareza do argumento dele."
      ],
-     "answer": "What surprised me most was the clarity of his argument.",
+     "answer": "O que mais me surpreendeu foi a clareza do argumento dele.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Frase clivada.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -4943,15 +4943,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O ritmo acelerado da inovação exige adaptação contínua.",
+     "prompt": "O que mais me surpreendeu foi a clareza do argumento dele.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "The rapid pace of innovation calls for continuous adaptation.",
+     "answer": "What surprised me most was the clarity of his argument.",
      "acceptable_answers": [
-      "The rapid pace of innovation calls for continuous adaptation."
+      "What surprised me most was the clarity of his argument."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5010,18 +5010,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: The rapid pace of innovation calls for continuous adaptation.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "The rapid pace of innovation calls for continuous adaptation.",
-      "The committee, which met twice, reached a consensus.",
-      "Had I known, I would have acted differently."
+      "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+      "O ritmo acelerado da inovação exige adaptação contínua.",
+      "Se eu soubesse, teria agido diferente."
      ],
-     "answer": "The rapid pace of innovation calls for continuous adaptation.",
+     "answer": "O ritmo acelerado da inovação exige adaptação contínua.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Registro formal.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -5079,15 +5079,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu soubesse, teria agido diferente.",
+     "prompt": "O ritmo acelerado da inovação exige adaptação contínua.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Had I known, I would have acted differently.",
+     "answer": "The rapid pace of innovation calls for continuous adaptation.",
      "acceptable_answers": [
-      "Had I known, I would have acted differently."
+      "The rapid pace of innovation calls for continuous adaptation."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5146,18 +5146,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Had I known, I would have acted differently.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Had I known, I would have acted differently.",
-      "Rarely has such a clear explanation been given.",
-      "The committee, which met twice, reached a consensus."
+      "Se eu soubesse, teria agido diferente.",
+      "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+      "Raramente uma explicação tão clara foi dada."
      ],
-     "answer": "Had I known, I would have acted differently.",
+     "answer": "Se eu soubesse, teria agido diferente.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Condicional invertido.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -5215,15 +5215,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+     "prompt": "Se eu soubesse, teria agido diferente.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "The committee, which met twice, reached a consensus.",
+     "answer": "Had I known, I would have acted differently.",
      "acceptable_answers": [
-      "The committee, which met twice, reached a consensus."
+      "Had I known, I would have acted differently."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5282,18 +5282,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: The committee, which met twice, reached a consensus.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Rarely has such a clear explanation been given.",
-      "The committee, which met twice, reached a consensus.",
-      "Not only did she finish early, but she also helped the team."
+      "Ela não apenas terminou cedo, mas também ajudou a equipe.",
+      "Raramente uma explicação tão clara foi dada.",
+      "O comitê, que se reuniu duas vezes, chegou a um consenso."
      ],
-     "answer": "The committee, which met twice, reached a consensus.",
+     "answer": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Oração explicativa.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -5351,15 +5351,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Raramente uma explicação tão clara foi dada.",
+     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "instruction_pt": "Traduza para o inglês.",
      "options": [],
-     "answer": "Rarely has such a clear explanation been given.",
+     "answer": "The committee, which met twice, reached a consensus.",
      "acceptable_answers": [
-      "Rarely has such a clear explanation been given."
+      "The committee, which met twice, reached a consensus."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5420,18 +5420,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ella está en casa.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Ella está en casa.",
-      "Me gusta el café.",
-      "Ellos son amigos."
+      "Ela está em casa.",
+      "Eu gosto de café.",
+      "Eles são amigos."
      ],
-     "answer": "Ella está en casa.",
+     "answer": "Ela está em casa.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Estar para localização.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -5484,15 +5484,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eles são amigos.",
+     "prompt": "Ela está em casa.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Ellos son amigos.",
+     "answer": "Ella está en casa.",
      "acceptable_answers": [
-      "Ellos son amigos."
+      "Ella está en casa."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5551,18 +5551,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ellos son amigos.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Él tiene un libro.",
-      "Me gusta el café.",
-      "Ellos son amigos."
+      "Eles são amigos.",
+      "Eu gosto de café.",
+      "Ele tem um livro."
      ],
-     "answer": "Ellos son amigos.",
+     "answer": "Eles são amigos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Plural com ser.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -5616,15 +5616,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu gosto de café.",
+     "prompt": "Eles são amigos.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Me gusta el café.",
+     "answer": "Ellos son amigos.",
      "acceptable_answers": [
-      "Me gusta el café."
+      "Ellos son amigos."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5683,18 +5683,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Me gusta el café.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Me gusta el café.",
-      "Él tiene un libro.",
-      "Almorzamos juntos."
+      "Eu gosto de café.",
+      "Ele tem um livro.",
+      "Nós almoçamos juntos."
      ],
-     "answer": "Me gusta el café.",
+     "answer": "Eu gosto de café.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Gosto com verbo simples.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -5748,15 +5748,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ele tem um livro.",
+     "prompt": "Eu gosto de café.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Él tiene un libro.",
+     "answer": "Me gusta el café.",
      "acceptable_answers": [
-      "Él tiene un libro."
+      "Me gusta el café."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5815,18 +5815,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Él tiene un libro.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Yo soy estudiante.",
-      "Él tiene un libro.",
-      "Almorzamos juntos."
+      "Ele tem um livro.",
+      "Eu sou estudante.",
+      "Nós almoçamos juntos."
      ],
-     "answer": "Él tiene un libro.",
+     "answer": "Ele tem um livro.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Terceira pessoa com tiene.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -5878,15 +5878,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Nós almoçamos juntos.",
+     "prompt": "Ele tem um livro.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Almorzamos juntos.",
+     "answer": "Él tiene un libro.",
      "acceptable_answers": [
-      "Almorzamos juntos."
+      "Él tiene un libro."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -5945,18 +5945,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Almorzamos juntos.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Yo soy estudiante.",
-      "Ella está en casa.",
-      "Almorzamos juntos."
+      "Nós almoçamos juntos.",
+      "Eu sou estudante.",
+      "Ela está em casa."
      ],
-     "answer": "Almorzamos juntos.",
+     "answer": "Nós almoçamos juntos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Ação habitual.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6009,15 +6009,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu sou estudante.",
+     "prompt": "Nós almoçamos juntos.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Yo soy estudiante.",
+     "answer": "Almorzamos juntos.",
      "acceptable_answers": [
-      "Yo soy estudiante."
+      "Almorzamos juntos."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -6076,18 +6076,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Yo soy estudiante.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Yo soy estudiante.",
-      "Ellos son amigos.",
-      "Ella está en casa."
+      "Eu sou estudante.",
+      "Eles são amigos.",
+      "Ela está em casa."
      ],
-     "answer": "Yo soy estudiante.",
+     "answer": "Eu sou estudante.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Ser para identidade.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6141,15 +6141,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela está em casa.",
+     "prompt": "Eu sou estudante.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Ella está en casa.",
+     "answer": "Yo soy estudiante.",
      "acceptable_answers": [
-      "Ella está en casa."
+      "Yo soy estudiante."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -6208,18 +6208,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ella está en casa.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Me gusta el café.",
-      "Ella está en casa.",
-      "Ellos son amigos."
+      "Ela está em casa.",
+      "Eles são amigos.",
+      "Eu gosto de café."
      ],
-     "answer": "Ella está en casa.",
+     "answer": "Ela está em casa.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Estar para localização.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6272,15 +6272,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eles são amigos.",
+     "prompt": "Ela está em casa.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Ellos son amigos.",
+     "answer": "Ella está en casa.",
      "acceptable_answers": [
-      "Ellos son amigos."
+      "Ella está en casa."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -6339,18 +6339,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ellos son amigos.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Él tiene un libro.",
-      "Ellos son amigos.",
-      "Me gusta el café."
+      "Eu gosto de café.",
+      "Eles são amigos.",
+      "Ele tem um livro."
      ],
-     "answer": "Ellos son amigos.",
+     "answer": "Eles são amigos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Plural com ser.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6404,15 +6404,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu gosto de café.",
+     "prompt": "Eles são amigos.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Me gusta el café.",
+     "answer": "Ellos son amigos.",
      "acceptable_answers": [
-      "Me gusta el café."
+      "Ellos son amigos."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -6471,18 +6471,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ayer compró un teléfono nuevo.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Ayer compró un teléfono nuevo.",
-      "Suelo tomar el autobús al trabajo.",
-      "¿Puedes ayudarme, por favor?"
+      "Você pode me ajudar, por favor?",
+      "Eu costumo pegar o ônibus para o trabalho.",
+      "Ela comprou um celular novo ontem."
      ],
-     "answer": "Ayer compró un teléfono nuevo.",
+     "answer": "Ela comprou um celular novo ontem.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Passado simples com ontem.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6536,15 +6536,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Você pode me ajudar, por favor?",
+     "prompt": "Ela comprou um celular novo ontem.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "¿Puedes ayudarme, por favor?",
+     "answer": "Ayer compró un teléfono nuevo.",
      "acceptable_answers": [
-      "¿Puedes ayudarme, por favor?"
+      "Ayer compró un teléfono nuevo."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -6603,18 +6603,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: ¿Puedes ayudarme, por favor?",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Visité a mi familia el fin de semana pasado.",
-      "¿Puedes ayudarme, por favor?",
-      "Suelo tomar el autobús al trabajo."
+      "Eu visitei minha família no fim de semana passado.",
+      "Você pode me ajudar, por favor?",
+      "Eu costumo pegar o ônibus para o trabalho."
      ],
-     "answer": "¿Puedes ayudarme, por favor?",
+     "answer": "Você pode me ajudar, por favor?",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Pedido educado.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6670,15 +6670,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu costumo pegar o ônibus para o trabalho.",
+     "prompt": "Você pode me ajudar, por favor?",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Suelo tomar el autobús al trabajo.",
+     "answer": "¿Puedes ayudarme, por favor?",
      "acceptable_answers": [
-      "Suelo tomar el autobús al trabajo."
+      "¿Puedes ayudarme, por favor?"
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -6737,18 +6737,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Suelo tomar el autobús al trabajo.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Visité a mi familia el fin de semana pasado.",
-      "Estamos planeando un viaje a la playa.",
-      "Suelo tomar el autobús al trabajo."
+      "Eu costumo pegar o ônibus para o trabalho.",
+      "Estamos planejando uma viagem para a praia.",
+      "Eu visitei minha família no fim de semana passado."
      ],
-     "answer": "Suelo tomar el autobús al trabajo.",
+     "answer": "Eu costumo pegar o ônibus para o trabalho.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Hábito com suelo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6807,15 +6807,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu visitei minha família no fim de semana passado.",
+     "prompt": "Eu costumo pegar o ônibus para o trabalho.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Visité a mi familia el fin de semana pasado.",
+     "answer": "Suelo tomar el autobús al trabajo.",
      "acceptable_answers": [
-      "Visité a mi familia el fin de semana pasado."
+      "Suelo tomar el autobús al trabajo."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -6874,18 +6874,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Visité a mi familia el fin de semana pasado.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Estamos planeando un viaje a la playa.",
-      "Visité a mi familia el fin de semana pasado.",
-      "Esta ciudad es más bonita que la mía."
+      "Estamos planejando uma viagem para a praia.",
+      "Esta cidade é mais bonita que a minha.",
+      "Eu visitei minha família no fim de semana passado."
      ],
-     "answer": "Visité a mi familia el fin de semana pasado.",
+     "answer": "Eu visitei minha família no fim de semana passado.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Passado simples.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -6942,15 +6942,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Estamos planejando uma viagem para a praia.",
+     "prompt": "Eu visitei minha família no fim de semana passado.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Estamos planeando un viaje a la playa.",
+     "answer": "Visité a mi familia el fin de semana pasado.",
      "acceptable_answers": [
-      "Estamos planeando un viaje a la playa."
+      "Visité a mi familia el fin de semana pasado."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7009,18 +7009,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Estamos planeando un viaje a la playa.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Estamos planeando un viaje a la playa.",
-      "Esta ciudad es más bonita que la mía.",
-      "Ayer compró un teléfono nuevo."
+      "Esta cidade é mais bonita que a minha.",
+      "Ela comprou um celular novo ontem.",
+      "Estamos planejando uma viagem para a praia."
      ],
-     "answer": "Estamos planeando un viaje a la playa.",
+     "answer": "Estamos planejando uma viagem para a praia.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Plano futuro próximo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -7078,15 +7078,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Esta cidade é mais bonita que a minha.",
+     "prompt": "Estamos planejando uma viagem para a praia.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Esta ciudad es más bonita que la mía.",
+     "answer": "Estamos planeando un viaje a la playa.",
      "acceptable_answers": [
-      "Esta ciudad es más bonita que la mía."
+      "Estamos planeando un viaje a la playa."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7145,18 +7145,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Esta ciudad es más bonita que la mía.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Esta ciudad es más bonita que la mía.",
-      "Ayer compró un teléfono nuevo.",
-      "¿Puedes ayudarme, por favor?"
+      "Esta cidade é mais bonita que a minha.",
+      "Você pode me ajudar, por favor?",
+      "Ela comprou um celular novo ontem."
      ],
-     "answer": "Esta ciudad es más bonita que la mía.",
+     "answer": "Esta cidade é mais bonita que a minha.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Comparativo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -7211,15 +7211,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela comprou um celular novo ontem.",
+     "prompt": "Esta cidade é mais bonita que a minha.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Ayer compró un teléfono nuevo.",
+     "answer": "Esta ciudad es más bonita que la mía.",
      "acceptable_answers": [
-      "Ayer compró un teléfono nuevo."
+      "Esta ciudad es más bonita que la mía."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7278,18 +7278,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ayer compró un teléfono nuevo.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "¿Puedes ayudarme, por favor?",
-      "Ayer compró un teléfono nuevo.",
-      "Suelo tomar el autobús al trabajo."
+      "Você pode me ajudar, por favor?",
+      "Ela comprou um celular novo ontem.",
+      "Eu costumo pegar o ônibus para o trabalho."
      ],
-     "answer": "Ayer compró un teléfono nuevo.",
+     "answer": "Ela comprou um celular novo ontem.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Passado simples com ontem.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -7343,15 +7343,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Você pode me ajudar, por favor?",
+     "prompt": "Ela comprou um celular novo ontem.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "¿Puedes ayudarme, por favor?",
+     "answer": "Ayer compró un teléfono nuevo.",
      "acceptable_answers": [
-      "¿Puedes ayudarme, por favor?"
+      "Ayer compró un teléfono nuevo."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7410,18 +7410,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: ¿Puedes ayudarme, por favor?",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "¿Puedes ayudarme, por favor?",
-      "Visité a mi familia el fin de semana pasado.",
-      "Suelo tomar el autobús al trabajo."
+      "Você pode me ajudar, por favor?",
+      "Eu visitei minha família no fim de semana passado.",
+      "Eu costumo pegar o ônibus para o trabalho."
      ],
-     "answer": "¿Puedes ayudarme, por favor?",
+     "answer": "Você pode me ajudar, por favor?",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Pedido educado.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -7477,15 +7477,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu costumo pegar o ônibus para o trabalho.",
+     "prompt": "Você pode me ajudar, por favor?",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Suelo tomar el autobús al trabajo.",
+     "answer": "¿Puedes ayudarme, por favor?",
      "acceptable_answers": [
-      "Suelo tomar el autobús al trabajo."
+      "¿Puedes ayudarme, por favor?"
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7544,18 +7544,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Necesito terminar este proyecto hoy.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Si tuviera más tiempo, estudiaría más.",
-      "He trabajado aquí durante tres años.",
-      "Necesito terminar este proyecto hoy."
+      "Se eu tivesse mais tempo, eu estudaria mais.",
+      "Preciso terminar este projeto hoje.",
+      "Eu trabalho aqui há três anos."
      ],
-     "answer": "Necesito terminar este proyecto hoy.",
+     "answer": "Preciso terminar este projeto hoje.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Necessidade presente.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -7611,15 +7611,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu trabalho aqui há três anos.",
+     "prompt": "Preciso terminar este projeto hoje.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "He trabajado aquí durante tres años.",
+     "answer": "Necesito terminar este proyecto hoy.",
      "acceptable_answers": [
-      "He trabajado aquí durante tres años."
+      "Necesito terminar este proyecto hoy."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7678,18 +7678,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: He trabajado aquí durante tres años.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Ella dijo que iba a llamarme.",
-      "He trabajado aquí durante tres años.",
-      "Si tuviera más tiempo, estudiaría más."
+      "Ela disse que ia me ligar.",
+      "Se eu tivesse mais tempo, eu estudaria mais.",
+      "Eu trabalho aqui há três anos."
      ],
-     "answer": "He trabajado aquí durante tres años.",
+     "answer": "Eu trabalho aqui há três anos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Pretérito perfecto com durante.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -7745,15 +7745,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu tivesse mais tempo, eu estudaria mais.",
+     "prompt": "Eu trabalho aqui há três anos.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Si tuviera más tiempo, estudiaría más.",
+     "answer": "He trabajado aquí durante tres años.",
      "acceptable_answers": [
-      "Si tuviera más tiempo, estudiaría más."
+      "He trabajado aquí durante tres años."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7812,18 +7812,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Si tuviera más tiempo, estudiaría más.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "¿Has viajado alguna vez al extranjero?",
-      "Si tuviera más tiempo, estudiaría más.",
-      "Ella dijo que iba a llamarme."
+      "Ela disse que ia me ligar.",
+      "Se eu tivesse mais tempo, eu estudaria mais.",
+      "Você já viajou para o exterior?"
      ],
-     "answer": "Si tuviera más tiempo, estudiaría más.",
+     "answer": "Se eu tivesse mais tempo, eu estudaria mais.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Condicional hipotético.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -7879,15 +7879,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela disse que ia me ligar.",
+     "prompt": "Se eu tivesse mais tempo, eu estudaria mais.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Ella dijo que iba a llamarme.",
+     "answer": "Si tuviera más tiempo, estudiaría más.",
      "acceptable_answers": [
-      "Ella dijo que iba a llamarme."
+      "Si tuviera más tiempo, estudiaría más."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -7946,18 +7946,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ella dijo que iba a llamarme.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "¿Has viajado alguna vez al extranjero?",
-      "Aunque llovía, salimos.",
-      "Ella dijo que iba a llamarme."
+      "Você já viajou para o exterior?",
+      "Ela disse que ia me ligar.",
+      "Embora estivesse chovendo, saímos."
      ],
-     "answer": "Ella dijo que iba a llamarme.",
+     "answer": "Ela disse que ia me ligar.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Estilo indireto.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8013,15 +8013,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Você já viajou para o exterior?",
+     "prompt": "Ela disse que ia me ligar.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "¿Has viajado alguna vez al extranjero?",
+     "answer": "Ella dijo que iba a llamarme.",
      "acceptable_answers": [
-      "¿Has viajado alguna vez al extranjero?"
+      "Ella dijo que iba a llamarme."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -8080,18 +8080,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: ¿Has viajado alguna vez al extranjero?",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Necesito terminar este proyecto hoy.",
-      "¿Has viajado alguna vez al extranjero?",
-      "Aunque llovía, salimos."
+      "Você já viajou para o exterior?",
+      "Preciso terminar este projeto hoje.",
+      "Embora estivesse chovendo, saímos."
      ],
-     "answer": "¿Has viajado alguna vez al extranjero?",
+     "answer": "Você já viajou para o exterior?",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Experiência de vida.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8144,15 +8144,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Embora estivesse chovendo, saímos.",
+     "prompt": "Você já viajou para o exterior?",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Aunque llovía, salimos.",
+     "answer": "¿Has viajado alguna vez al extranjero?",
      "acceptable_answers": [
-      "Aunque llovía, salimos."
+      "¿Has viajado alguna vez al extranjero?"
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -8211,18 +8211,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Aunque llovía, salimos.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Aunque llovía, salimos.",
-      "He trabajado aquí durante tres años.",
-      "Necesito terminar este proyecto hoy."
+      "Eu trabalho aqui há três anos.",
+      "Preciso terminar este projeto hoje.",
+      "Embora estivesse chovendo, saímos."
      ],
-     "answer": "Aunque llovía, salimos.",
+     "answer": "Embora estivesse chovendo, saímos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Contraste com aunque.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8277,15 +8277,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Preciso terminar este projeto hoje.",
+     "prompt": "Embora estivesse chovendo, saímos.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Necesito terminar este proyecto hoy.",
+     "answer": "Aunque llovía, salimos.",
      "acceptable_answers": [
-      "Necesito terminar este proyecto hoy."
+      "Aunque llovía, salimos."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -8344,18 +8344,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Necesito terminar este proyecto hoy.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Necesito terminar este proyecto hoy.",
-      "He trabajado aquí durante tres años.",
-      "Si tuviera más tiempo, estudiaría más."
+      "Eu trabalho aqui há três anos.",
+      "Preciso terminar este projeto hoje.",
+      "Se eu tivesse mais tempo, eu estudaria mais."
      ],
-     "answer": "Necesito terminar este proyecto hoy.",
+     "answer": "Preciso terminar este projeto hoje.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Necessidade presente.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8411,15 +8411,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Eu trabalho aqui há três anos.",
+     "prompt": "Preciso terminar este projeto hoje.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "He trabajado aquí durante tres años.",
+     "answer": "Necesito terminar este proyecto hoy.",
      "acceptable_answers": [
-      "He trabajado aquí durante tres años."
+      "Necesito terminar este proyecto hoy."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -8478,18 +8478,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: He trabajado aquí durante tres años.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Ella dijo que iba a llamarme.",
-      "Si tuviera más tiempo, estudiaría más.",
-      "He trabajado aquí durante tres años."
+      "Ela disse que ia me ligar.",
+      "Eu trabalho aqui há três anos.",
+      "Se eu tivesse mais tempo, eu estudaria mais."
      ],
-     "answer": "He trabajado aquí durante tres años.",
+     "answer": "Eu trabalho aqui há três anos.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Pretérito perfecto com durante.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8545,15 +8545,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu tivesse mais tempo, eu estudaria mais.",
+     "prompt": "Eu trabalho aqui há três anos.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Si tuviera más tiempo, estudiaría más.",
+     "answer": "He trabajado aquí durante tres años.",
      "acceptable_answers": [
-      "Si tuviera más tiempo, estudiaría más."
+      "He trabajado aquí durante tres años."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -8612,18 +8612,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: En mi opinión, la tecnología facilita nuestras vidas.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Aunque los resultados fueron positivos, necesitamos más datos.",
-      "El informe fue escrito por el equipo.",
-      "En mi opinión, la tecnología facilita nuestras vidas."
+      "Embora os resultados fossem positivos, precisamos de mais dados.",
+      "O relatório foi escrito pela equipe.",
+      "Na minha opinião, a tecnologia facilita nossas vidas."
      ],
-     "answer": "En mi opinión, la tecnología facilita nuestras vidas.",
+     "answer": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Opinião com conectivo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8681,15 +8681,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
+     "prompt": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Aunque los resultados fueron positivos, necesitamos más datos.",
+     "answer": "En mi opinión, la tecnología facilita nuestras vidas.",
      "acceptable_answers": [
-      "Aunque los resultados fueron positivos, necesitamos más datos."
+      "En mi opinión, la tecnología facilita nuestras vidas."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -8748,18 +8748,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Aunque los resultados fueron positivos, necesitamos más datos.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Si yo fuera tú, aceptaría la oferta.",
-      "Aunque los resultados fueron positivos, necesitamos más datos.",
-      "El informe fue escrito por el equipo."
+      "Se eu fosse você, aceitaria a proposta.",
+      "O relatório foi escrito pela equipe.",
+      "Embora os resultados fossem positivos, precisamos de mais dados."
      ],
-     "answer": "Aunque los resultados fueron positivos, necesitamos más datos.",
+     "answer": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Contraste com aunque.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8816,15 +8816,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O relatório foi escrito pela equipe.",
+     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "El informe fue escrito por el equipo.",
+     "answer": "Aunque los resultados fueron positivos, necesitamos más datos.",
      "acceptable_answers": [
-      "El informe fue escrito por el equipo."
+      "Aunque los resultados fueron positivos, necesitamos más datos."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -8883,18 +8883,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: El informe fue escrito por el equipo.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Si yo fuera tú, aceptaría la oferta.",
-      "El informe fue escrito por el equipo.",
-      "Ella lidera el proyecto desde enero."
+      "Se eu fosse você, aceitaria a proposta.",
+      "O relatório foi escrito pela equipe.",
+      "Ela lidera o projeto desde janeiro."
      ],
-     "answer": "El informe fue escrito por el equipo.",
+     "answer": "O relatório foi escrito pela equipe.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Voz passiva com ser.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -8951,15 +8951,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu fosse você, aceitaria a proposta.",
+     "prompt": "O relatório foi escrito pela equipe.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Si yo fuera tú, aceptaría la oferta.",
+     "answer": "El informe fue escrito por el equipo.",
      "acceptable_answers": [
-      "Si yo fuera tú, aceptaría la oferta."
+      "El informe fue escrito por el equipo."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9018,18 +9018,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Si yo fuera tú, aceptaría la oferta.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "El proyecto se completó antes de lo previsto.",
-      "Si yo fuera tú, aceptaría la oferta.",
-      "Ella lidera el proyecto desde enero."
+      "Se eu fosse você, aceitaria a proposta.",
+      "O projeto foi concluído antes do previsto.",
+      "Ela lidera o projeto desde janeiro."
      ],
-     "answer": "Si yo fuera tú, aceptaría la oferta.",
+     "answer": "Se eu fosse você, aceitaria a proposta.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Conselho hipotético.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -9085,15 +9085,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela lidera o projeto desde janeiro.",
+     "prompt": "Se eu fosse você, aceitaria a proposta.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Ella lidera el proyecto desde enero.",
+     "answer": "Si yo fuera tú, aceptaría la oferta.",
      "acceptable_answers": [
-      "Ella lidera el proyecto desde enero."
+      "Si yo fuera tú, aceptaría la oferta."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9152,18 +9152,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Ella lidera el proyecto desde enero.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "El proyecto se completó antes de lo previsto.",
-      "En mi opinión, la tecnología facilita nuestras vidas.",
-      "Ella lidera el proyecto desde enero."
+      "Na minha opinião, a tecnologia facilita nossas vidas.",
+      "O projeto foi concluído antes do previsto.",
+      "Ela lidera o projeto desde janeiro."
      ],
-     "answer": "Ella lidera el proyecto desde enero.",
+     "answer": "Ela lidera o projeto desde janeiro.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Duração até o presente.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -9221,15 +9221,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O projeto foi concluído antes do previsto.",
+     "prompt": "Ela lidera o projeto desde janeiro.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "El proyecto se completó antes de lo previsto.",
+     "answer": "Ella lidera el proyecto desde enero.",
      "acceptable_answers": [
-      "El proyecto se completó antes de lo previsto."
+      "Ella lidera el proyecto desde enero."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9288,18 +9288,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: El proyecto se completó antes de lo previsto.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "El proyecto se completó antes de lo previsto.",
-      "En mi opinión, la tecnología facilita nuestras vidas.",
-      "Aunque los resultados fueron positivos, necesitamos más datos."
+      "O projeto foi concluído antes do previsto.",
+      "Na minha opinião, a tecnologia facilita nossas vidas.",
+      "Embora os resultados fossem positivos, precisamos de mais dados."
      ],
-     "answer": "El proyecto se completó antes de lo previsto.",
+     "answer": "O projeto foi concluído antes do previsto.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Voz passiva com se.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -9357,15 +9357,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Na minha opinião, a tecnologia facilita nossas vidas.",
+     "prompt": "O projeto foi concluído antes do previsto.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "En mi opinión, la tecnología facilita nuestras vidas.",
+     "answer": "El proyecto se completó antes de lo previsto.",
      "acceptable_answers": [
-      "En mi opinión, la tecnología facilita nuestras vidas."
+      "El proyecto se completó antes de lo previsto."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9424,18 +9424,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: En mi opinión, la tecnología facilita nuestras vidas.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "El informe fue escrito por el equipo.",
-      "Aunque los resultados fueron positivos, necesitamos más datos.",
-      "En mi opinión, la tecnología facilita nuestras vidas."
+      "O relatório foi escrito pela equipe.",
+      "Embora os resultados fossem positivos, precisamos de mais dados.",
+      "Na minha opinião, a tecnologia facilita nossas vidas."
      ],
-     "answer": "En mi opinión, la tecnología facilita nuestras vidas.",
+     "answer": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Opinião com conectivo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -9493,15 +9493,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
+     "prompt": "Na minha opinião, a tecnologia facilita nossas vidas.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Aunque los resultados fueron positivos, necesitamos más datos.",
+     "answer": "En mi opinión, la tecnología facilita nuestras vidas.",
      "acceptable_answers": [
-      "Aunque los resultados fueron positivos, necesitamos más datos."
+      "En mi opinión, la tecnología facilita nuestras vidas."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9560,18 +9560,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Aunque los resultados fueron positivos, necesitamos más datos.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "El informe fue escrito por el equipo.",
-      "Si yo fuera tú, aceptaría la oferta.",
-      "Aunque los resultados fueron positivos, necesitamos más datos."
+      "Embora os resultados fossem positivos, precisamos de mais dados.",
+      "O relatório foi escrito pela equipe.",
+      "Se eu fosse você, aceitaria a proposta."
      ],
-     "answer": "Aunque los resultados fueron positivos, necesitamos más datos.",
+     "answer": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Contraste com aunque.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -9628,15 +9628,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O relatório foi escrito pela equipe.",
+     "prompt": "Embora os resultados fossem positivos, precisamos de mais dados.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "El informe fue escrito por el equipo.",
+     "answer": "Aunque los resultados fueron positivos, necesitamos más datos.",
      "acceptable_answers": [
-      "El informe fue escrito por el equipo."
+      "Aunque los resultados fueron positivos, necesitamos más datos."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9695,18 +9695,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Si lo hubiera sabido, habría actuado diferente.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Rara vez se ha dado una explicación tan clara.",
-      "Si lo hubiera sabido, habría actuado diferente.",
-      "El comité, que se reunió dos veces, llegó a un consenso."
+      "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+      "Se eu soubesse, teria agido diferente.",
+      "Raramente uma explicação tão clara foi dada."
      ],
-     "answer": "Si lo hubiera sabido, habría actuado diferente.",
+     "answer": "Se eu soubesse, teria agido diferente.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Condicional passado.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -9767,15 +9767,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+     "prompt": "Se eu soubesse, teria agido diferente.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "El comité, que se reunió dos veces, llegó a un consenso.",
+     "answer": "Si lo hubiera sabido, habría actuado diferente.",
      "acceptable_answers": [
-      "El comité, que se reunió dos veces, llegó a un consenso."
+      "Si lo hubiera sabido, habría actuado diferente."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9834,18 +9834,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: El comité, que se reunió dos veces, llegó a un consenso.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Rara vez se ha dado una explicación tan clara.",
-      "El comité, que se reunió dos veces, llegó a un consenso.",
-      "No solo terminó temprano, sino que también ayudó al equipo."
+      "Raramente uma explicação tão clara foi dada.",
+      "Ela não apenas terminou cedo, mas também ajudou a equipe.",
+      "O comitê, que se reuniu duas vezes, chegou a um consenso."
      ],
-     "answer": "El comité, que se reunió dos veces, llegó a un consenso.",
+     "answer": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Oração explicativa.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -9904,15 +9904,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Raramente uma explicação tão clara foi dada.",
+     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Rara vez se ha dado una explicación tan clara.",
+     "answer": "El comité, que se reunió dos veces, llegó a un consenso.",
      "acceptable_answers": [
-      "Rara vez se ha dado una explicación tan clara."
+      "El comité, que se reunió dos veces, llegó a un consenso."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -9971,18 +9971,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Rara vez se ha dado una explicación tan clara.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Lo que más me sorprendió fue la claridad de su argumento.",
-      "Rara vez se ha dado una explicación tan clara.",
-      "No solo terminó temprano, sino que también ayudó al equipo."
+      "Raramente uma explicação tão clara foi dada.",
+      "O que mais me surpreendeu foi a clareza do argumento dele.",
+      "Ela não apenas terminou cedo, mas também ajudou a equipe."
      ],
-     "answer": "Rara vez se ha dado una explicación tan clara.",
+     "answer": "Raramente uma explicação tão clara foi dada.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Ênfase com rara vez.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -10042,15 +10042,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Ela não apenas terminou cedo, mas também ajudou a equipe.",
+     "prompt": "Raramente uma explicação tão clara foi dada.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "No solo terminó temprano, sino que también ayudó al equipo.",
+     "answer": "Rara vez se ha dado una explicación tan clara.",
      "acceptable_answers": [
-      "No solo terminó temprano, sino que también ayudó al equipo."
+      "Rara vez se ha dado una explicación tan clara."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -10109,18 +10109,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: No solo terminó temprano, sino que también ayudó al equipo.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "No solo terminó temprano, sino que también ayudó al equipo.",
-      "El rápido ritmo de la innovación exige una adaptación continua.",
-      "Lo que más me sorprendió fue la claridad de su argumento."
+      "O ritmo acelerado da inovação exige adaptação contínua.",
+      "O que mais me surpreendeu foi a clareza do argumento dele.",
+      "Ela não apenas terminou cedo, mas também ajudou a equipe."
      ],
-     "answer": "No solo terminó temprano, sino que también ayudó al equipo.",
+     "answer": "Ela não apenas terminou cedo, mas também ajudou a equipe.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Inversão com no solo.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -10181,15 +10181,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O que mais me surpreendeu foi a clareza do argumento dele.",
+     "prompt": "Ela não apenas terminou cedo, mas também ajudou a equipe.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Lo que más me sorprendió fue la claridad de su argumento.",
+     "answer": "No solo terminó temprano, sino que también ayudó al equipo.",
      "acceptable_answers": [
-      "Lo que más me sorprendió fue la claridad de su argumento."
+      "No solo terminó temprano, sino que también ayudó al equipo."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -10248,18 +10248,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Lo que más me sorprendió fue la claridad de su argumento.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Lo que más me sorprendió fue la claridad de su argumento.",
-      "Si lo hubiera sabido, habría actuado diferente.",
-      "El rápido ritmo de la innovación exige una adaptación continua."
+      "Se eu soubesse, teria agido diferente.",
+      "O ritmo acelerado da inovação exige adaptação contínua.",
+      "O que mais me surpreendeu foi a clareza do argumento dele."
      ],
-     "answer": "Lo que más me sorprendió fue la claridad de su argumento.",
+     "answer": "O que mais me surpreendeu foi a clareza do argumento dele.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Frase clivada.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -10319,15 +10319,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O ritmo acelerado da inovação exige adaptação contínua.",
+     "prompt": "O que mais me surpreendeu foi a clareza do argumento dele.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "El rápido ritmo de la innovación exige una adaptación continua.",
+     "answer": "Lo que más me sorprendió fue la claridad de su argumento.",
      "acceptable_answers": [
-      "El rápido ritmo de la innovación exige una adaptación continua."
+      "Lo que más me sorprendió fue la claridad de su argumento."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -10386,18 +10386,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: El rápido ritmo de la innovación exige una adaptación continua.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "El rápido ritmo de la innovación exige una adaptación continua.",
-      "Si lo hubiera sabido, habría actuado diferente.",
-      "El comité, que se reunió dos veces, llegó a un consenso."
+      "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+      "O ritmo acelerado da inovação exige adaptação contínua.",
+      "Se eu soubesse, teria agido diferente."
      ],
-     "answer": "El rápido ritmo de la innovación exige una adaptación continua.",
+     "answer": "O ritmo acelerado da inovação exige adaptação contínua.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Registro formal.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -10454,15 +10454,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Se eu soubesse, teria agido diferente.",
+     "prompt": "O ritmo acelerado da inovação exige adaptação contínua.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Si lo hubiera sabido, habría actuado diferente.",
+     "answer": "El rápido ritmo de la innovación exige una adaptación continua.",
      "acceptable_answers": [
-      "Si lo hubiera sabido, habría actuado diferente."
+      "El rápido ritmo de la innovación exige una adaptación continua."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -10521,18 +10521,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: Si lo hubiera sabido, habría actuado diferente.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "Rara vez se ha dado una explicación tan clara.",
-      "El comité, que se reunió dos veces, llegó a un consenso.",
-      "Si lo hubiera sabido, habría actuado diferente."
+      "Se eu soubesse, teria agido diferente.",
+      "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+      "Raramente uma explicação tão clara foi dada."
      ],
-     "answer": "Si lo hubiera sabido, habría actuado diferente.",
+     "answer": "Se eu soubesse, teria agido diferente.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Condicional passado.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -10593,15 +10593,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
+     "prompt": "Se eu soubesse, teria agido diferente.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "El comité, que se reunió dos veces, llegó a un consenso.",
+     "answer": "Si lo hubiera sabido, habría actuado diferente.",
      "acceptable_answers": [
-      "El comité, que se reunió dos veces, llegó a un consenso."
+      "Si lo hubiera sabido, habría actuado diferente."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },
@@ -10660,18 +10660,18 @@
     {
      "kind": "multiple_choice",
      "phase": "practice",
-     "prompt": "Choose the sentence that follows the lesson pattern.",
-     "instruction_pt": "Escolha a frase correta.",
+     "prompt": "Choose the correct translation of: El comité, que se reunió dos veces, llegó a un consenso.",
+     "instruction_pt": "Escolha a tradução correta.",
      "options": [
-      "El comité, que se reunió dos veces, llegó a un consenso.",
-      "No solo terminó temprano, sino que también ayudó al equipo.",
-      "Rara vez se ha dado una explicación tan clara."
+      "Ela não apenas terminou cedo, mas também ajudou a equipe.",
+      "Raramente uma explicação tão clara foi dada.",
+      "O comitê, que se reuniu duas vezes, chegou a um consenso."
      ],
-     "answer": "El comité, que se reunió dos veces, llegó a un consenso.",
+     "answer": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "acceptable_answers": [],
-     "hint_pt": "Compare as opções com os exemplos da aula.",
-     "explanation_pt": "Oração explicativa.",
-     "success_criteria": "Escolher a frase que segue o modelo.",
+     "hint_pt": "Volte aos exemplos e compare as traduções.",
+     "explanation_pt": "É a tradução do primeiro exemplo da aula.",
+     "success_criteria": "Escolher a tradução correta.",
      "audio_text": ""
     },
     {
@@ -10730,15 +10730,15 @@
     {
      "kind": "translate",
      "phase": "application",
-     "prompt": "Raramente uma explicação tão clara foi dada.",
+     "prompt": "O comitê, que se reuniu duas vezes, chegou a um consenso.",
      "instruction_pt": "Traduza para o espanhol.",
      "options": [],
-     "answer": "Rara vez se ha dado una explicación tan clara.",
+     "answer": "El comité, que se reunió dos veces, llegó a un consenso.",
      "acceptable_answers": [
-      "Rara vez se ha dado una explicación tan clara."
+      "El comité, que se reunió dos veces, llegó a un consenso."
      ],
      "hint_pt": "Use a estrutura do exemplo.",
-     "explanation_pt": "A tradução natural é a frase do segundo exemplo.",
+     "explanation_pt": "A tradução natural é a frase do primeiro exemplo.",
      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
      "audio_text": ""
     },

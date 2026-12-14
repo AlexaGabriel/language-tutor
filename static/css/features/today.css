@@ -1,0 +1,106 @@
+/* Hoje — folha da feature (ligada por último). Mesmo vocabulário visual das
+   demais telas: papel, bordas duras e sombras sólidas via variáveis. */
+
+.today-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.today-stat {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.today-stat-number {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.today-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.today-goal-bar {
+  display: block;
+  margin-top: 8px;
+  height: 10px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-badge);
+  overflow: hidden;
+}
+
+.today-goal-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+
+.today-section-title {
+  margin: 18px 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.today-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.today-plan-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 12px 14px;
+}
+
+.today-plan-item > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.today-plan-item span {
+  color: var(--text-2);
+  font-size: 0.86rem;
+}
+
+.today-plan-item .btn {
+  flex-shrink: 0;
+}
+
+.today-weaknesses {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .today-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

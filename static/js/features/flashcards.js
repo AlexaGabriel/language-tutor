@@ -311,8 +311,8 @@ export function renderStudyCard() {
       ${reveal}
       <div class="study-actions">${actions}</div>
     </article>`;
-    const input = $('studyAnswer');
-    if (input) {
+    if (study.mode !== 'term' && !study.revealed) {
+        const input = $('studyAnswer');
         input.focus();
         input.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {

@@ -14,6 +14,7 @@ import { closeSelectionPopover, generateReading, handlePassageSelection, saveAll
 import { loadReviews, markReviewDone } from './features/review.js';
 import { loadStats } from './features/stats.js';
 import { clearTranslationStage, generateTranslation, handleTranslationDirectionChange } from './features/translation.js';
+import { loadToday } from './features/today.js';
 export function showTab(tab) {
     document.querySelectorAll('.tab').forEach((button) => {
         const active = button.dataset.tab === tab;
@@ -28,6 +29,8 @@ export function showTab(tab) {
         view.hidden = !active;
         view.classList.toggle('is-active', active);
     });
+    if (tab === 'today')
+        loadToday();
     if (tab === 'lesson')
         loadCurriculum();
     if (tab === 'flashcards')
@@ -73,6 +76,8 @@ export async function onLanguageChange() {
     clearTranslationStage();
     stopAudio();
     await initSession();
+    if (!$('view-today').hidden)
+        loadToday();
     if (!$('view-lesson').hidden)
         loadCurriculum();
     if (!$('view-flashcards').hidden)
@@ -385,7 +390,7 @@ export function init() {
     document.addEventListener('click', handleActionClick);
     window.addEventListener('hashchange', () => {
         const tab = window.location.hash.replace('#', '');
-        if (['chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(tab)) {
+        if (['today', 'chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(tab)) {
             showTab(tab);
         }
     });
@@ -393,9 +398,11 @@ export function init() {
     updateRateLabel();
     initSession();
     const initialTab = window.location.hash.replace('#', '');
-    if (['chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(initialTab)) {
+    if (['today', 'chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(initialTab)) {
         showTab(initialTab);
+        return;
     }
+    showTab('today');
 }
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

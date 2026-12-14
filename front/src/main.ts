@@ -15,6 +15,7 @@ import { closeSelectionPopover, generateReading, handlePassageSelection, saveAll
 import { loadReviews, markReviewDone } from './features/review.js';
 import { loadStats } from './features/stats.js';
 import { clearTranslationStage, generateTranslation, handleTranslationDirectionChange } from './features/translation.js';
+import { loadToday } from './features/today.js';
 
 export function showTab(tab) {
   document.querySelectorAll<HTMLElement>('.tab').forEach((button) => {
@@ -33,6 +34,7 @@ export function showTab(tab) {
     view.classList.toggle('is-active', active);
   });
 
+  if (tab === 'today') loadToday();
   if (tab === 'lesson') loadCurriculum();
   if (tab === 'flashcards') loadFlashcards();
   if (tab === 'review') loadReviews();
@@ -76,6 +78,7 @@ export async function onLanguageChange() {
   stopAudio();
   await initSession();
 
+  if (!$<HTMLElement>('view-today').hidden) loadToday();
   if (!$<HTMLElement>('view-lesson').hidden) loadCurriculum();
   if (!$<HTMLElement>('view-flashcards').hidden) loadFlashcards();
   if (!$<HTMLElement>('view-review').hidden) loadReviews();
@@ -387,7 +390,7 @@ export function init() {
 
   window.addEventListener('hashchange', () => {
     const tab = window.location.hash.replace('#', '');
-    if (['chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(tab)) {
+    if (['today', 'chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(tab)) {
       showTab(tab);
     }
   });
@@ -397,9 +400,11 @@ export function init() {
   initSession();
 
   const initialTab = window.location.hash.replace('#', '');
-  if (['chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(initialTab)) {
+  if (['today', 'chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(initialTab)) {
     showTab(initialTab);
+    return;
   }
+  showTab('today');
 }
 
 if (document.readyState === 'loading') {

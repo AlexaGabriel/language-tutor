@@ -325,8 +325,8 @@ export function renderStudyCard() {
       <div class="study-actions">${actions}</div>
     </article>`;
 
-  const input = $<HTMLInputElement>('studyAnswer');
-  if (input) {
+  if (study.mode !== 'term' && !study.revealed) {
+    const input = $<HTMLInputElement>('studyAnswer');
     input.focus();
     input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') {

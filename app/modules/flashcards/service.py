@@ -23,7 +23,11 @@ class FlashcardService:
     def create(self, lang, level, term, translation, context_title="") -> bool:
         if not str(term or "").strip() or not str(translation or "").strip():
             raise ValidationAppError("Termo e tradução são obrigatórios.")
-        return self._repo.create_if_absent(lang, level, term, translation, context_title)
+        created = self._repo.create_if_absent(lang, level, term, translation, context_title)
+        if not created:
+            return False
+        db.record_study_event(lang, "flashcard_created")
+        return True
 
     def list(self, lang) -> list[dict]:
         return [card.to_dict() for card in self._repo.list_by_language(lang)]
@@ -48,6 +52,7 @@ class FlashcardService:
             raise NotFoundError("Flashcard", card_id)
         result = apply_grade(card.interval_days, card.ease, card.reps, grade, now())
         self._repo.save_grade(card_id, result)
+        db.record_study_event(card.language, "flashcard_graded")
 
     def master(self, card_id) -> None:
         if not self._repo.increment_mastered(card_id):
