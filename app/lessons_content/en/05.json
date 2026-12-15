@@ -1,0 +1,97 @@
+{
+  "title": "Numbers, Time & Prices",
+  "explanation_pt": "Objetivo: usar números, dizer a hora e falar de preços.\nRegra: números cardinais (one, two, three...) para contar e preços; ordinais (first, second...) para ordem. A hora se diz com 'It's...' (It's seven o'clock, It's half past six). Preços usam 'How much is it?' e 'It costs...'.\nErro comum de brasileiro: dizer 'What time is it?' respondendo só com o número, sem 'It's'; ou confundir 'o'clock' com minutos.",
+  "examples": [
+    {
+      "target_sentence": "It's five o'clock.",
+      "portuguese_translation": "São cinco horas.",
+      "usage_note": "Dizer a hora em ponto."
+    },
+    {
+      "target_sentence": "The ticket costs ten dollars.",
+      "portuguese_translation": "O ingresso custa dez dólares.",
+      "usage_note": "Preço com 'costs' + número."
+    },
+    {
+      "target_sentence": "We meet at half past eight.",
+      "portuguese_translation": "Nos encontramos às oito e meia.",
+      "usage_note": "Minutos com 'half past'."
+    }
+  ],
+  "common_pitfall_pt": "Dizer apenas o número ao perguntar a hora, sem usar 'It's'.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a forma correta da hora.",
+      "prompt": "___ seven o'clock.",
+      "options": ["It is", "Is it", "It are", "Is"],
+      "answer": "It is",
+      "hint_pt": "Use 'It's' para a hora.",
+      "explanation_pt": "It's = it is."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete com o número.",
+      "prompt": "The price is ___ dollars.",
+      "answer": "twenty",
+      "acceptable_answers": ["twenty", "20"],
+      "hint_pt": "Número por extenso.",
+      "explanation_pt": "twenty = 20."
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a pergunta de preço.",
+      "prompt": "___ is it?",
+      "options": ["How much", "What time", "Where", "Who"],
+      "answer": "How much",
+      "hint_pt": "Preço usa 'How much'.",
+      "explanation_pt": "How much is it? = Quanto custa?"
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras.",
+      "prompt": "Forme a frase da hora.",
+      "options": ["half", "past", "six", "It's"],
+      "answer": "It's half past six",
+      "hint_pt": "Comece com 'It's'.",
+      "explanation_pt": "It's half past six."
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o inglês.",
+      "prompt": "São três horas e quarto.",
+      "answer": "It's a quarter past three.",
+      "acceptable_answers": ["It's a quarter past three.", "It's three fifteen."],
+      "hint_pt": "Use 'quarter past'.",
+      "explanation_pt": "Quarter past = e quarto."
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "audio_text": "It costs fifteen dollars.",
+      "answer": "It costs fifteen dollars.",
+      "acceptable_answers": ["It costs 15 dollars."],
+      "hint_pt": "Comece com 'It costs'.",
+      "explanation_pt": "It costs = custa."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a pergunta de horário.",
+      "prompt": "___ time is it?",
+      "answer": "What",
+      "acceptable_answers": ["What", "what"],
+      "hint_pt": "Pergunta de hora começa com 'What'.",
+      "explanation_pt": "What time is it?"
+    }
+  ],
+  "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+  "source": "authored-v1"
+}

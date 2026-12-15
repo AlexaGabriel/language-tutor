@@ -1,0 +1,130 @@
+{
+ "title": "Mini Review: Work & Storytelling",
+ "explanation_pt": "Objetivo: integrar trabalho, entrevistas, condicionais e histórias no passado.\nRegra: combine profissão, responsabilidades, condicionais de carreira e narrativa no passado em uma situação de entrevista/conta de história.\nErro comum: não conectar as experiências de trabalho em uma história coerente.",
+ "examples": [
+  {
+   "target_sentence": "I am a teacher.",
+   "portuguese_translation": "Eu sou professora.",
+   "usage_note": "Profissão."
+  },
+  {
+   "target_sentence": "I was walking home.",
+   "portuguese_translation": "Eu estava voltando para casa.",
+   "usage_note": "Passado contínuo."
+  },
+  {
+   "target_sentence": "If I get the job, I will start next week.",
+   "portuguese_translation": "Se eu conseguir o emprego, começarei na próxima semana.",
+   "usage_note": "Condicional futuro."
+  }
+ ],
+ "common_pitfall_pt": "Não conectar as experiências de trabalho em uma história coerente.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a profissão.",
+   "prompt": "I am a ___.",
+   "options": [
+    "teacher",
+    "teachers",
+    "a teacher",
+    "the teacher"
+   ],
+   "answer": "teacher",
+   "acceptable_answers": [],
+   "hint_pt": "Profissão com artigo.",
+   "explanation_pt": "I am a teacher."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o passado contínuo.",
+   "prompt": "I ___ walking home.",
+   "options": [],
+   "answer": "was",
+   "acceptable_answers": [
+    "was"
+   ],
+   "hint_pt": "Past continuous com was.",
+   "explanation_pt": "I was walking."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o condicional.",
+   "prompt": "___ I get the job,",
+   "options": [
+    "If",
+    "When",
+    "Unless",
+    "Because"
+   ],
+   "answer": "If",
+   "acceptable_answers": [],
+   "hint_pt": "Condicional com if.",
+   "explanation_pt": "If I get the job."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a condição de trabalho.",
+   "options": [
+    "job",
+    "get",
+    "the",
+    "I",
+    "If",
+    "week"
+   ],
+   "answer": "If I get the job",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com If.",
+   "explanation_pt": "If I get the job."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Eu sou engenheiro.",
+   "options": [],
+   "answer": "I am an engineer.",
+   "acceptable_answers": [
+    "I am an engineer."
+   ],
+   "hint_pt": "Profissão com an.",
+   "explanation_pt": "Sou engenheiro."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "I'm responsible for the project.",
+   "acceptable_answers": [
+    "I'm responsible for the project."
+   ],
+   "hint_pt": "Comece com I'm responsible.",
+   "explanation_pt": "Responsabilidade no trabalho.",
+   "audio_text": "I'm responsible for the project."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o futuro.",
+   "prompt": "I ___ start next week.",
+   "options": [],
+   "answer": "will",
+   "acceptable_answers": [
+    "will",
+    "Will"
+   ],
+   "hint_pt": "Futuro com will.",
+   "explanation_pt": "I will start."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

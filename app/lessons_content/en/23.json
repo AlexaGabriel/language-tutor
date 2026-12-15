@@ -1,0 +1,128 @@
+{
+ "title": "Giving Opinions & Agreeing Politely",
+ "explanation_pt": "Objetivo: dar opiniões e concordar/discordar educadamente.\nRegra: use 'I think...', 'In my opinion...', 'I agree', 'I disagree', 'I see your point, but...'. Mantenha tom respeitoso.\nErro comum: discordar de forma direta demais (ex.: 'You are wrong') em vez de 'I disagree' ou 'I see your point, but...'.",
+ "examples": [
+  {
+   "target_sentence": "I think it's a good idea.",
+   "portuguese_translation": "Acho que é uma boa ideia.",
+   "usage_note": "Opinião com I think."
+  },
+  {
+   "target_sentence": "I agree with you.",
+   "portuguese_translation": "Concordo com você.",
+   "usage_note": "Concordância."
+  },
+  {
+   "target_sentence": "I see your point, but...",
+   "portuguese_translation": "Eu vejo seu ponto, mas...",
+   "usage_note": "Discordância educada."
+  }
+ ],
+ "common_pitfall_pt": "Discordar de forma direta demais (You are wrong) em vez de I see your point, but.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a opinião.",
+   "prompt": "___ it's a good idea.",
+   "options": [
+    "I think",
+    "I says",
+    "I thinking",
+    "Think I"
+   ],
+   "answer": "I think",
+   "acceptable_answers": [],
+   "hint_pt": "Opinião com I think.",
+   "explanation_pt": "I think = acho que."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a concordância.",
+   "prompt": "I ___ with you.",
+   "options": [],
+   "answer": "agree",
+   "acceptable_answers": [
+    "agree"
+   ],
+   "hint_pt": "Concordância com agree.",
+   "explanation_pt": "I agree with you."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a discordância educada.",
+   "prompt": "___ your point, but...",
+   "options": [
+    "I see",
+    "You are",
+    "No",
+    "Wrong"
+   ],
+   "answer": "I see",
+   "acceptable_answers": [],
+   "hint_pt": "Discordância educada.",
+   "explanation_pt": "I see your point."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a concordância.",
+   "options": [
+    "you",
+    "with",
+    "agree",
+    "I"
+   ],
+   "answer": "I agree with you",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com I.",
+   "explanation_pt": "I agree with you."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Eu vejo seu ponto, mas...",
+   "options": [],
+   "answer": "I see your point, but.",
+   "acceptable_answers": [
+    "I see your point, but."
+   ],
+   "hint_pt": "Discordância educada.",
+   "explanation_pt": "Vejo seu ponto."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "I think it's a good idea.",
+   "acceptable_answers": [
+    "I think it's a good idea."
+   ],
+   "hint_pt": "Comece com I think.",
+   "explanation_pt": "Opinião.",
+   "audio_text": "I think it's a good idea."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a concordância.",
+   "prompt": "I ___ with you.",
+   "options": [],
+   "answer": "agree",
+   "acceptable_answers": [
+    "agree",
+    "Agree"
+   ],
+   "hint_pt": "Concordância com agree.",
+   "explanation_pt": "I agree with you."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

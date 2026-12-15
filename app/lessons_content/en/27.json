@@ -1,0 +1,130 @@
+{
+ "title": "Advanced Connectors, Hedging & Emphasis",
+ "explanation_pt": "Objetivo: usar conectores avançados, suavização (hedging) e ênfase.\nRegra: conectores: furthermore, consequently, nonetheless. Hedging: 'seems to', 'tends to', 'it appears that'. Ênfase: 'indeed', 'really'.\nErro comum: afirmar com certeza excessiva sem usar suavização quando apropriado.",
+ "examples": [
+  {
+   "target_sentence": "Furthermore, the results are clear.",
+   "portuguese_translation": "Além disso, os resultados são claros.",
+   "usage_note": "Conector furthermore."
+  },
+  {
+   "target_sentence": "It seems to be a good solution.",
+   "portuguese_translation": "Parece ser uma boa solução.",
+   "usage_note": "Suavização com seems to."
+  },
+  {
+   "target_sentence": "Indeed, it worked.",
+   "portuguese_translation": "De fato, funcionou.",
+   "usage_note": "Ênfase com indeed."
+  }
+ ],
+ "common_pitfall_pt": "Afirmar com certeza excessiva sem usar suavização (hedging).",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o conector avançado.",
+   "prompt": "___ , the results are clear.",
+   "options": [
+    "Furthermore",
+    "However",
+    "Because",
+    "So"
+   ],
+   "answer": "Furthermore",
+   "acceptable_answers": [],
+   "hint_pt": "Conector de adição.",
+   "explanation_pt": "Furthermore = além disso."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a suavização.",
+   "prompt": "It ___ to be a solution.",
+   "options": [],
+   "answer": [
+    "seems"
+   ],
+   "acceptable_answers": "It seems to be.",
+   "hint_pt": "seems",
+   "explanation_pt": "Suavização com seems to."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a ênfase.",
+   "prompt": "___ , it worked.",
+   "options": [
+    "Indeed",
+    "However",
+    "So",
+    "Because"
+   ],
+   "answer": "Indeed",
+   "acceptable_answers": [],
+   "hint_pt": "Ênfase com indeed.",
+   "explanation_pt": "Indeed = de fato."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a suavização.",
+   "options": [
+    "seems",
+    "It",
+    "to",
+    "be",
+    "a",
+    "solution"
+   ],
+   "answer": "It seems to be a solution",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com It.",
+   "explanation_pt": "It seems to be a solution."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Além disso, os resultados são claros.",
+   "options": [],
+   "answer": "Furthermore, the results are clear.",
+   "acceptable_answers": [
+    "Furthermore, the results are clear."
+   ],
+   "hint_pt": "Conector furthermore.",
+   "explanation_pt": "Além disso."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Indeed, it worked.",
+   "acceptable_answers": [
+    "Indeed, it worked."
+   ],
+   "hint_pt": "Comece com Indeed.",
+   "explanation_pt": "Ênfase com indeed.",
+   "audio_text": "Indeed, it worked."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o conector.",
+   "prompt": "___ , the results are clear.",
+   "options": [],
+   "answer": "Furthermore",
+   "acceptable_answers": [
+    "Furthermore",
+    "furthermore"
+   ],
+   "hint_pt": "Conector de adição.",
+   "explanation_pt": "Furthermore = além disso."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

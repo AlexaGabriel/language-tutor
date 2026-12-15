@@ -1,0 +1,129 @@
+{
+ "title": "Idioms for Emotions & Relationships",
+ "explanation_pt": "Objetivo: usar expressões idiomáticas de emoções e relacionamentos.\nRegra: expressões: 'over the moon', 'down in the dumps', 'get along with', 'break the ice'. Não traduza literalmente.\nErro comum: traduzir o idiom palavra por palavra (perde o sentido).",
+ "examples": [
+  {
+   "target_sentence": "over the moon",
+   "portuguese_translation": "extremamente feliz",
+   "usage_note": "Idioma de alegria."
+  },
+  {
+   "target_sentence": "down in the dumps",
+   "portuguese_translation": "para baixo / triste",
+   "usage_note": "Idioma de tristeza."
+  },
+  {
+   "target_sentence": "get along with someone",
+   "portuguese_translation": "se dar bem com alguém",
+   "usage_note": "Idioma de relacionamento."
+  }
+ ],
+ "common_pitfall_pt": "Traduzir o idiom palavra por palavra em vez de usar o sentido figurado.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o idioma de alegria.",
+   "prompt": "___",
+   "options": [
+    "over the moon",
+    "down in the dumps",
+    "break the ice",
+    "get along"
+   ],
+   "answer": "over the moon",
+   "acceptable_answers": [],
+   "hint_pt": "Idioma de alegria.",
+   "explanation_pt": "over the moon = extremamente feliz."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o idioma de tristeza.",
+   "prompt": "___ in the dumps",
+   "options": [],
+   "answer": "down",
+   "acceptable_answers": [
+     "down",
+     "Down"
+   ],
+   "hint_pt": "Idioma de tristeza.",
+   "explanation_pt": "down in the dumps = triste."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o idioma de relacionamento.",
+   "prompt": "___ someone",
+   "options": [
+    "get along with",
+    "break the ice",
+    "over the moon",
+    "down in"
+   ],
+   "answer": "get along with",
+   "acceptable_answers": [],
+   "hint_pt": "Idioma de relacionamento.",
+   "explanation_pt": "get along with someone."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o idioma de relacionamento.",
+   "options": [
+    "with",
+    "along",
+    "get",
+    "someone"
+   ],
+   "answer": "get along with someone",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com get.",
+   "explanation_pt": "get along with someone."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "estou extremamente feliz",
+   "options": [],
+   "answer": "over the moon",
+   "acceptable_answers": [
+    "over the moon."
+   ],
+   "hint_pt": "Idioma de alegria.",
+   "explanation_pt": "Feliz."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "over the moon",
+   "acceptable_answers": [
+    "over the moon"
+   ],
+   "hint_pt": "Comece com over.",
+   "explanation_pt": "Idioma de alegria.",
+   "audio_text": "over the moon"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o idioma de tristeza.",
+   "prompt": "feeling down in the ___",
+   "options": [],
+   "answer": "dumps",
+   "acceptable_answers": [
+     "dumps",
+     "Dumps"
+   ],
+   "hint_pt": "Idioma de tristeza.",
+   "explanation_pt": "down in the dumps."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

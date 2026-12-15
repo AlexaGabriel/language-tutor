@@ -49,6 +49,7 @@ import app.database as database  # noqa: E402
 from app.modules.placement import domain  # noqa: E402
 from app.modules.placement.schemas import PlacementWritingEvaluation  # noqa: E402
 from app.modules.placement.service import PlacementService, load_seed  # noqa: E402
+from app.shared.errors import ValidationAppError  # noqa: E402
 
 
 def _per_level(correct_by_level):
@@ -133,8 +134,10 @@ class PlacementScoringTests(unittest.TestCase):
 class PlacementApiTests(unittest.TestCase):
     def setUp(self):
         import app.main as main_module
+        from app.modules.placement import service as placement_service
 
         self._main = main_module
+        placement_service._audio_cache.clear()
         self._tmp = tempfile.TemporaryDirectory()
         self._prev_db_path = database.DB_PATH
         database.DB_PATH = os.path.join(self._tmp.name, "study.db")
@@ -151,10 +154,15 @@ class PlacementApiTests(unittest.TestCase):
         return TestClient(self._main.app, raise_server_exceptions=False)
 
     def test_start_does_not_leak_answers_and_shape_is_stable(self):
+        from unittest.mock import MagicMock
+
+        tts_mock = MagicMock(return_value="AAAA")
         with patch(
-            "app.modules.placement.service._default_tts", return_value="AAAA"
+            "app.modules.placement.service._default_tts", tts_mock
         ):
             response = self._client().post("/api/placement/start", json={"lang": "en"})
+        # O áudio é sob demanda: o /start não sintetiza nada (não trava o início).
+        tts_mock.assert_not_called()
         self.assertEqual(response.status_code, 200)
         payload = response.json()
         self.assertIn("attempt_id", payload)
@@ -162,14 +170,18 @@ class PlacementApiTests(unittest.TestCase):
         self.assertEqual(payload["writing_prompt"]["id"], payload["writing_prompt"]["id"])
 
         raw = response.text
-        for forbidden in ('"answer"', '"explanation_pt"', '"audio_text"', '"level": "A1"', '"topic_key"'):
+        for forbidden in (
+            '"answer"', '"explanation_pt"', '"audio_text"', '"audio_base64"',
+            '"level": "A1"', '"topic_key"',
+        ):
             self.assertNotIn(forbidden, raw)
 
         seed_by_id = {item["id"]: item for item in load_seed()["questions"]}
         for question in payload["questions"]:
             self.assertEqual(len(question["options"]), 4)
             if question["kind"] == "listening":
-                self.assertEqual(question["audio_base64"], "AAAA")
+                self.assertTrue(question["has_audio"])
+                self.assertNotIn("audio_base64", question)
                 self.assertNotIn("audio_text", question)
             # Opções sorteadas são exatamente as do banco para o item.
             self.assertEqual(
@@ -183,8 +195,7 @@ class PlacementApiTests(unittest.TestCase):
 
     def test_submit_scores_and_saves_history(self):
         client = self._client()
-        with patch("app.modules.placement.service._default_tts", return_value="AAAA"):
-            start = client.post("/api/placement/start", json={"lang": "en"}).json()
+        start = client.post("/api/placement/start", json={"lang": "en"}).json()
 
         seed_by_id = {item["id"]: item for item in load_seed()["questions"]}
         answers = [
@@ -236,8 +247,7 @@ class PlacementApiTests(unittest.TestCase):
         })
         self.assertEqual(missing.status_code, 404)
 
-        with patch("app.modules.placement.service._default_tts", return_value="AAAA"):
-            start = client.post("/api/placement/start", json={"lang": "en"}).json()
+        start = client.post("/api/placement/start", json={"lang": "en"}).json()
         bad = client.post("/api/placement/submit", json={
             "lang": "en",
             "attempt_id": start["attempt_id"],
@@ -251,12 +261,56 @@ class PlacementApiTests(unittest.TestCase):
         else:
             self.assertEqual(bad.status_code, 400)
 
-    def test_service_start_with_injected_tts(self):
-        service = PlacementService(tts_fn=lambda text, lang, level: "QUJD")
+    def test_audio_on_demand_with_cache_and_validation(self):
+        calls = []
+
+        def fake_tts(text, lang, level):
+            calls.append(text)
+            return "QUJD"
+
+        service = PlacementService(tts_fn=fake_tts)
         payload = service.start_test("en")
-        listening = [q for q in payload["questions"] if q["kind"] == "listening"]
-        self.assertTrue(listening)
-        self.assertTrue(all(q["audio_base64"] == "QUJD" for q in listening))
+        self.assertEqual(calls, [])  # /start não sintetiza nada
+
+        listening = next(q for q in payload["questions"] if q["kind"] == "listening")
+        reading = next(q for q in payload["questions"] if q["kind"] == "reading")
+
+        audio = service.question_audio("en", payload["attempt_id"], listening["id"])
+        self.assertEqual(audio["audio_base64"], "QUJD")
+        self.assertEqual(len(calls), 1)
+
+        again = service.question_audio("en", payload["attempt_id"], listening["id"])
+        self.assertEqual(again["audio_base64"], "QUJD")
+        self.assertEqual(len(calls), 1)  # cache: não sintetiza de novo
+
+        with self.assertRaises(ValidationAppError):
+            service.question_audio("en", payload["attempt_id"], reading["id"])
+        with self.assertRaises(ValidationAppError):
+            service.question_audio("en", payload["attempt_id"], "nao-existe")
+
+    def test_audio_endpoint(self):
+        client = self._client()
+        start = client.post("/api/placement/start", json={"lang": "en"}).json()
+        listening = next(q for q in start["questions"] if q["kind"] == "listening")
+        reading = next(q for q in start["questions"] if q["kind"] == "reading")
+
+        with patch(
+            "app.modules.placement.service._default_tts", return_value="AAAA"
+        ):
+            ok = client.post("/api/placement/audio", json={
+                "lang": "en",
+                "attempt_id": start["attempt_id"],
+                "question_id": listening["id"],
+            })
+            self.assertEqual(ok.status_code, 200)
+            self.assertEqual(ok.json()["audio_base64"], "AAAA")
+
+            bad = client.post("/api/placement/audio", json={
+                "lang": "en",
+                "attempt_id": start["attempt_id"],
+                "question_id": reading["id"],
+            })
+            self.assertEqual(bad.status_code, 400)
 
 
 if __name__ == "__main__":

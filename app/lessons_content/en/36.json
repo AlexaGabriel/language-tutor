@@ -1,0 +1,131 @@
+{
+ "title": "Conference Talk / Nuanced Debate Mission",
+ "explanation_pt": "Objetivo: apresentar debate nuancido em conferência.\nRegra: integre inversão, cleft, nominalização e conectores avançados numa apresentação formal estruturada.\nErro comum: ser muito informal para uma conferência ou não estruturar o argumento.",
+ "examples": [
+  {
+   "target_sentence": "It was the data that convinced us.",
+   "portuguese_translation": "Foram os dados que nos convenceram.",
+   "usage_note": "Cleft para ênfase."
+  },
+  {
+   "target_sentence": "there was a clear improvement",
+   "portuguese_translation": "houve uma melhoria clara",
+   "usage_note": "Nominalização formal."
+  },
+  {
+   "target_sentence": "Furthermore, the results suggest.",
+   "portuguese_translation": "Além disso, os resultados sugerem.",
+   "usage_note": "Conector de conferência."
+  }
+ ],
+ "common_pitfall_pt": "Ser muito informal para uma conferência ou não estruturar o argumento.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o cleft de ênfase.",
+   "prompt": "___ the data that convinced us.",
+   "options": [
+    "It was",
+    "It is",
+    "It were",
+    "That was"
+   ],
+   "answer": "It was",
+   "acceptable_answers": [],
+   "hint_pt": "Cleft com It was.",
+   "explanation_pt": "It was the data."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a nominalização formal.",
+   "prompt": "___ a clear improvement",
+   "options": [],
+   "answer": "There was",
+   "acceptable_answers": [
+    "There was"
+   ],
+   "hint_pt": "Nominalização formal.",
+   "explanation_pt": "There was a clear improvement."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o conector de conferência.",
+   "prompt": "___ , the results suggest.",
+   "options": [
+    "Furthermore",
+    "However",
+    "Because",
+    "And"
+   ],
+   "answer": "Furthermore",
+   "acceptable_answers": [],
+   "hint_pt": "Conector de adição formal.",
+   "explanation_pt": "Furthermore."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o cleft de ênfase.",
+   "options": [
+    "us",
+    "convinced",
+    "that",
+    "data",
+    "the",
+    "was",
+    "It"
+   ],
+   "answer": "It was the data that convinced us",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com It was.",
+   "explanation_pt": "It was the data that convinced us."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Foram os dados que nos convenceram.",
+   "options": [],
+   "answer": "It was the data that convinced us.",
+   "acceptable_answers": [
+    "It was the data that convinced us."
+   ],
+   "hint_pt": "Cleft para ênfase.",
+   "explanation_pt": "Dados que convenceram."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Furthermore, the results suggest.",
+   "acceptable_answers": [
+    "Furthermore, the results suggest."
+   ],
+   "hint_pt": "Comece com Furthermore.",
+   "explanation_pt": "Conector de conferência.",
+   "audio_text": "Furthermore, the results suggest."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a nominalização.",
+   "prompt": "___ a clear improvement.",
+   "options": [],
+   "answer": "There was",
+   "acceptable_answers": [
+    "There was",
+    "there was"
+   ],
+   "hint_pt": "Nominalização formal.",
+   "explanation_pt": "There was a clear improvement."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

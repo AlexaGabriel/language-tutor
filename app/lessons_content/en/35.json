@@ -1,0 +1,128 @@
+{
+ "title": "Nominalization, Cohesion & Complex Clauses",
+ "explanation_pt": "Objetivo: usar nominalização, coesão e orações complexas.\nRegra: nominalização (decision from decide, improvement from improve). Coesão com 'which', 'whereas'. Oração complexa: 'Although..., ...'.\nErro comum: usar verbo onde substantivo seria mais adequado (formal escrito).",
+ "examples": [
+  {
+   "target_sentence": "the decision was made",
+   "portuguese_translation": "a decisão foi tomada",
+   "usage_note": "Nominalização decision."
+  },
+  {
+   "target_sentence": "there was an improvement",
+   "portuguese_translation": "houve uma melhoria",
+   "usage_note": "Nominalização improvement."
+  },
+  {
+   "target_sentence": "which was unexpected",
+   "portuguese_translation": "que foi inesperado",
+   "usage_note": "Oração relativa which."
+  }
+ ],
+ "common_pitfall_pt": "Usar verbo onde substantivo (nominalização) seria mais adequado no registro formal.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a nominalização.",
+   "prompt": "___ the decision",
+   "options": [
+    "The",
+    "A",
+    "An",
+    "This"
+   ],
+   "answer": "The",
+   "acceptable_answers": [],
+   "hint_pt": "Artigo com decisão.",
+   "explanation_pt": "The decision."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a nominalização.",
+   "prompt": "___ an improvement",
+   "options": [],
+   "answer": "There was",
+   "acceptable_answers": [
+    "There was"
+   ],
+   "hint_pt": "Existência com there was.",
+   "explanation_pt": "There was an improvement."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a oração relativa.",
+   "prompt": "___ was unexpected",
+   "options": [
+    "Which",
+    "What",
+    "Who",
+    "Where"
+   ],
+   "answer": "Which",
+   "acceptable_answers": [],
+   "hint_pt": "Oração relativa which.",
+   "explanation_pt": "which was unexpected."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a nominalização.",
+   "options": [
+    "decision",
+    "was",
+    "made",
+    "the"
+   ],
+   "answer": "The decision was made",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com The.",
+   "explanation_pt": "The decision was made."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "a decisão foi tomada",
+   "options": [],
+   "answer": "The decision was made.",
+   "acceptable_answers": [
+    "The decision was made."
+   ],
+   "hint_pt": "Nominalização decision.",
+   "explanation_pt": "Decisão."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "there was an improvement",
+   "acceptable_answers": [
+    "there was an improvement"
+   ],
+   "hint_pt": "Comece com there.",
+   "explanation_pt": "Nominalização de melhoria.",
+   "audio_text": "there was an improvement"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a oração relativa.",
+   "prompt": "___ was unexpected.",
+   "options": [],
+   "answer": "Which",
+   "acceptable_answers": [
+    "Which",
+    "which"
+   ],
+   "hint_pt": "Oração relativa which.",
+   "explanation_pt": "Which was unexpected."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

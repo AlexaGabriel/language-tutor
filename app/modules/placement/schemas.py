@@ -20,6 +20,12 @@ class PlacementSubmitRequest(BaseModel):
     writing: str = Field(default="", description="Texto livre escrito pelo aluno (inglês).")
 
 
+class PlacementAudioRequest(BaseModel):
+    lang: str
+    attempt_id: int = Field(description="Id retornado por /api/placement/start.")
+    question_id: str = Field(description="Id de uma pergunta de escuta sorteada na tentativa.")
+
+
 class PlacementWritingEvaluation(BaseModel):
     level: str = Field(
         description="Nível CEFR indicativo da escrita: um de A1, A2, B1, B2, C1."

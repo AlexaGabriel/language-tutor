@@ -289,8 +289,9 @@ export async function saveSelection() {
     closeSelectionPopover();
     if (!$<HTMLElement>('view-flashcards').hidden) loadFlashcards();
   } catch (error) {
-    if (button) button.disabled = false;
     toast(`Não foi possível salvar o card: ${(error as Error).message}`, 'error');
+  } finally {
+    if (button) button.disabled = false;
   }
 }
 

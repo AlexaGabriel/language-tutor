@@ -1,0 +1,127 @@
+{
+ "title": "Travel, Food & Shopping Chunks",
+ "explanation_pt": "Objetivo: usar blocos prontos de viagem, comida e compras.\nRegra: trate cada expressão como um bloco: 'a cup of coffee', 'a bottle of water', 'how much does it cost', 'I'll take it'. Não monte palavra por palavra.\nErro comum: traduzir cada palavra separadamente em vez de usar o bloco pronto.",
+ "examples": [
+  {
+   "target_sentence": "a cup of coffee",
+   "portuguese_translation": "uma xícara de café",
+   "usage_note": "Bloco de quantidade."
+  },
+  {
+   "target_sentence": "how much does it cost?",
+   "portuguese_translation": "quanto custa isso?",
+   "usage_note": "Bloco de preço."
+  },
+  {
+   "target_sentence": "I'll take it.",
+   "portuguese_translation": "eu levo isso.",
+   "usage_note": "Bloco de compra."
+  }
+ ],
+ "common_pitfall_pt": "Montar a expressão palavra por palavra em vez de usar o bloco pronto.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de comida.",
+   "prompt": "___ of coffee",
+   "options": [
+    "A cup",
+    "A glass",
+    "A bottle",
+    "A plate"
+   ],
+   "answer": "A cup",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de café.",
+   "explanation_pt": "A cup of coffee."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o bloco de preço.",
+   "prompt": "___ does it cost?",
+   "options": [],
+   "answer": "How much",
+   "acceptable_answers": [
+    "How much"
+   ],
+   "hint_pt": "Bloco de preço.",
+   "explanation_pt": "How much does it cost?"
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de compra.",
+   "prompt": "___ take it.",
+   "options": [
+    "I'll",
+    "I will",
+    "I take",
+    "Taking"
+   ],
+   "answer": "I'll",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de compra.",
+   "explanation_pt": "I'll take it."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a frase de compra.",
+   "options": [
+    "take",
+    "I'll",
+    "it"
+   ],
+   "answer": "I'll take it",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com I'll.",
+   "explanation_pt": "I'll take it."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Uma garrafa de água, por favor.",
+   "options": [],
+   "answer": "A bottle of water, please.",
+   "acceptable_answers": [
+    "A bottle of water, please."
+   ],
+   "hint_pt": "Bloco de quantidade.",
+   "explanation_pt": "Garrafa de água."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "How much does it cost?",
+   "acceptable_answers": [
+    "How much does it cost?"
+   ],
+   "hint_pt": "Comece com How much.",
+   "explanation_pt": "Pergunta de preço.",
+   "audio_text": "How much does it cost?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o bloco.",
+   "prompt": "___ of water",
+   "options": [],
+   "answer": "A bottle",
+   "acceptable_answers": [
+    "A bottle",
+    "a bottle"
+   ],
+   "hint_pt": "Bloco de quantidade.",
+   "explanation_pt": "A bottle of water."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

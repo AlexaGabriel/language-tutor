@@ -1,0 +1,129 @@
+{
+ "title": "Inversion, Cleft Sentences & Emphasis",
+ "explanation_pt": "Objetivo: usar inversão, cleft sentences e ênfase.\nRegra: inversão negativa (Never have I seen...). Cleft: 'It is... that...' (It was John who called). Ênfase com 'do' (I do like it).\nErro comum: esquecer a inversão sujeito-verbo após advérbio negativo no início.",
+ "examples": [
+  {
+   "target_sentence": "Never have I seen such beauty.",
+   "portuguese_translation": "Nunca vi tamanha beleza.",
+   "usage_note": "Inversão negativa."
+  },
+  {
+   "target_sentence": "It was John who called.",
+   "portuguese_translation": "Foi John quem ligou.",
+   "usage_note": "Cleft sentence."
+  },
+  {
+   "target_sentence": "I do like it.",
+   "portuguese_translation": "Eu sim gosto disso.",
+   "usage_note": "Ênfase com do."
+  }
+ ],
+ "common_pitfall_pt": "Esquecer a inversão sujeito-verbo após advérbio negativo no início.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a inversão negativa.",
+   "prompt": "___ have I seen such beauty.",
+   "options": [
+    "Never",
+    "Ever",
+    "Always",
+    "Often"
+   ],
+   "answer": "Never",
+   "acceptable_answers": [],
+   "hint_pt": "Inversão negativa com Never.",
+   "explanation_pt": "Never have I seen."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o cleft.",
+   "prompt": "It ___ John who called.",
+   "options": [],
+   "answer": "was",
+   "acceptable_answers": [
+    "was"
+   ],
+   "hint_pt": "Cleft com was.",
+   "explanation_pt": "It was John who called."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a ênfase.",
+   "prompt": "I ___ like it.",
+   "options": [
+    "do",
+    "does",
+    "did",
+    "am"
+   ],
+   "answer": "do",
+   "acceptable_answers": [],
+   "hint_pt": "Ênfase com do.",
+   "explanation_pt": "I do like it."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o cleft.",
+   "options": [
+    "John",
+    "called",
+    "who",
+    "It",
+    "was"
+   ],
+   "answer": "It was John who called",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com It was.",
+   "explanation_pt": "It was John who called."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Foi John quem ligou.",
+   "options": [],
+   "answer": "It was John who called.",
+   "acceptable_answers": [
+    "It was John who called."
+   ],
+   "hint_pt": "Cleft sentence.",
+   "explanation_pt": "Foi John quem."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Never have I seen such beauty.",
+   "acceptable_answers": [
+    "Never have I seen such beauty."
+   ],
+   "hint_pt": "Comece com Never.",
+   "explanation_pt": "Inversão negativa.",
+   "audio_text": "Never have I seen such beauty."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o cleft.",
+   "prompt": "It ___ Mary who left.",
+   "options": [],
+   "answer": "was",
+   "acceptable_answers": [
+    "was",
+    "Was"
+   ],
+   "hint_pt": "Cleft com was.",
+   "explanation_pt": "It was Mary who left."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

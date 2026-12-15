@@ -406,7 +406,7 @@ class LessonDatabaseTests(unittest.TestCase):
         module = self._first_module()
         snapshot = database.get_lesson_snapshot(module["id"])
         self.assertIsNotNone(snapshot["board"])
-        self.assertEqual(snapshot["board"].get("source"), "static-v1")
+        self.assertIn(snapshot["board"].get("source"), ("static-v1", "authored-v1"))
 
     def _flashcard_id(self, term):
         connection = database.get_connection()

@@ -1,0 +1,97 @@
+{
+  "title": "At the Café: Ordering Food",
+  "explanation_pt": "Objetivo: fazer pedidos em um café usando to be, cortesia e presente simples.\nRegra: use 'I'd like' (eu gostaria), 'Could you...' (poderia...) e 'Can I have...' (posso tomar...) para pedir. Adicione 'please' no final. Responda ao garçom com frases curtas completas.\nErro comum: responder apenas 'coffee' ou 'water' em vez de uma frase educada como 'I'd like a coffee, please'.",
+  "examples": [
+    {
+      "target_sentence": "I'd like a sandwich, please.",
+      "portuguese_translation": "Eu gostaria de um sanduíche, por favor.",
+      "usage_note": "Pedido educado com I'd like."
+    },
+    {
+      "target_sentence": "Can I have the menu, please?",
+      "portuguese_translation": "Posso ver o cardápio, por favor?",
+      "usage_note": "Pedir o cardápio."
+    },
+    {
+      "target_sentence": "How much is the cake?",
+      "portuguese_translation": "Quanto custa o bolo?",
+      "usage_note": "Perguntar preço de um item."
+    }
+  ],
+  "common_pitfall_pt": "Dizer apenas o nome do item em vez de uma frase completa e educada.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase de pedido educada.",
+      "prompt": "You want water. Say:",
+      "options": ["I'd like water, please.", "Water me.", "Give water.", "I want water now."],
+      "answer": "I'd like water, please.",
+      "hint_pt": "Use I'd like + please.",
+      "explanation_pt": "I'd like = eu gostaria."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o pedido.",
+      "prompt": "___ a coffee, please.",
+      "answer": "I'd like",
+      "acceptable_answers": ["I'd like", "I would like"],
+      "hint_pt": "Comece com I'd like.",
+      "explanation_pt": "I'd like a coffee."
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a pergunta do cardápio.",
+      "prompt": "___ the menu, please?",
+      "options": ["Can I have", "Give me", "I want", "Where is"],
+      "answer": "Can I have",
+      "hint_pt": "Pedir algo usa Can I have.",
+      "explanation_pt": "Can I have = posso ter."
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras.",
+      "prompt": "Forme o pedido.",
+      "options": ["like", "a", "I'd", "tea", "please"],
+      "answer": "I'd like a tea please",
+      "hint_pt": "Pedido completo.",
+      "explanation_pt": "I'd like a tea, please."
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o inglês.",
+      "prompt": "Posso ter a conta, por favor?",
+      "answer": "Can I have the bill, please?",
+      "acceptable_answers": ["Can I have the check, please?"],
+      "hint_pt": "Use bill ou check.",
+      "explanation_pt": "The bill = a conta."
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "audio_text": "I'd like a sandwich, please.",
+      "answer": "I'd like a sandwich, please.",
+      "acceptable_answers": ["I would like a sandwich please."],
+      "hint_pt": "Comece com I'd like.",
+      "explanation_pt": "Pedido de sanduíche."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a resposta do garçom.",
+      "prompt": "___ anything else?",
+      "answer": "Do you want",
+      "acceptable_answers": ["Do you want", "Would you like"],
+      "hint_pt": "Pergunta se quer mais algo.",
+      "explanation_pt": "Do you want anything else?"
+    }
+  ],
+  "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+  "source": "authored-v1"
+}

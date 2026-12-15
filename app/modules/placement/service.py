@@ -20,6 +20,7 @@ SEED_PATH = Path(__file__).resolve().parents[2] / "placement_seed.json"
 MAX_LISTEN_PLAYS = 2
 
 _seed_cache: dict | None = None
+_audio_cache: dict[str, str] = {}
 
 
 def load_seed() -> dict:
@@ -126,11 +127,10 @@ class PlacementService:
             if item["skill"] == "reading":
                 public["passage"] = item.get("passage", "")
             if item["skill"] == "listening":
+                # Áudio sob demanda (POST /audio): sintetizar aqui atrasava o
+                # /start inteiro na primeira carga dos modelos de voz.
                 public["max_plays"] = MAX_LISTEN_PLAYS
-                try:
-                    public["audio_base64"] = self._tts(item.get("audio_text", ""), lang_code, item["level"])
-                except Exception:
-                    public["audio_base64"] = ""
+                public["has_audio"] = True
             questions.append(public)
 
         return {
@@ -144,6 +144,33 @@ class PlacementService:
                 "prompt_en": prompt.get("prompt_en", ""),
             },
         }
+
+    # -- áudio sob demanda ---------------------------------------------------
+    def question_audio(self, lang_code: str, attempt_id: int, question_id: str) -> dict:
+        """Síntese preguiçosa do áudio de uma questão de escuta da tentativa."""
+        _require_bank_lang(lang_code)
+        attempt = db.get_placement_attempt(attempt_id)
+        if attempt is None or attempt.get("language") != lang_code:
+            raise NotFoundError("Tentativa", attempt_id)
+        if attempt.get("status") != "pending":
+            raise ValidationAppError("Esta tentativa já foi enviada.")
+        plan = attempt.get("answers_json") or {}
+        question_ids = [str(qid) for qid in (plan.get("question_ids") or [])]
+        if question_id not in question_ids:
+            raise ValidationAppError("Pergunta fora desta tentativa.")
+        seed = load_seed()
+        item = next((q for q in seed["questions"] if str(q["id"]) == question_id), None)
+        if item is None or item.get("skill") != "listening":
+            raise ValidationAppError("Esta pergunta não tem áudio.")
+
+        if question_id not in _audio_cache:
+            try:
+                audio = self._tts(item.get("audio_text", ""), lang_code, item["level"])
+            except Exception:
+                audio = ""
+            if audio:
+                _audio_cache[question_id] = audio
+        return {"question_id": question_id, "audio_base64": _audio_cache.get(question_id, "")}
 
     # -- envio/correção ------------------------------------------------------
     def submit_test(self, req: PlacementSubmitRequest) -> dict:

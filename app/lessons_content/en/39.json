@@ -1,0 +1,129 @@
+{
+ "title": "Academic & Professional Presentations",
+ "explanation_pt": "Objetivo: fazer apresentações acadêmicas/profissionais.\nRegra: use 'good morning everyone', 'today I will talk about', 'moving on to', 'in conclusion'. Estrutura clara: abertura → corpo → encerramento.\nErro comum: não sinalizar transições entre partes da apresentação.",
+ "examples": [
+  {
+   "target_sentence": "good morning everyone",
+   "portuguese_translation": "bom dia a todos",
+   "usage_note": "Abertura de apresentação."
+  },
+  {
+   "target_sentence": "today I will talk about",
+   "portuguese_translation": "hoje vou falar sobre",
+   "usage_note": "Introdução do tópico."
+  },
+  {
+   "target_sentence": "in conclusion",
+   "portuguese_translation": "em conclusão",
+   "usage_note": "Encerramento."
+  }
+ ],
+ "common_pitfall_pt": "Não sinalizar transições entre partes da apresentação.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a abertura.",
+   "prompt": "___ everyone",
+   "options": [
+    "Good morning",
+    "Good night",
+    "Good afternoon",
+    "Good evening"
+   ],
+   "answer": "Good morning",
+   "acceptable_answers": [],
+   "hint_pt": "Abertura formal.",
+   "explanation_pt": "Good morning everyone."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a introdução.",
+   "prompt": "___ I will talk about",
+   "options": [],
+   "answer": "Today",
+   "acceptable_answers": [
+    "Today"
+   ],
+   "hint_pt": "Introdução com today.",
+   "explanation_pt": "today I will talk about."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o encerramento.",
+   "prompt": "___",
+   "options": [
+    "In conclusion",
+    "In start",
+    "In middle",
+    "In end"
+   ],
+   "answer": "In conclusion",
+   "acceptable_answers": [],
+   "hint_pt": "Encerramento com in conclusion.",
+   "explanation_pt": "in conclusion."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a introdução.",
+   "options": [
+    "about",
+    "talk",
+    "will",
+    "I",
+    "today"
+   ],
+   "answer": "today I will talk about",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com today.",
+   "explanation_pt": "today I will talk about."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "em conclusão",
+   "options": [],
+   "answer": "in conclusion",
+   "acceptable_answers": [
+    "in conclusion."
+   ],
+   "hint_pt": "Encerramento.",
+   "explanation_pt": "Conclusão."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "good morning everyone",
+   "acceptable_answers": [
+    "good morning everyone"
+   ],
+   "hint_pt": "Comece com Good.",
+   "explanation_pt": "Abertura de apresentação.",
+   "audio_text": "good morning everyone"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o encerramento.",
+   "prompt": "___",
+   "options": [],
+   "answer": "In conclusion",
+   "acceptable_answers": [
+    "In conclusion",
+    "in conclusion"
+   ],
+   "hint_pt": "Encerramento com in conclusion.",
+   "explanation_pt": "In conclusion."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

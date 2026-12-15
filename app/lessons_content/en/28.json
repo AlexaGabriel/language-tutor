@@ -1,0 +1,131 @@
+{
+ "title": "AI & Society Debate Mission",
+ "explanation_pt": "Objetivo: debater IA e sociedade usando conectores, nuances e opinião.\nRegra: integre blocos de debate (In my view, That's a fair point), conectores (furthermore, on the other hand) e suavização (seems to) num debate estruturado.\nErro comum: tomar partido de forma absoluta sem reconhecer o ponto do outro lado.",
+ "examples": [
+  {
+   "target_sentence": "In my view, AI is useful.",
+   "portuguese_translation": "Na minha opinião, a IA é útil.",
+   "usage_note": "Opinião sobre IA."
+  },
+  {
+   "target_sentence": "On the other hand, there are risks.",
+   "portuguese_translation": "Por outro lado, há riscos.",
+   "usage_note": "Nuance de risco."
+  },
+  {
+   "target_sentence": "It seems to be a concern.",
+   "portuguese_translation": "Parece ser uma preocupação.",
+   "usage_note": "Suavização de preocupação."
+  }
+ ],
+ "common_pitfall_pt": "Tomar partido de forma absoluta sem reconhecer o ponto do outro lado.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a opinião sobre IA.",
+   "prompt": "___ AI is useful.",
+   "options": [
+    "In my view",
+    "In my",
+    "My view",
+    "View in"
+   ],
+   "answer": "In my view",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de opinião.",
+   "explanation_pt": "In my view = na minha opinião."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a nuance de risco.",
+   "prompt": "___ the other hand, there are risks.",
+   "options": [],
+   "answer": "On",
+   "acceptable_answers": [
+    "On"
+   ],
+   "hint_pt": "Nuance com on the other hand.",
+   "explanation_pt": "On the other hand."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a suavização.",
+   "prompt": "___ to be a concern.",
+   "options": [
+    "It seems",
+    "It is",
+    "It was",
+    "It will"
+   ],
+   "answer": "It seems",
+   "acceptable_answers": [],
+   "hint_pt": "Suavização com seems to.",
+   "explanation_pt": "It seems to be."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a nuance de risco.",
+   "options": [
+    "hand",
+    "risks",
+    "the",
+    "On",
+    "other",
+    "there",
+    "are"
+   ],
+   "answer": "On the other hand, there are risks",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com On.",
+   "explanation_pt": "On the other hand, there are risks."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Parece ser uma preocupação.",
+   "options": [],
+   "answer": "It seems to be a concern.",
+   "acceptable_answers": [
+    "It seems to be a concern."
+   ],
+   "hint_pt": "Suavização com seems to.",
+   "explanation_pt": "Preocupação."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "In my view, AI is useful.",
+   "acceptable_answers": [
+    "In my view, AI is useful."
+   ],
+   "hint_pt": "Comece com In my view.",
+   "explanation_pt": "Opinião sobre IA.",
+   "audio_text": "In my view, AI is useful."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o conector.",
+   "prompt": "___ , there are benefits.",
+   "options": [],
+   "answer": "Furthermore",
+   "acceptable_answers": [
+    "Furthermore",
+    "furthermore"
+   ],
+   "hint_pt": "Conector de adição.",
+   "explanation_pt": "Furthermore = além disso."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

@@ -1,0 +1,129 @@
+{
+ "title": "Mini Review: Travel & Plans",
+ "explanation_pt": "Objetivo: integrar direção, hotel, saúde e convites numa situação de viagem completa.\nRegra: combine pedidos de direção, check-in, partes do corpo e convites em uma narrativa curta de viagem.\nErro comum: não conectar as situações da viagem em uma sequência lógica.",
+ "examples": [
+  {
+   "target_sentence": "Where is the hotel?",
+   "portuguese_translation": "Onde fica o hotel?",
+   "usage_note": "Direção de viagem."
+  },
+  {
+   "target_sentence": "I have a reservation.",
+   "portuguese_translation": "Eu tenho uma reserva.",
+   "usage_note": "Check-in no hotel."
+  },
+  {
+   "target_sentence": "Would you like to come?",
+   "portuguese_translation": "Você gostaria de vir?",
+   "usage_note": "Convite de viagem."
+  }
+ ],
+ "common_pitfall_pt": "Não conectar as situações da viagem em uma sequência lógica.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a direção do hotel.",
+   "prompt": "___ is the hotel?",
+   "options": [
+    "Where",
+    "What",
+    "When",
+    "Who"
+   ],
+   "answer": "Where",
+   "acceptable_answers": [],
+   "hint_pt": "Localização com Where.",
+   "explanation_pt": "Where is the hotel?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a reserva.",
+   "prompt": "I have a ___.",
+   "options": [],
+   "answer": "reservation",
+   "acceptable_answers": [
+    "reservation"
+   ],
+   "hint_pt": "Bloco de reserva.",
+   "explanation_pt": "I have a reservation."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o convite.",
+   "prompt": "___ you like to join us?",
+   "options": [
+    "Would",
+    "Do",
+    "Can",
+    "Will"
+   ],
+   "answer": "Would",
+   "acceptable_answers": [],
+   "hint_pt": "Convite com would you like.",
+   "explanation_pt": "Would you like to join us?"
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a frase de viagem.",
+   "options": [
+    "we",
+    "went",
+    "to",
+    "the",
+    "beach"
+   ],
+   "answer": "We went to the beach",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com We.",
+   "explanation_pt": "We went to the beach."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Onde fica o quarto?",
+   "options": [],
+   "answer": "Where is the room?",
+   "acceptable_answers": [
+    "Where is the room?"
+   ],
+   "hint_pt": "Pergunta de localização.",
+   "explanation_pt": "Onde fica."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Let's meet at six.",
+   "acceptable_answers": [
+    "Let's meet at six."
+   ],
+   "hint_pt": "Comece com Let's.",
+   "explanation_pt": "Sugestão de encontro.",
+   "audio_text": "Let's meet at six."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a recusa.",
+   "prompt": "___ , I can't.",
+   "options": [],
+   "answer": "Sorry",
+   "acceptable_answers": [
+    "Sorry",
+    "sorry"
+   ],
+   "hint_pt": "Recusa com sorry.",
+   "explanation_pt": "Sorry, I can't."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

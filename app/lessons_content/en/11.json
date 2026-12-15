@@ -1,0 +1,129 @@
+{
+ "title": "Comparatives, Superlatives & Connectors",
+ "explanation_pt": "Objetivo: comparar coisas e usar conectores.\nRegra: comparativos curtos acrescentam -er (big → bigger); longos usam more (beautiful → more beautiful). Superlativos usam the + -est / the most. Conectores: and, but, because, so.\nErro comum: usar more com adjetivos curtos (ex.: 'more big') ou esquecer o the no superlativo.",
+ "examples": [
+  {
+   "target_sentence": "This car is faster than that one.",
+   "portuguese_translation": "Este carro é mais rápido que aquele.",
+   "usage_note": "Comparativo curto -er."
+  },
+  {
+   "target_sentence": "She is the tallest in the class.",
+   "portuguese_translation": "Ela é a mais alta da turma.",
+   "usage_note": "Superlativo the + -est."
+  },
+  {
+   "target_sentence": "It's expensive but useful.",
+   "portuguese_translation": "É caro, mas útil.",
+   "usage_note": "Conector but."
+  }
+ ],
+ "common_pitfall_pt": "Usar more com adjetivos curtos ou esquecer the no superlativo.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o comparativo.",
+   "prompt": "She is ___ than me.",
+   "options": [
+    "taller",
+    "more tall",
+    "tallest",
+    "tall"
+   ],
+   "answer": "taller",
+   "acceptable_answers": [],
+   "hint_pt": "Adjetivo curto + -er.",
+   "explanation_pt": "taller = mais alto."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o superlativo.",
+   "prompt": "It is the ___ city.",
+   "options": [],
+   "answer": "biggest",
+   "acceptable_answers": [
+    "biggest"
+   ],
+   "hint_pt": "Superlativo the + -est.",
+   "explanation_pt": "the biggest = o maior."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o conector.",
+   "prompt": "I like tea, ___ I don't like coffee.",
+   "options": [
+    "but",
+    "and",
+    "because",
+    "so"
+   ],
+   "answer": "but",
+   "acceptable_answers": [],
+   "hint_pt": "Contraste com but.",
+   "explanation_pt": "but = mas."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a comparação.",
+   "options": [
+    "than",
+    "faster",
+    "is",
+    "This",
+    "car"
+   ],
+   "answer": "This car is faster than",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com This.",
+   "explanation_pt": "This car is faster than that one."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "É o mais bonito da cidade.",
+   "options": [],
+   "answer": "It is the most beautiful in the city.",
+   "acceptable_answers": [
+    "It is the most beautiful in the city."
+   ],
+   "hint_pt": "Superlativo the most.",
+   "explanation_pt": "Mais bonito."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "It's bigger than my house.",
+   "acceptable_answers": [
+    "It's bigger than my house."
+   ],
+   "hint_pt": "Comece com It's.",
+   "explanation_pt": "Comparativo com than.",
+   "audio_text": "It's bigger than my house."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o conector.",
+   "prompt": "I'm tired, ___ I sleep.",
+   "options": [],
+   "answer": "so",
+   "acceptable_answers": [
+    "so",
+    "So"
+   ],
+   "hint_pt": "Consequência com so.",
+   "explanation_pt": "so = então."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

@@ -1,0 +1,128 @@
+{
+ "title": "Mini Review: Introductions & Daily Life",
+ "explanation_pt": "Objetivo: integrar to be, cortesia e presente simples numa conversa completa de apresentação e rotina.\nRegra: combine saudações, apresentações (I'm..., This is...), rotinas (I wake up..., I go to...) e despedidas (Nice to meet you, See you).\nErro comum: misturar estruturas sem ligar os turnos da conversa; responder com frases soltas.",
+ "examples": [
+  {
+   "target_sentence": "Nice to meet you.",
+   "portuguese_translation": "Prazer em conhecê-lo.",
+   "usage_note": "Apresentação."
+  },
+  {
+   "target_sentence": "I wake up at seven.",
+   "portuguese_translation": "Eu acordo às sete.",
+   "usage_note": "Rotina com presente simples."
+  },
+  {
+   "target_sentence": "See you later.",
+   "portuguese_translation": "Até logo.",
+   "usage_note": "Despedida."
+  }
+ ],
+ "common_pitfall_pt": "Parar na primeira construção conhecida e não combinar vocabulário da unidade.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a saudação inicial.",
+   "prompt": "You meet someone. Say:",
+   "options": [
+    "Hi!",
+    "Goodbye!",
+    "Sorry.",
+    "No."
+   ],
+   "answer": "Hi!",
+   "acceptable_answers": [],
+   "hint_pt": "Saudação informal.",
+   "explanation_pt": "Hi = oi."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a apresentação.",
+   "prompt": "___ name is Ana.",
+   "options": [],
+   "answer": "My",
+   "acceptable_answers": [
+    "My"
+   ],
+   "hint_pt": "Possessivo my.",
+   "explanation_pt": "My name is = meu nome é."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a rotina.",
+   "prompt": "She ___ at eight.",
+   "options": [
+    "wakes up",
+    "wake up",
+    "waking up",
+    "wakes"
+   ],
+   "answer": "wakes up",
+   "acceptable_answers": [],
+   "hint_pt": "Terceira pessoa com s.",
+   "explanation_pt": "She wakes up."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a despedida.",
+   "options": [
+    "you",
+    "later",
+    "See"
+   ],
+   "answer": "See you later",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com See.",
+   "explanation_pt": "See you later."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Prazer em conhecê-la.",
+   "options": [],
+   "answer": "Nice to meet you.",
+   "acceptable_answers": [
+    "Nice to meet you.",
+    "Nice to meet you too."
+   ],
+   "hint_pt": "Bloco pronto.",
+   "explanation_pt": "Apresentação."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "I go to work at eight.",
+   "acceptable_answers": [
+    "I go to work at eight."
+   ],
+   "hint_pt": "Comece com I go.",
+   "explanation_pt": "I go to work = vou para o trabalho.",
+   "audio_text": "I go to work at eight."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a despedida.",
+   "prompt": "___ you soon.",
+   "options": [],
+   "answer": "See",
+   "acceptable_answers": [
+    "See",
+    "see"
+   ],
+   "hint_pt": "Despedida ver em breve.",
+   "explanation_pt": "See you soon = até breve."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

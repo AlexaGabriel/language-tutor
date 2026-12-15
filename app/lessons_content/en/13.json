@@ -1,0 +1,129 @@
+{
+ "title": "Hotel Check-in & Travel Problems",
+ "explanation_pt": "Objetivo: fazer check-in em hotel e resolver problemas de viagem.\nRegra: use 'I have a reservation', 'Can I check in?', 'Where is...?', 'There is a problem with...'. Frases completas e educadas.\nErro comum: dizer apenas 'room' ou 'problem' em vez de explicar com frase completa.",
+ "examples": [
+  {
+   "target_sentence": "I have a reservation.",
+   "portuguese_translation": "Eu tenho uma reserva.",
+   "usage_note": "Check-in no hotel."
+  },
+  {
+   "target_sentence": "There is a problem with my room.",
+   "portuguese_translation": "Há um problema com meu quarto.",
+   "usage_note": "Reportar problema."
+  },
+  {
+   "target_sentence": "Can I check in, please?",
+   "portuguese_translation": "Posso fazer o check-in, por favor?",
+   "usage_note": "Pedido de check-in."
+  }
+ ],
+ "common_pitfall_pt": "Dizer apenas palavras isoladas em vez de explicar com frase completa.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a frase de reserva.",
+   "prompt": "___ a reservation.",
+   "options": [
+    "I have",
+    "I has",
+    "I having",
+    "I have a"
+   ],
+   "answer": "I have a",
+   "acceptable_answers": [],
+   "hint_pt": "Check-in com reserva.",
+   "explanation_pt": "I have a reservation."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o check-in.",
+   "prompt": "___ I check in?",
+   "options": [],
+   "answer": "Can",
+   "acceptable_answers": [
+    "Can"
+   ],
+   "hint_pt": "Pedir permissão com Can.",
+   "explanation_pt": "Can I check in?"
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a frase de problema.",
+   "prompt": "___ a problem with my room.",
+   "options": [
+    "There is",
+    "There are",
+    "It is",
+    "I is"
+   ],
+   "answer": "There is",
+   "acceptable_answers": [],
+   "hint_pt": "Existência com There is.",
+   "explanation_pt": "There is a problem."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o pedido de check-in.",
+   "options": [
+    "in",
+    "check",
+    "I",
+    "Can",
+    "?"
+   ],
+   "answer": "Can I check in?",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com Can.",
+   "explanation_pt": "Can I check in?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Onde fica o elevador?",
+   "options": [],
+   "answer": "Where is the elevator?",
+   "acceptable_answers": [
+    "Where is the elevator?"
+   ],
+   "hint_pt": "Pergunta de localização.",
+   "explanation_pt": "Onde fica."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "There is a problem with my room.",
+   "acceptable_answers": [
+    "There is a problem with my room."
+   ],
+   "hint_pt": "Comece com There is.",
+   "explanation_pt": "Reportar problema no quarto.",
+   "audio_text": "There is a problem with my room."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta.",
+   "prompt": "___ your name, please?",
+   "options": [],
+   "answer": "What's",
+   "acceptable_answers": [
+    "What's",
+    "what's"
+   ],
+   "hint_pt": "Pedir nome no check-in.",
+   "explanation_pt": "What's your name?"
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

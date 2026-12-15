@@ -1,0 +1,122 @@
+{
+ "title": "Café & Travel Survival Mission",
+ "explanation_pt": "Objetivo: simular um pedido em café e uma situação de viagem usando verbo to be, cortesia e presente simples.\nRegra: integre as estruturas anteriores numa cena completa: cumprimento → pedido → pergunta → despedida. Use 'I'd like', 'Could you', 'How much is', 'Where is'.\nErro comum: responder apenas com palavras isoladas em vez de frases completas; combine to be + chunks + presente simples.",
+ "examples": [
+  {
+   "target_sentence": "I'd like a coffee, please.",
+   "portuguese_translation": "Eu gostaria de um café, por favor.",
+   "usage_note": "Pedido educado no café."
+  },
+  {
+   "target_sentence": "How much is the ticket?",
+   "portuguese_translation": "Quanto custa a passagem?",
+   "usage_note": "Pergunta de preço."
+  },
+  {
+   "target_sentence": "Where is the bus stop?",
+   "portuguese_translation": "Onde fica a parada de ônibus?",
+   "usage_note": "Pedir direção."
+  }
+ ],
+ "common_pitfall_pt": "Responder com palavras isoladas em vez de frases completas; não combinar as estruturas da unidade.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a frase de pedido.",
+   "prompt": "At a café, you want to order. Say:",
+   "options": [
+    "I'd like a coffee, please.",
+    "Coffee me.",
+    "Give coffee.",
+    "I want coffee now."
+   ],
+   "answer": "I'd like a coffee, please.",
+   "hint_pt": "Pedido educado.",
+   "explanation_pt": "I'd like = eu gostaria."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a pergunta de preço.",
+   "prompt": "How much ___ the ticket?",
+   "answer": "is",
+   "acceptable_answers": [
+    "is"
+   ],
+   "hint_pt": "Preço com 'is'.",
+   "explanation_pt": "How much is = quanto custa."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a pergunta de direção.",
+   "prompt": "You need the bus stop. Ask:",
+   "options": [
+    "Where is the bus stop?",
+    "Bus stop where?",
+    "Is bus stop?",
+    "Where bus stop?"
+   ],
+   "answer": "Where is the bus stop?",
+   "hint_pt": "Pergunta com 'where is'.",
+   "explanation_pt": "Where is = onde fica."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o pedido.",
+   "options": [
+    "I'd",
+    "like",
+    "a",
+    "tea",
+    "please"
+   ],
+   "answer": "I'd like a tea please",
+   "hint_pt": "Pedido educado.",
+   "explanation_pt": "I'd like a tea, please."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Onde fica a estação?",
+   "answer": "Where is the station?",
+   "acceptable_answers": [
+    "Where's the station?"
+   ],
+   "hint_pt": "Use 'where is'.",
+   "explanation_pt": "Where is = onde fica."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "audio_text": "Could you help me, please?",
+   "answer": "Could you help me, please?",
+   "acceptable_answers": [
+    "Could you help me please?"
+   ],
+   "hint_pt": "Comece com 'Could you'.",
+   "explanation_pt": "Pedido de ajuda."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a despedida.",
+   "prompt": "Thank you, have a nice ___.",
+   "answer": "day",
+   "acceptable_answers": [
+    "day",
+    "trip"
+   ],
+   "hint_pt": "Despedida comum.",
+   "explanation_pt": "Have a nice day = tenha um bom dia."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

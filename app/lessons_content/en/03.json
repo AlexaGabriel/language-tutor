@@ -1,0 +1,123 @@
+{
+ "title": "Present Simple & Daily Routines",
+ "explanation_pt": "Objetivo: descrever rotinas com presente simples, advérbios de frequência e perguntas com do/does.\nRegra: presente simples para hábitos. Afirmativa: I/you/we/they + verbo base; he/she/it + verbo + s. Negativa: do/does + not + verbo base. Pergunta: Do/Does + sujeito + verbo base? Advérbios (always, usually, often, sometimes, never) vêm antes do verbo principal.\nErro comum: esquecer o 's' na terceira pessoa ou usar 'do' com he/she/it.",
+ "examples": [
+  {
+   "target_sentence": "She wakes up at 7 a.m.",
+   "portuguese_translation": "Ela acorda às 7 da manhã.",
+   "usage_note": "Terceira pessoa com 's' no verbo."
+  },
+  {
+   "target_sentence": "I never drink coffee at night.",
+   "portuguese_translation": "Eu nunca tomo café à noite.",
+   "usage_note": "Advérbio 'never' antes do verbo."
+  },
+  {
+   "target_sentence": "Do they work on weekends?",
+   "portuguese_translation": "Eles trabalham nos fins de semana?",
+   "usage_note": "Pergunta com 'Do' + sujeito + verbo base."
+  }
+ ],
+ "common_pitfall_pt": "Esquecer o 's' na terceira pessoa do singular ou usar 'does' com 'I/you/we/they'.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a forma correta.",
+   "prompt": "He ___ to work every day.",
+   "options": [
+    "go",
+    "goes",
+    "going",
+    "gone"
+   ],
+   "answer": "goes",
+   "hint_pt": "Terceira pessoa singular acrescenta 's'.",
+   "explanation_pt": "He goes (presente simples)."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a negativa.",
+   "prompt": "I ___ not like spicy food.",
+   "answer": "do",
+   "acceptable_answers": [
+    "do"
+   ],
+   "hint_pt": "Negativa com 'do not'.",
+   "explanation_pt": "I do not like (não gosto)."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o advérbio correto.",
+   "prompt": "She ___ arrives late.",
+   "options": [
+    "never",
+    "always",
+    "sometimes",
+    "often"
+   ],
+   "answer": "never",
+   "hint_pt": "Negação de hábito.",
+   "explanation_pt": "never = nunca."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a pergunta.",
+   "options": [
+    "Does",
+    "she",
+    "play",
+    "tennis",
+    "?"
+   ],
+   "answer": "Does she play tennis?",
+   "hint_pt": "Pergunta com 'Does'.",
+   "explanation_pt": "Does + she + play + tennis?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Nós sempre jantamos cedo.",
+   "answer": "We always have dinner early.",
+   "acceptable_answers": [
+    "We always eat dinner early.",
+    "We always dine early."
+   ],
+   "hint_pt": "Use 'always' antes do verbo.",
+   "explanation_pt": "We always + verbo."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "audio_text": "He doesn't work on Sundays.",
+   "answer": "He doesn't work on Sundays.",
+   "acceptable_answers": [
+    "He does not work on Sundays."
+   ],
+   "hint_pt": "Negativa com 'doesn't'.",
+   "explanation_pt": "He doesn't work."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta.",
+   "prompt": "___ they live in London?",
+   "answer": "Do",
+   "acceptable_answers": [
+    "Do",
+    "do"
+   ],
+   "hint_pt": "Pergunta com 'they' usa 'Do'.",
+   "explanation_pt": "Do + they + live?"
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

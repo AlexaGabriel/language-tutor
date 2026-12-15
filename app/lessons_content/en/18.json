@@ -1,0 +1,128 @@
+{
+ "title": "Work, Tech & Collaboration Chunks",
+ "explanation_pt": "Objetivo: usar blocos de trabalho, tecnologia e colaboração.\nRegra: blocos prontos: 'attend a meeting', 'send an email', 'work on a project', 'collaborate with', 'deadline'. Não desmonte o bloco.\nErro comum: traduzir cada palavra do bloco separadamente.",
+ "examples": [
+  {
+   "target_sentence": "attend a meeting",
+   "portuguese_translation": "participar de uma reunião",
+   "usage_note": "Bloco de trabalho."
+  },
+  {
+   "target_sentence": "send an email",
+   "portuguese_translation": "enviar um e-mail",
+   "usage_note": "Bloco de comunicação."
+  },
+  {
+   "target_sentence": "collaborate with the team",
+   "portuguese_translation": "colaborar com a equipe",
+   "usage_note": "Bloco de colaboração."
+  }
+ ],
+ "common_pitfall_pt": "Desmontar o bloco pronto palavra por palavra.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de reunião.",
+   "prompt": "___ a meeting",
+   "options": [
+    "Attend",
+    "Go to",
+    "Do",
+    "Make"
+   ],
+   "answer": "Attend",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de reunião.",
+   "explanation_pt": "attend a meeting."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o bloco de e-mail.",
+   "prompt": "___ an email",
+   "options": [],
+   "answer": "Send",
+   "acceptable_answers": [
+    "Send"
+   ],
+   "hint_pt": "Bloco de comunicação.",
+   "explanation_pt": "send an email."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de colaboração.",
+   "prompt": "___ with the team",
+   "options": [
+    "Collaborate",
+    "Work",
+    "Play",
+    "Sleep"
+   ],
+   "answer": "Collaborate",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de colaboração.",
+   "explanation_pt": "collaborate with the team."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o bloco de projeto.",
+   "options": [
+    "a",
+    "on",
+    "project",
+    "work"
+   ],
+   "answer": "work on a project",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com work.",
+   "explanation_pt": "work on a project."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Envie um e-mail agora.",
+   "options": [],
+   "answer": "Send an email now.",
+   "acceptable_answers": [
+    "Send an email now."
+   ],
+   "hint_pt": "Bloco de comunicação.",
+   "explanation_pt": "Envie um e-mail."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "I have a deadline tomorrow.",
+   "acceptable_answers": [
+    "I have a deadline tomorrow."
+   ],
+   "hint_pt": "Comece com I have.",
+   "explanation_pt": "Prazo com deadline.",
+   "audio_text": "I have a deadline tomorrow."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o bloco.",
+   "prompt": "___ a meeting",
+   "options": [],
+   "answer": "Attend",
+   "acceptable_answers": [
+    "Attend",
+    "attend"
+   ],
+   "hint_pt": "Bloco de reunião.",
+   "explanation_pt": "Attend a meeting."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

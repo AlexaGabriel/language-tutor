@@ -1,0 +1,130 @@
+{
+ "title": "Job Interview / Project Update Mission",
+ "explanation_pt": "Objetivo: simular entrevista de emprego e atualização de projeto usando trabalho e condicionais.\nRegra: integre chunks de trabalho (I'm responsible for, I completed) com condicionais (If I get the job...). Responda em frases completas.\nErro comum: responder com palavras soltas em vez de frases completas e profissionais.",
+ "examples": [
+  {
+   "target_sentence": "I'm responsible for the project.",
+   "portuguese_translation": "Sou responsável pelo projeto.",
+   "usage_note": "Responsabilidade no trabalho."
+  },
+  {
+   "target_sentence": "I completed the report.",
+   "portuguese_translation": "Eu completei o relatório.",
+   "usage_note": "Conclusão de tarefa."
+  },
+  {
+   "target_sentence": "If I get the job, I will start next week.",
+   "portuguese_translation": "Se eu conseguir o emprego, começarei na próxima semana.",
+   "usage_note": "Condicional futuro."
+  }
+ ],
+ "common_pitfall_pt": "Responder com palavras soltas em vez de frases completas e profissionais.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a responsabilidade.",
+   "prompt": "I'm responsible ___ the project.",
+   "options": [
+    "for",
+    "of",
+    "to",
+    "with"
+   ],
+   "answer": "for",
+   "acceptable_answers": [],
+   "hint_pt": "Preposição for.",
+   "explanation_pt": "responsible for = responsável por."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a conclusão.",
+   "prompt": "I ___ the report.",
+   "options": [],
+   "answer": "completed",
+   "acceptable_answers": [
+    "completed"
+   ],
+   "hint_pt": "Verbo no passado.",
+   "explanation_pt": "I completed = completei."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o condicional.",
+   "prompt": "___ I get the job,",
+   "options": [
+    "If",
+    "When",
+    "Unless",
+    "Because"
+   ],
+   "answer": "If",
+   "acceptable_answers": [],
+   "hint_pt": "Condicional com if.",
+   "explanation_pt": "If I get the job."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o condicional de trabalho.",
+   "options": [
+    "job",
+    "get",
+    "the",
+    "I",
+    "If",
+    "week"
+   ],
+   "answer": "If I get the job",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com If.",
+   "explanation_pt": "If I get the job, I will start."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Eu completei o relatório.",
+   "options": [],
+   "answer": "I completed the report.",
+   "acceptable_answers": [
+    "I completed the report."
+   ],
+   "hint_pt": "Verbo no passado.",
+   "explanation_pt": "Completei."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "I'm responsible for the project.",
+   "acceptable_answers": [
+    "I'm responsible for the project."
+   ],
+   "hint_pt": "Comece com I'm responsible.",
+   "explanation_pt": "Responsabilidade profissional.",
+   "audio_text": "I'm responsible for the project."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o futuro.",
+   "prompt": "I ___ start next week.",
+   "options": [],
+   "answer": "will",
+   "acceptable_answers": [
+    "will",
+    "Will"
+   ],
+   "hint_pt": "Futuro com will.",
+   "explanation_pt": "I will start."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

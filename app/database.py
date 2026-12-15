@@ -1439,8 +1439,6 @@ def clear_memories(lang_code: str):
     conn.close()
 
 
-# --- Teste de nível (placement): tentativas pendentes/concluídas ---
-
 def _row_to_placement_attempt(row) -> dict | None:
     if row is None:
         return None

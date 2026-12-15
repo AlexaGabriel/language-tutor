@@ -1,0 +1,130 @@
+{
+ "title": "Problem-Solution Essays & Linking",
+ "explanation_pt": "Objetivo: escrever textos problema-solução com conectores.\nRegra: estruture problema (the issue is..., one problem is...) → solução (a possible solution is..., to solve this...). Conectores: therefore, however, consequently.\nErro comum: apresentar solução sem definir claramente o problema primeiro.",
+ "examples": [
+  {
+   "target_sentence": "the issue is",
+   "portuguese_translation": "o problema é",
+   "usage_note": "Bloco de problema."
+  },
+  {
+   "target_sentence": "a possible solution is",
+   "portuguese_translation": "uma possível solução é",
+   "usage_note": "Bloco de solução."
+  },
+  {
+   "target_sentence": "therefore, we should act",
+   "portuguese_translation": "portanto, devemos agir",
+   "usage_note": "Conector de conclusão."
+  }
+ ],
+ "common_pitfall_pt": "Apresentar solução sem definir claramente o problema primeiro.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de problema.",
+   "prompt": "___",
+   "options": [
+    "the issue is",
+    "the solution is",
+    "the answer is",
+    "the result is"
+   ],
+   "answer": "the issue is",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de problema.",
+   "explanation_pt": "the issue is = o problema é."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o bloco de solução.",
+   "prompt": "a possible solution ___",
+   "options": [],
+   "answer": "is",
+   "acceptable_answers": [
+     "is",
+     "Is"
+   ],
+   "hint_pt": "A possible solution",
+   "explanation_pt": "Bloco de solução."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o conector de conclusão.",
+   "prompt": "___ , we should act.",
+   "options": [
+    "Therefore",
+    "However",
+    "Because",
+    "And"
+   ],
+   "answer": "Therefore",
+   "acceptable_answers": [],
+   "hint_pt": "Conclusão com therefore.",
+   "explanation_pt": "therefore = portanto."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o bloco de problema.",
+   "options": [
+    "is",
+    "issue",
+    "the",
+    "problem",
+    "the"
+   ],
+   "answer": "the issue is the problem",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com the issue.",
+   "explanation_pt": "the issue is the problem."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "portanto, nós devemos agir.",
+   "options": [],
+   "answer": "therefore, we should act",
+   "acceptable_answers": [
+    "therefore, we should act."
+   ],
+   "hint_pt": "Conector therefore.",
+   "explanation_pt": "Portanto."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "a possible solution is",
+   "acceptable_answers": [
+    "a possible solution is"
+   ],
+   "hint_pt": "Comece com a possible.",
+   "explanation_pt": "Solução possível.",
+   "audio_text": "a possible solution is"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o conector.",
+   "prompt": "___ , we should act.",
+   "options": [],
+   "answer": "Therefore",
+   "acceptable_answers": [
+    "Therefore",
+    "therefore"
+   ],
+   "hint_pt": "Conclusão com therefore.",
+   "explanation_pt": "Therefore = portanto."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

@@ -1,0 +1,127 @@
+{
+ "title": "Health & Body Basics",
+ "explanation_pt": "Objetivo: falar do corpo e da saúde.\nRegra: use 'I have...' / 'My ... hurts' para dor. Partes do corpo: head, stomach, back, hand. Pergunte 'What's wrong?' / 'Where does it hurt?'.\nErro comum: dizer 'my head is pain' em vez de 'my head hurts' ou 'I have a headache'.",
+ "examples": [
+  {
+   "target_sentence": "My head hurts.",
+   "portuguese_translation": "Minha cabeça doi.",
+   "usage_note": "Dor com hurts."
+  },
+  {
+   "target_sentence": "I have a stomachache.",
+   "portuguese_translation": "Estou com dor de estômago.",
+   "usage_note": "Dor com a stomachache."
+  },
+  {
+   "target_sentence": "Where does it hurt?",
+   "portuguese_translation": "Onde doi?",
+   "usage_note": "Perguntar local da dor."
+  }
+ ],
+ "common_pitfall_pt": "Dizer 'my head is pain' em vez de 'my head hurts' ou 'I have a headache'.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a frase de dor.",
+   "prompt": "My ___ hurts.",
+   "options": [
+    "head",
+    "heads",
+    "a head",
+    "the head"
+   ],
+   "answer": "head",
+   "acceptable_answers": [],
+   "hint_pt": "Parte do corpo possessiva.",
+   "explanation_pt": "My head hurts."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a dor.",
+   "prompt": "I have a ___.",
+   "options": [],
+   "answer": "headache",
+   "acceptable_answers": [
+    "headache"
+   ],
+   "hint_pt": "Dor de cabeça.",
+   "explanation_pt": "I have a headache."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a pergunta de dor.",
+   "prompt": "___ does it hurt?",
+   "options": [
+    "Where",
+    "When",
+    "Why",
+    "Who"
+   ],
+   "answer": "Where",
+   "acceptable_answers": [],
+   "hint_pt": "Local da dor com Where.",
+   "explanation_pt": "Where does it hurt?"
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a frase de dor.",
+   "options": [
+    "hurts",
+    "back",
+    "My"
+   ],
+   "answer": "My back hurts",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com My.",
+   "explanation_pt": "My back hurts."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Estou com dor de estômago.",
+   "options": [],
+   "answer": "I have a stomachache.",
+   "acceptable_answers": [
+    "I have a stomachache."
+   ],
+   "hint_pt": "Bloco de dor.",
+   "explanation_pt": "Dor de estômago."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Where does it hurt?",
+   "acceptable_answers": [
+    "Where does it hurt?"
+   ],
+   "hint_pt": "Comece com Where.",
+   "explanation_pt": "Pergunta de dor.",
+   "audio_text": "Where does it hurt?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a parte do corpo.",
+   "prompt": "My ___ hurts.",
+   "options": [],
+   "answer": "stomach",
+   "acceptable_answers": [
+    "stomach",
+    "Stomach"
+   ],
+   "hint_pt": "Parte do corpo.",
+   "explanation_pt": "My stomach hurts."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

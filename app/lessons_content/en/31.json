@@ -1,0 +1,128 @@
+{
+ "title": "Negotiating & Persuading",
+ "explanation_pt": "Objetivo: negociar e persuadir.\nRegra: use 'I understand your position', 'what if we...', 'could we consider', 'I see the value in'. Mantenha tom colaborativo.\nErro comum: impor sua posição sem reconhecer a do outro (sem 'I understand your position').",
+ "examples": [
+  {
+   "target_sentence": "I understand your position.",
+   "portuguese_translation": "Eu entendo sua posição.",
+   "usage_note": "Reconhecer a posição alheia."
+  },
+  {
+   "target_sentence": "could we consider this?",
+   "portuguese_translation": "podemos considerar isto?",
+   "usage_note": "Proposta de negociação."
+  },
+  {
+   "target_sentence": "I see the value in that.",
+   "portuguese_translation": "Vejo o valor nisso.",
+   "usage_note": "Reconhecer valor."
+  }
+ ],
+ "common_pitfall_pt": "Impor sua posição sem reconhecer a do outro.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o reconhecimento.",
+   "prompt": "___ your position.",
+   "options": [
+    "I understand",
+    "I understands",
+    "Understand I",
+    "I understanding"
+   ],
+   "answer": "I understand",
+   "acceptable_answers": [],
+   "hint_pt": "Reconhecimento.",
+   "explanation_pt": "I understand your position."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a proposta.",
+   "prompt": "___ we consider this?",
+   "options": [],
+   "answer": [
+    "Could"
+   ],
+   "acceptable_answers": "Could we consider this?",
+   "hint_pt": "Could",
+   "explanation_pt": "Proposta com could we."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o reconhecimento de valor.",
+   "prompt": "I see the value ___ that.",
+   "options": [
+    "in",
+    "of",
+    "on",
+    "at"
+   ],
+   "answer": "in",
+   "acceptable_answers": [],
+   "hint_pt": "Preposição in.",
+   "explanation_pt": "I see the value in that."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a proposta de negociação.",
+   "options": [
+    "consider",
+    "we",
+    "could",
+    "this"
+   ],
+   "answer": "Could we consider this",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com Could.",
+   "explanation_pt": "Could we consider this?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Eu entendo sua posição.",
+   "options": [],
+   "answer": "I understand your position.",
+   "acceptable_answers": [
+    "I understand your position."
+   ],
+   "hint_pt": "Reconhecimento.",
+   "explanation_pt": "Entendo sua posição."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "could we consider this?",
+   "acceptable_answers": [
+    "could we consider this?"
+   ],
+   "hint_pt": "Comece com Could.",
+   "explanation_pt": "Proposta de negociação.",
+   "audio_text": "could we consider this?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o reconhecimento.",
+   "prompt": "I ___ your position.",
+   "options": [],
+   "answer": "understand",
+   "acceptable_answers": [
+    "understand",
+    "Understand"
+   ],
+   "hint_pt": "Reconhecimento.",
+   "explanation_pt": "I understand your position."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

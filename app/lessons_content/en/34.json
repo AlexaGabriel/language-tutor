@@ -1,0 +1,127 @@
+{
+ "title": "Idiomatic Collocations & Register",
+ "explanation_pt": "Objetivo: usar colocações idiomáticas e registro adequado.\nRegra: colocações: 'make a decision', 'take a break', 'strong coffee'. Registro: formal vs informal (request vs ask for).\nErro comum: usar 'do a decision' em vez de 'make a decision' (colocação errada).",
+ "examples": [
+  {
+   "target_sentence": "make a decision",
+   "portuguese_translation": "tomar uma decisão",
+   "usage_note": "Colocação make + decision."
+  },
+  {
+   "target_sentence": "take a break",
+   "portuguese_translation": "fazer uma pausa",
+   "usage_note": "Colocação take + break."
+  },
+  {
+   "target_sentence": "I request information",
+   "portuguese_translation": "eu solicito informações",
+   "usage_note": "Registro formal com request."
+  }
+ ],
+ "common_pitfall_pt": "Usar colocações erradas (do a decision em vez de make a decision).",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a colocação correta.",
+   "prompt": "___ a decision",
+   "options": [
+    "Make",
+    "Do",
+    "Take",
+    "Have"
+   ],
+   "answer": "Make",
+   "acceptable_answers": [],
+   "hint_pt": "Colocação make a decision.",
+   "explanation_pt": "Make a decision."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a colocação.",
+   "prompt": "___ a break",
+   "options": [],
+   "answer": "Take",
+   "acceptable_answers": [
+    "Take"
+   ],
+   "hint_pt": "Colocação take a break.",
+   "explanation_pt": "Take a break."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o registro formal.",
+   "prompt": "___ information",
+   "options": [
+    "I request",
+    "I ask for",
+    "I want",
+    "I need"
+   ],
+   "answer": "I request",
+   "acceptable_answers": [],
+   "hint_pt": "Registro formal com request.",
+   "explanation_pt": "I request information."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a colocação formal.",
+   "options": [
+    "request",
+    "information",
+    "I"
+   ],
+   "answer": "I request information",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com I.",
+   "explanation_pt": "I request information."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "tomar uma decisão",
+   "options": [],
+   "answer": "make a decision",
+   "acceptable_answers": [
+    "make a decision."
+   ],
+   "hint_pt": "Colocação make + decision.",
+   "explanation_pt": "Decisão."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "make a decision",
+   "acceptable_answers": [
+    "make a decision"
+   ],
+   "hint_pt": "Comece com make.",
+   "explanation_pt": "Colocação de decisão.",
+   "audio_text": "make a decision"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a colocação.",
+   "prompt": "___ a decision",
+   "options": [],
+   "answer": "Make",
+   "acceptable_answers": [
+    "Make",
+    "make"
+   ],
+   "hint_pt": "Colocação make a decision.",
+   "explanation_pt": "Make a decision."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

@@ -1,0 +1,128 @@
+{
+ "title": "Presente Simple y Rutinas Diarias",
+ "explanation_pt": "Objetivo: descrever rotinas com presente simples, advérbios de frequência e perguntas.\nRegra: presente simples para hábitos. Tercera persona añade -s. Negativa: do/does + not.\nErro comum: esquecer a 's' na terceira pessoa.",
+ "examples": [
+  {
+   "target_sentence": "Ella se despierta a las 7 a.m.",
+   "portuguese_translation": "Ela acorda às 7 da manhã.",
+   "usage_note": "Tercera persona con -s."
+  },
+  {
+   "target_sentence": "Yo nunca tomo café en la noche.",
+   "portuguese_translation": "Eu nunca tomo café à noite.",
+   "usage_note": "Adverbio 'nunca' antes del verbo."
+  },
+  {
+   "target_sentence": "¿Trabajan ellos los fines de semana?",
+   "portuguese_translation": "Eles trabalham nos fins de semana?",
+   "usage_note": "Pregunta con 'Do'."
+  }
+ ],
+ "common_pitfall_pt": "Esquecer a 's' na terceira pessoa.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a forma correta.",
+   "prompt": "Él ___ al trabajo todos los días.",
+   "options": [
+    "va",
+    "vas",
+    "vamos",
+    "van"
+   ],
+   "answer": "va",
+   "acceptable_answers": [],
+   "hint_pt": "Tercera persona con -s.",
+   "explanation_pt": "Él va = ele vai."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a negativa.",
+   "prompt": "Yo ___ no como comida picante.",
+   "options": [],
+   "answer": "no",
+   "acceptable_answers": [
+    "no"
+   ],
+   "hint_pt": "Negativa con 'no'.",
+   "explanation_pt": "Yo no como = eu não como."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o advérbio correto.",
+   "prompt": "Ella ___ llega tarde.",
+   "options": [
+    "siempre",
+    "nunca",
+    "a veces",
+    "a menudo"
+   ],
+   "answer": "nunca",
+   "acceptable_answers": [],
+   "hint_pt": "Negação de hábito.",
+   "explanation_pt": "Nunca = nunca."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a pregunta.",
+   "options": [
+    "¿Juega",
+    "ella",
+    "tenis",
+    "?"
+   ],
+   "answer": "¿Juega ella tenis?",
+   "acceptable_answers": [],
+   "hint_pt": "Pergunta con '¿Juega?'",
+   "explanation_pt": "¿Juega + ella + tenis?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Nós sempre jantamos cedo.",
+   "options": [],
+   "answer": "Nosotros siempre cenamos temprano.",
+   "acceptable_answers": [
+    "Nosotros siempre cenamos temprano."
+   ],
+   "hint_pt": "Use 'siempre'.",
+   "explanation_pt": "Nosotros siempre + verbo."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Él no trabaja los domingos.",
+   "acceptable_answers": [
+    "Él no trabaja los domingos."
+   ],
+   "hint_pt": "Comece con 'Él no'.",
+   "explanation_pt": "Negativa con 'no trabaja'.",
+   "audio_text": "Él no trabaja los domingos."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta.",
+   "prompt": "___ viven ellos en Londres?",
+   "options": [],
+   "answer": "¿Viven",
+   "acceptable_answers": [
+    "¿Viven",
+    "Viven"
+   ],
+   "hint_pt": "Pergunta con 'ellos' usa '¿Viven?'",
+   "explanation_pt": "¿Viven + ellos?"
+  }
+ ],
+ "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+ "source": "authored-v1"
+}

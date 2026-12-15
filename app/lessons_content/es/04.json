@@ -1,0 +1,127 @@
+{
+ "title": "Misión: Café y Viaje",
+ "explanation_pt": "Objetivo: simular un pedido en café y una situación de viaje.\nRegra: integre saudações, pedidos, preguntas e despedidas. Use 'Quisiera', '¿Podrías?', '¿Cuánto cuesta?', '¿Dónde está?'.\nErro comum: responder apenas com palavras isoladas.",
+ "examples": [
+  {
+   "target_sentence": "Quisiera un café, por favor.",
+   "portuguese_translation": "Eu gostaria de um café, por favor.",
+   "usage_note": "Pedido educado."
+  },
+  {
+   "target_sentence": "¿Cuánto cuesta el boleto?",
+   "portuguese_translation": "Quanto custa a passagem?",
+   "usage_note": "Pergunta de preço."
+  },
+  {
+   "target_sentence": "¿Dónde está la parada de autobús?",
+   "portuguese_translation": "Onde fica a parada de ônibus?",
+   "usage_note": "Pedir dirección."
+  }
+ ],
+ "common_pitfall_pt": "Responder com palavras isoladas em vez de frases completas.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a frase de pedido.",
+   "prompt": "En un café, quieres pedir. Di:",
+   "options": [
+    "Quisiera un café, por favor.",
+    "Café para mí.",
+    "Dame café.",
+    "Quiero café ya."
+   ],
+   "answer": "Quisiera un café, por favor.",
+   "acceptable_answers": [],
+   "hint_pt": "Pedido educado.",
+   "explanation_pt": "Quisiera = eu gostaria."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a pergunta de preço.",
+   "prompt": "¿Cuánto ___ el boleto?",
+   "options": [],
+   "answer": "cuesta",
+   "acceptable_answers": [
+    "cuesta"
+   ],
+   "hint_pt": "Preço com 'cuesta'.",
+   "explanation_pt": "¿Cuánto cuesta?"
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a pergunta de direção.",
+   "prompt": "Necesitas la parada de autobús. Pregunta:",
+   "options": [
+    "¿Dónde está la parada de autobús?",
+    "Parada de autobús ¿dónde?",
+    "¿Está parada de autobús?"
+   ],
+   "answer": "¿Dónde está la parada de autobús?",
+   "acceptable_answers": [],
+   "hint_pt": "Pergunta con '¿Dónde está?'",
+   "explanation_pt": "¿Dónde está la parada de autobús?"
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o pedido.",
+   "options": [
+    "Quisiera",
+    "un",
+    "té",
+    "por favor"
+   ],
+   "answer": "Quisiera un té por favor",
+   "acceptable_answers": [],
+   "hint_pt": "Pedido educado.",
+   "explanation_pt": "Quisiera un té, por favor."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Onde fica a estação.",
+   "options": [],
+   "answer": "¿Dónde está la estación.",
+   "acceptable_answers": [
+    "¿Dónde está la estación."
+   ],
+   "hint_pt": "Use '¿Dónde está?'",
+   "explanation_pt": "Onde fica."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "¿Podrías ayudarme, por favor.",
+   "acceptable_answers": [
+    "¿Podrías ayudarme, por favor."
+   ],
+   "hint_pt": "Comece con '¿Podrías'.",
+   "explanation_pt": "Pedido de ajuda.",
+   "audio_text": "¿Podrías ayudarme, por favor."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a despedida.",
+   "prompt": "Gracias, ten un lindo ___.",
+   "options": [],
+   "answer": "día",
+   "acceptable_answers": [
+    "día",
+    "Día"
+   ],
+   "hint_pt": "Despedida comum.",
+   "explanation_pt": "Ten un lindo día = tenha um bom dia."
+  }
+ ],
+ "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+ "source": "authored-v1"
+}

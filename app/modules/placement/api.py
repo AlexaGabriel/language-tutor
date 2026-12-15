@@ -2,7 +2,11 @@
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.modules.placement.schemas import PlacementStartRequest, PlacementSubmitRequest
+from app.modules.placement.schemas import (
+    PlacementAudioRequest,
+    PlacementStartRequest,
+    PlacementSubmitRequest,
+)
 from app.modules.placement.service import PlacementService
 from app.shared.errors import NotFoundError, ValidationAppError
 
@@ -27,6 +31,17 @@ def start_test(req: PlacementStartRequest, service: PlacementService = Depends(g
     _require_bank_lang(req.lang)
     try:
         return service.start_test(req.lang)
+    except ValidationAppError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+@router.post("/audio")
+def placement_audio(req: PlacementAudioRequest, service: PlacementService = Depends(get_placement_service)):
+    _require_bank_lang(req.lang)
+    try:
+        return service.question_audio(req.lang, req.attempt_id, req.question_id)
+    except NotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error))
     except ValidationAppError as error:
         raise HTTPException(status_code=400, detail=str(error))
 

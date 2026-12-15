@@ -1,0 +1,130 @@
+{
+ "title": "Jobs, Interviews & Soft Skills",
+ "explanation_pt": "Objetivo: falar de empregos, entrevistas e habilidades interpessoais.\nRegra: use 'I am a...' (profissão), 'My strengths are...', 'I work well in a team', 'good communication skills'. Responda perguntas de entrevista com exemplos.\nErro comum: traduzir profissão literalmente ou dizer 'I am doctor' sem artigo.",
+ "examples": [
+  {
+   "target_sentence": "I am a teacher.",
+   "portuguese_translation": "Eu sou professora.",
+   "usage_note": "Profissão com artigo a."
+  },
+  {
+   "target_sentence": "I work well in a team.",
+   "portuguese_translation": "Trabalho bem em equipe.",
+   "usage_note": "Habilidade interpessoal."
+  },
+  {
+   "target_sentence": "My strengths are communication and leadership.",
+   "portuguese_translation": "Meus pontos fortes são comunicação e liderança.",
+   "usage_note": "Pontos fortes."
+  }
+ ],
+ "common_pitfall_pt": "Dizer 'I am doctor' sem artigo ou traduzir profissão literalmente.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a profissão.",
+   "prompt": "I am a ___.",
+   "options": [
+    "teacher",
+    "teachers",
+    "a teacher",
+    "the teacher"
+   ],
+   "answer": "teacher",
+   "acceptable_answers": [],
+   "hint_pt": "Profissão com artigo.",
+   "explanation_pt": "I am a teacher."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a habilidade.",
+   "prompt": "I work well in a ___.",
+   "options": [],
+   "answer": [
+    "team"
+   ],
+   "acceptable_answers": "work well in a team.",
+   "hint_pt": "team",
+   "explanation_pt": "Bloco de equipe."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o ponto forte.",
+   "prompt": "My strengths are ___.",
+   "options": [
+    "communication",
+    "communicate",
+    "communicating",
+    "communicates"
+   ],
+   "answer": "communication",
+   "acceptable_answers": [],
+   "hint_pt": "Substantivo após are.",
+   "explanation_pt": "communication = comunicação."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a habilidade de equipe.",
+   "options": [
+    "team",
+    "work",
+    "in",
+    "well",
+    "a",
+    "I"
+   ],
+   "answer": "I work well in a team",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com I.",
+   "explanation_pt": "I work well in a team."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Eu sou engenheiro.",
+   "options": [],
+   "answer": "I am an engineer.",
+   "acceptable_answers": [
+    "I am an engineer."
+   ],
+   "hint_pt": "Profissão com an.",
+   "explanation_pt": "Sou engenheiro."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "My strengths are communication and leadership.",
+   "acceptable_answers": [
+    "My strengths are communication and leadership."
+   ],
+   "hint_pt": "Comece com My strengths are.",
+   "explanation_pt": "Pontos fortes.",
+   "audio_text": "My strengths are communication and leadership."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a profissão.",
+   "prompt": "I am a ___.",
+   "options": [],
+   "answer": "doctor",
+   "acceptable_answers": [
+    "doctor",
+    "Doctor"
+   ],
+   "hint_pt": "Profissão com artigo.",
+   "explanation_pt": "I am a doctor."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

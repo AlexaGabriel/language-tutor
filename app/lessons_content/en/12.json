@@ -1,0 +1,129 @@
+{
+ "title": "Weekend Trip Story Mission",
+ "explanation_pt": "Objetivo: contar uma história de viagem usando passado simples e blocos de viagem.\nRegra: integre passado simples (went, stayed, saw) com chunks de viagem (train station, hotel room, bus ticket). Conte em sequência: chegada → ação → despedida.\nErro comum: usar presente simples para narrar fatos passados.",
+ "examples": [
+  {
+   "target_sentence": "We went to the beach.",
+   "portuguese_translation": "Nós fomos à praia.",
+   "usage_note": "Passado simples go → went."
+  },
+  {
+   "target_sentence": "I stayed at a hotel.",
+   "portuguese_translation": "Eu fiquei em um hotel.",
+   "usage_note": "Passado simples stay → stayed."
+  },
+  {
+   "target_sentence": "We saw the museum.",
+   "portuguese_translation": "Nós vimos o museu.",
+   "usage_note": "Passado simples see → saw."
+  }
+ ],
+ "common_pitfall_pt": "Usar presente simples para narrar fatos passados.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o verbo no passado.",
+   "prompt": "They ___ to Paris.",
+   "options": [
+    "went",
+    "go",
+    "goes",
+    "going"
+   ],
+   "answer": "went",
+   "acceptable_answers": [],
+   "hint_pt": "Irregular go → went.",
+   "explanation_pt": "went = foram."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o verbo no passado.",
+   "prompt": "She ___ a room.",
+   "options": [],
+   "answer": "booked",
+   "acceptable_answers": [
+    "booked"
+   ],
+   "hint_pt": "Regular book → booked.",
+   "explanation_pt": "booked = reservou."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o chunk de viagem.",
+   "prompt": "___ ticket",
+   "options": [
+    "A bus",
+    "A car",
+    "A house",
+    "A cat"
+   ],
+   "answer": "A bus",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de viagem.",
+   "explanation_pt": "A bus ticket."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a frase da viagem.",
+   "options": [
+    "went",
+    "We",
+    "to",
+    "the",
+    "beach"
+   ],
+   "answer": "We went to the beach",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com We.",
+   "explanation_pt": "We went to the beach."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Fiquei em um hotel.",
+   "options": [],
+   "answer": "I stayed at a hotel.",
+   "acceptable_answers": [
+    "I stayed at a hotel."
+   ],
+   "hint_pt": "Passado simples stay → stayed.",
+   "explanation_pt": "Fiquei."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "They saw the museum.",
+   "acceptable_answers": [
+    "They saw the museum."
+   ],
+   "hint_pt": "Comece com They saw.",
+   "explanation_pt": "Eles viram o museu.",
+   "audio_text": "They saw the museum."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta.",
+   "prompt": "___ they enjoy the trip?",
+   "options": [],
+   "answer": "Did",
+   "acceptable_answers": [
+    "Did",
+    "did"
+   ],
+   "hint_pt": "Pergunta com Did.",
+   "explanation_pt": "Did + they + enjoy?"
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

@@ -1,0 +1,128 @@
+{
+ "title": "Opinion, Debate & Nuance Chunks",
+ "explanation_pt": "Objetivo: usar blocos de opinião, debate e nuances.\nRegra: blocos: 'In my view...', 'I tend to agree', 'That's a fair point', 'on the one hand... on the other hand'. Use para matizar opiniões.\nErro comum: usar apenas 'I think' para tudo, sem nuances de concordância parcial.",
+ "examples": [
+  {
+   "target_sentence": "In my view, it's important.",
+   "portuguese_translation": "Na minha opinião, é importante.",
+   "usage_note": "Bloco de opinião."
+  },
+  {
+   "target_sentence": "That's a fair point.",
+   "portuguese_translation": "Esse é um ponto justo.",
+   "usage_note": "Reconhecer ponto alheio."
+  },
+  {
+   "target_sentence": "On the other hand,...",
+   "portuguese_translation": "Por outro lado,...",
+   "usage_note": "Contraste de nuance."
+  }
+ ],
+ "common_pitfall_pt": "Usar apenas I think para tudo, sem matizar com blocos de debate.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de opinião.",
+   "prompt": "___ , it's important.",
+   "options": [
+    "In my view",
+    "In my",
+    "My view",
+    "View in"
+   ],
+   "answer": "In my view",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de opinião.",
+   "explanation_pt": "In my view = na minha opinião."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o reconhecimento.",
+   "prompt": "___ a fair point.",
+   "options": [],
+   "answer": [
+    "That's"
+   ],
+   "acceptable_answers": "That's a fair point.",
+   "hint_pt": "That's",
+   "explanation_pt": "Bloco de reconhecimento."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o contraste de nuance.",
+   "prompt": "___ the other hand,...",
+   "options": [
+    "On",
+    "In",
+    "At",
+    "By"
+   ],
+   "answer": "On",
+   "acceptable_answers": [],
+   "hint_pt": "Nuance com on the other hand.",
+   "explanation_pt": "On the other hand."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o reconhecimento.",
+   "options": [
+    "fair",
+    "point",
+    "That's",
+    "a"
+   ],
+   "answer": "That's a fair point",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com That's.",
+   "explanation_pt": "That's a fair point."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Por outro lado,...",
+   "options": [],
+   "answer": "On the other hand,...",
+   "acceptable_answers": [
+    "On the other hand,"
+   ],
+   "hint_pt": "Nuance com on the other hand.",
+   "explanation_pt": "Por outro lado."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "In my view, it's important.",
+   "acceptable_answers": [
+    "In my view, it's important."
+   ],
+   "hint_pt": "Comece com In my view.",
+   "explanation_pt": "Opinião matizada.",
+   "audio_text": "In my view, it's important."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o contraste.",
+   "prompt": "___ the other hand,...",
+   "options": [],
+   "answer": "On",
+   "acceptable_answers": [
+    "On",
+    "on"
+   ],
+   "hint_pt": "Nuance com on the other hand.",
+   "explanation_pt": "On the other hand."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

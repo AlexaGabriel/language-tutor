@@ -1,0 +1,130 @@
+{
+ "title": "Making Plans & Invitations",
+ "explanation_pt": "Objetivo: fazer planos e convites.\nRegra: use 'Do you want to...?' / 'Would you like to...?' para convidar. Responda 'Yes, I'd love to' ou 'Sorry, I can't'. Use 'Let's...' para sugerir.\nErro comum: responder apenas 'yes' ou 'no' sem completar a frase educadamente.",
+ "examples": [
+  {
+   "target_sentence": "Would you like to come?",
+   "portuguese_translation": "Você gostaria de vir?",
+   "usage_note": "Convite com would you like."
+  },
+  {
+   "target_sentence": "Let's meet at six.",
+   "portuguese_translation": "Vamos nos encontrar às seis.",
+   "usage_note": "Sugestão com let's."
+  },
+  {
+   "target_sentence": "Sorry, I can't.",
+   "portuguese_translation": "Desculpe, eu não posso.",
+   "usage_note": "Recusa educada."
+  }
+ ],
+ "common_pitfall_pt": "Responder apenas sim/não sem completar a frase educadamente.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o convite.",
+   "prompt": "___ you like to come?",
+   "options": [
+    "Would",
+    "Do",
+    "Can",
+    "Will"
+   ],
+   "answer": "Would",
+   "acceptable_answers": [],
+   "hint_pt": "Convite com would you like.",
+   "explanation_pt": "Would you like to come?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a sugestão.",
+   "prompt": "___ meet at six.",
+   "options": [],
+   "answer": "Let's",
+   "acceptable_answers": [
+    "Let's"
+   ],
+   "hint_pt": "Sugestão com let's.",
+   "explanation_pt": "Let's meet at six."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a recusa educada.",
+   "prompt": "___ , I can't.",
+   "options": [
+    "Sorry",
+    "Yes",
+    "No",
+    "Please"
+   ],
+   "answer": "Sorry",
+   "acceptable_answers": [],
+   "hint_pt": "Recusa com sorry.",
+   "explanation_pt": "Sorry, I can't."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o convite.",
+   "options": [
+    "to",
+    "come",
+    "like",
+    "Would",
+    "you",
+    "?"
+   ],
+   "answer": "Would you like to come?",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com Would.",
+   "explanation_pt": "Would you like to come?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Você quer sair hoje à noite?",
+   "options": [],
+   "answer": "Do you want to go out tonight?",
+   "acceptable_answers": [
+    "Do you want to go out tonight?"
+   ],
+   "hint_pt": "Convite com do you want.",
+   "explanation_pt": "Sair hoje à noite."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Sorry, I can't.",
+   "acceptable_answers": [
+    "Sorry, I can't."
+   ],
+   "hint_pt": "Comece com Sorry.",
+   "explanation_pt": "Recusa educada.",
+   "audio_text": "Sorry, I can't."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a resposta aceitante.",
+   "prompt": "___ , I'd love to.",
+   "options": [],
+   "answer": "Yes",
+   "acceptable_answers": [
+    "Yes",
+    "yes"
+   ],
+   "hint_pt": "Aceitação com yes.",
+   "explanation_pt": "Yes, I'd love to."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

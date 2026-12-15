@@ -1,0 +1,129 @@
+{
+ "title": "News, Media & Misinformation",
+ "explanation_pt": "Objetivo: falar de notícias, mídia e desinformação.\nRegra: use 'fake news', 'headline', 'source', 'according to', 'spread quickly'. Distingua fato de opinião.\nErro comum: tratar toda notícia como fato sem verificar a fonte.",
+ "examples": [
+  {
+   "target_sentence": "according to the source",
+   "portuguese_translation": "de acordo com a fonte",
+   "usage_note": "Bloco de fonte."
+  },
+  {
+   "target_sentence": "fake news spreads quickly",
+   "portuguese_translation": "fake news se espalha rapidamente",
+   "usage_note": "Bloco de desinformação."
+  },
+  {
+   "target_sentence": "the headline says",
+   "portuguese_translation": "a manchete diz",
+   "usage_note": "Bloco de manchete."
+  }
+ ],
+ "common_pitfall_pt": "Tratar toda notícia como fato sem verificar a fonte.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de fonte.",
+   "prompt": "___ the source",
+   "options": [
+    "According to",
+    "According",
+    "To according",
+    "For according"
+   ],
+   "answer": "According to",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de fonte.",
+   "explanation_pt": "according to the source."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o bloco de desinformação.",
+   "prompt": "___ news spreads quickly",
+   "options": [],
+   "answer": "Fake",
+   "acceptable_answers": [
+     "Fake",
+     "fake"
+   ],
+   "hint_pt": "Fake",
+   "explanation_pt": "Bloco de desinformação."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o bloco de manchete.",
+   "prompt": "___ says",
+   "options": [
+    "The headline",
+    "Headline",
+    "A headline",
+    "This headline"
+   ],
+   "answer": "The headline",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco de manchete.",
+   "explanation_pt": "The headline says."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o bloco de fonte.",
+   "options": [
+    "source",
+    "the",
+    "to",
+    "according"
+   ],
+   "answer": "according to the source",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com according.",
+   "explanation_pt": "according to the source."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "qual é a manchete?",
+   "options": [],
+   "answer": "The headline says",
+   "acceptable_answers": [
+    "The headline says."
+   ],
+   "hint_pt": "Bloco de manchete.",
+   "explanation_pt": "Manchete diz."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "fake news spreads quickly",
+   "acceptable_answers": [
+    "fake news spreads quickly"
+   ],
+   "hint_pt": "Comece com fake.",
+   "explanation_pt": "Desinformação se espalha.",
+   "audio_text": "fake news spreads quickly"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o bloco de desinformação.",
+   "prompt": "___ news",
+   "options": [],
+   "answer": "Fake",
+   "acceptable_answers": [
+    "Fake",
+    "fake"
+   ],
+   "hint_pt": "Bloco de desinformação.",
+   "explanation_pt": "Fake news."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

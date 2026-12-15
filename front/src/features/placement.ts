@@ -30,6 +30,8 @@ let onWritingStep = false;
 let answers: Record<string, string> = {};
 let plays: Record<string, number> = {};
 let appliedLevel = false;
+let loadSeq = 0;
+let starting = false;
 
 function host(): HTMLDivElement {
   return $<HTMLDivElement>('placementResult');
@@ -41,33 +43,56 @@ function formatDate(value: string): string {
 }
 
 export async function loadPlacement(): Promise<void> {
-  const tag = document.getElementById('placementLevelTag');
-  if (tag) tag.textContent = `NÍVEL ATUAL ${state.level || '—'}`;
-
-  if (testData && !lastResult) {
-    if (onWritingStep) renderWritingStep();
-    else renderQuestion();
-    return;
-  }
-  if (lastResult) {
-    renderResult();
-    return;
-  }
-
-  if (state.lang !== 'en') {
-    renderSpanishNotice();
-    return;
-  }
-
-  host().innerHTML = '<div class="skeleton-card"></div><div class="skeleton-card"></div>';
-  let attempts: any[] = [];
+  const seq = ++loadSeq;
+  const langAtStart = state.lang;
   try {
+    const tag = document.getElementById('placementLevelTag');
+    if (tag) tag.textContent = `NÍVEL ATUAL ${state.level || '—'}`;
+
+    if (testData && !lastResult) {
+      if (onWritingStep) renderWritingStep();
+      else renderQuestion();
+      return;
+    }
+    if (lastResult) {
+      renderResult();
+      return;
+    }
+
+    if (state.lang !== 'en') {
+      renderSpanishNotice();
+      return;
+    }
+
+    renderLoading('Carregando teste de nível…');
     const data = await api(`/api/placement/history/${state.lang}`);
-    attempts = data.attempts || [];
-  } catch (_) {
-    attempts = [];
+    // Troca rápida de idioma/aba invalida esta carga (evita render obsoleto).
+    if (seq !== loadSeq || state.lang !== langAtStart || testData || lastResult) return;
+    renderIntro(data.attempts || []);
+  } catch (error) {
+    if (seq !== loadSeq) return;
+    renderLoadError(`Não foi possível carregar a aba: ${(error as Error).message}`, () => {
+      void loadPlacement();
+    });
   }
-  if (!testData && !lastResult) renderIntro(attempts);
+}
+
+function renderLoading(message: string): void {
+  host().innerHTML = `
+    <div class="placement-loading" role="status" aria-live="polite">
+      <span class="placement-spinner" aria-hidden="true"></span>
+      <p>${escapeHtml(message)}</p>
+    </div>`;
+}
+
+function renderLoadError(message: string, onRetry: () => void): void {
+  host().innerHTML = `
+    <div class="placement-error">
+      <strong>Algo não carregou</strong>
+      <p>${escapeHtml(message)}</p>
+      <button type="button" id="btnPlacementRetry" class="btn btn-primary">Tentar de novo</button>
+    </div>`;
+  $<HTMLButtonElement>('btnPlacementRetry').addEventListener('click', onRetry);
 }
 
 function renderSpanishNotice(): void {
@@ -124,11 +149,9 @@ function renderIntro(attempts: any[] = []): void {
 }
 
 async function startPlacement(): Promise<void> {
-  const btn = document.getElementById('btnStartPlacement') as HTMLButtonElement | null;
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = 'Preparando…';
-  }
+  if (starting) return;
+  starting = true;
+  renderLoading('Preparando seu teste…');
   try {
     const data = await api('/api/placement/start', {
       method: 'POST',
@@ -145,10 +168,11 @@ async function startPlacement(): Promise<void> {
     renderQuestion();
   } catch (error) {
     toast(`Falha ao iniciar o teste: ${(error as Error).message}`, 'error');
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = 'Começar o teste';
-    }
+    renderLoadError(`Não foi possível preparar o teste: ${(error as Error).message}`, () => {
+      void startPlacement();
+    });
+  } finally {
+    starting = false;
   }
 }
 
@@ -173,7 +197,7 @@ function renderQuestion(): void {
   const kindLabel = KIND_LABELS[question.kind] || 'Questão';
   const playCount = plays[question.id] || 0;
   const maxPlays = question.max_plays || 2;
-  const canPlay = question.kind === 'listening' && question.audio_base64 && playCount < maxPlays;
+  const canPlay = question.kind === 'listening' && question.has_audio !== false && playCount < maxPlays;
 
   const passage = question.passage
     ? `<div class="placement-passage">${escapeHtml(question.passage)}</div>`
@@ -181,7 +205,7 @@ function renderQuestion(): void {
   const listening = question.kind === 'listening'
     ? `<div class="placement-actions" style="margin-bottom:16px">
          <button type="button" id="btnPlayPlacementAudio" class="btn btn-ghost" ${canPlay ? '' : 'disabled'}>
-           ${question.audio_base64 ? `Ouvir áudio (${playCount}/${maxPlays})` : 'Áudio indisponível'}
+           ${question.has_audio === false ? 'Áudio indisponível' : `Ouvir áudio (${playCount}/${maxPlays})`}
          </button>
          <span class="placement-word-count" style="margin:0">Ouça com atenção e responda.</span>
        </div>`
@@ -218,12 +242,36 @@ function renderQuestion(): void {
 
   const playBtn = document.getElementById('btnPlayPlacementAudio') as HTMLButtonElement | null;
   if (playBtn) {
-    playBtn.addEventListener('click', () => {
-      const nowPlays = (plays[question.id] || 0) + 1;
-      plays[question.id] = nowPlays;
+    playBtn.addEventListener('click', async () => {
+      const currentPlays = plays[question.id] || 0;
+      if (currentPlays >= maxPlays) return;
+      playBtn.disabled = true;
+      if (!question.audio_base64) {
+        playBtn.textContent = 'Gerando áudio…';
+        try {
+          const data = await api('/api/placement/audio', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lang: state.lang,
+              attempt_id: testData.attempt_id,
+              question_id: question.id,
+            }),
+          });
+          question.audio_base64 = data.audio_base64 || '';
+        } catch (error) {
+          toast(`Falha ao gerar o áudio: ${(error as Error).message}`, 'error');
+        }
+      }
+      if (!question.audio_base64) {
+        playBtn.textContent = `Ouvir áudio (${currentPlays}/${maxPlays})`;
+        playBtn.disabled = false;
+        return;
+      }
+      plays[question.id] = currentPlays + 1;
       playBase64Wav(question.audio_base64, 'Áudio do teste de nível');
-      playBtn.textContent = `Ouvir áudio (${nowPlays}/${maxPlays})`;
-      if (nowPlays >= maxPlays) playBtn.disabled = true;
+      playBtn.textContent = `Ouvir áudio (${plays[question.id]}/${maxPlays})`;
+      playBtn.disabled = plays[question.id] >= maxPlays;
     });
   }
 
@@ -468,6 +516,7 @@ function renderResult(): void {
 }
 
 export function clearPlacementStage(): void {
+  loadSeq += 1;
   stopAudio();
   testData = null;
   lastResult = null;

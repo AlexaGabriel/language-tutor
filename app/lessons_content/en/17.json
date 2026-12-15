@@ -1,0 +1,130 @@
+{
+ "title": "Present Perfect vs Past Simple",
+ "explanation_pt": "Objetivo: distinguir presente perfeito (experiência sem tempo marcado) do passado simples (tempo marcado).\nRegra: presente perfeito = have/has + particípio (I have been to London); passado simples = verbo no passado (I went in 2010). Use 'already', 'yet', 'never' com presente perfeito.\nErro comum de brasileiro: usar passado simples com 'already/yet' ou presente perfeito com tempo marcado (2010, ontem).",
+ "examples": [
+  {
+   "target_sentence": "I have been to London.",
+   "portuguese_translation": "Eu já estive em Londres.",
+   "usage_note": "Experiência sem tempo marcado."
+  },
+  {
+   "target_sentence": "I went there in 2010.",
+   "portuguese_translation": "Eu fui lá em 2010.",
+   "usage_note": "Passado simples com tempo marcado."
+  },
+  {
+   "target_sentence": "Have you ever tried sushi?",
+   "portuguese_translation": "Você já experimentou sushi?",
+   "usage_note": "Experiência com ever."
+  }
+ ],
+ "common_pitfall_pt": "Usar presente perfeito com tempo marcado (in 2010, yesterday) ou passado simples com already/yet.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o presente perfeito.",
+   "prompt": "I ___ to Paris.",
+   "options": [
+    "have been",
+    "went",
+    "go",
+    "going"
+   ],
+   "answer": "have been",
+   "acceptable_answers": [],
+   "hint_pt": "Experiência sem tempo marcado.",
+   "explanation_pt": "I have been = já estive."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete com have/has.",
+   "prompt": "She ___ seen it.",
+   "options": [],
+   "answer": "has",
+   "acceptable_answers": [
+    "has"
+   ],
+   "hint_pt": "Terceira pessoa usa has.",
+   "explanation_pt": "She has seen."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o tempo marcado.",
+   "prompt": "I ___ there in 2010.",
+   "options": [
+    "went",
+    "have gone",
+    "go",
+    "going"
+   ],
+   "answer": "went",
+   "acceptable_answers": [],
+   "hint_pt": "Tempo marcado pede passado simples.",
+   "explanation_pt": "I went there in 2010."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a experiência.",
+   "options": [
+    "ever",
+    "tried",
+    "you",
+    "Have",
+    "sushi",
+    "?"
+   ],
+   "answer": "Have you ever tried sushi?",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com Have.",
+   "explanation_pt": "Have + you + ever + tried + sushi?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Eu já vi esse filme.",
+   "options": [],
+   "answer": "I have already seen this movie.",
+   "acceptable_answers": [
+    "I have already seen this movie."
+   ],
+   "hint_pt": "Presente perfeito com already.",
+   "explanation_pt": "Já vi."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "I have never been there.",
+   "acceptable_answers": [
+    "I have never been there."
+   ],
+   "hint_pt": "Comece com I have never.",
+   "explanation_pt": "Experiência negativa.",
+   "audio_text": "I have never been there."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a negativa.",
+   "prompt": "I ___ never been there.",
+   "options": [],
+   "answer": "have",
+   "acceptable_answers": [
+    "have",
+    "Have"
+   ],
+   "hint_pt": "Presente perfeito negativo.",
+   "explanation_pt": "I have never been there."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

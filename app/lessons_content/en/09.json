@@ -1,0 +1,129 @@
+{
+ "title": "Past Simple: Regular & Irregular Verbs",
+ "explanation_pt": "Objetivo: usar o passado simples para ações concluídas.\nRegra: verbos regulares acrescentam -ed (walk → walked); irregulares mudam de forma (go → went, have → had). Negativa: did not + verbo base. Pergunta: Did + sujeito + verbo base?\nErro comum de brasileiro: usar 'did' com o verbo no passado (ex.: 'I did went') ou esquecer o -ed nos regulares.",
+ "examples": [
+  {
+   "target_sentence": "I walked to school yesterday.",
+   "portuguese_translation": "Eu caminhei para a escola ontem.",
+   "usage_note": "Regular com -ed."
+  },
+  {
+   "target_sentence": "She went to the store.",
+   "portuguese_translation": "Ela foi à loja.",
+   "usage_note": "Irregular go → went."
+  },
+  {
+   "target_sentence": "Did they arrive on time?",
+   "portuguese_translation": "Eles chegaram no horário?",
+   "usage_note": "Pergunta com Did."
+  }
+ ],
+ "common_pitfall_pt": "Usar did com o verbo já no passado (did went) ou esquecer o -ed.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o passado do verbo regular.",
+   "prompt": "He ___ the door.",
+   "options": [
+    "opened",
+    "open",
+    "opens",
+    "opening"
+   ],
+   "answer": "opened",
+   "acceptable_answers": [],
+   "hint_pt": "Regular acrescenta -ed.",
+   "explanation_pt": "opened = abriu."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o passado irregular.",
+   "prompt": "She ___ home.",
+   "options": [],
+   "answer": "went",
+   "acceptable_answers": [
+    "went"
+   ],
+   "hint_pt": "Irregular go → went.",
+   "explanation_pt": "went = foi."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a negativa.",
+   "prompt": "I ___ not see him.",
+   "options": [
+     "did",
+     "does",
+     "do",
+     "is"
+   ],
+   "answer": "did",
+   "acceptable_answers": [],
+   "hint_pt": "Negativa com did not + base.",
+   "explanation_pt": "I did not see."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a pergunta.",
+   "options": [
+    "Did",
+    "you",
+    "sleep",
+    "well",
+    "?"
+   ],
+   "answer": "Did you sleep well?",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com Did.",
+   "explanation_pt": "Did + you + sleep + well?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Ela comprou um carro novo.",
+   "options": [],
+   "answer": "She bought a new car.",
+   "acceptable_answers": [
+    "She bought a new car."
+   ],
+   "hint_pt": "Irregular buy → bought.",
+   "explanation_pt": "Comprou."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "They arrived late.",
+   "acceptable_answers": [
+    "They arrived late."
+   ],
+   "hint_pt": "Comece com They arrived.",
+   "explanation_pt": "They arrived = eles chegaram.",
+   "audio_text": "They arrived late."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta.",
+   "prompt": "___ he call you?",
+   "options": [],
+   "answer": "Did",
+   "acceptable_answers": [
+    "Did",
+    "did"
+   ],
+   "hint_pt": "Pergunta com Did.",
+   "explanation_pt": "Did + he + call?"
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

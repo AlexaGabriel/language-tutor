@@ -1,0 +1,127 @@
+{
+ "title": "Primeras Conversaciones y Fórmulas de Cortesía",
+ "explanation_pt": "Objetivo: usar saludos, presentaciones y fórmulas de cortesía.\nRegra: bloques listos: 'Hola', '¿Cómo estás?', 'Mucho gusto', 'Por favor', 'Gracias', 'Disculpe'.\nErro comum: traducir literalmente y responder con estado físico real.",
+ "examples": [
+  {
+   "target_sentence": "Mucho gusto.",
+   "portuguese_translation": "Prazer em conhecê-lo.",
+   "usage_note": "Después de una presentación."
+  },
+  {
+   "target_sentence": "¿Podrías ayudarme, por favor?",
+   "portuguese_translation": "Você poderia me ajudar, por favor?",
+   "usage_note": "Pedido educado."
+  },
+  {
+   "target_sentence": "Bien, gracias. ¿Y tú?",
+   "portuguese_translation": "Estou bem, obrigado. E você?",
+   "usage_note": "Respuesta a '¿Cómo estás?'."
+  }
+ ],
+ "common_pitfall_pt": "Responder '¿Cómo estás?' con detalles personales en vez de fórmulas cortas y educadas.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a saudação apropriada.",
+   "prompt": "Conoces a un amigo. Di:",
+   "options": [
+    "¡Hola!",
+    "Adiós.",
+    "Lo siento.",
+    "Por favor."
+   ],
+   "answer": "¡Hola!",
+   "acceptable_answers": [],
+   "hint_pt": "Saudação informal.",
+   "explanation_pt": "¡Hola! = olá."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o diálogo.",
+   "prompt": "A: ¿Cómo estás? B: Bien, ___.",
+   "options": [],
+   "answer": "gracias",
+   "acceptable_answers": [
+    "gracias"
+   ],
+   "hint_pt": "Resposta padrão.",
+   "explanation_pt": "Bien, gracias."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a fórmula de cortesia.",
+   "prompt": "Necesitas pasar entre una multitud. Di:",
+   "options": [
+    "Disculpe.",
+    "Lo siento.",
+    "Gracias.",
+    "Por favor."
+   ],
+   "answer": "Disculpe.",
+   "acceptable_answers": [],
+   "hint_pt": "Para passar, use 'disculpe'.",
+   "explanation_pt": "Disculpe = com licença."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a apresentación.",
+   "options": [
+    "Mucho",
+    "gusto"
+   ],
+   "answer": "Mucho gusto",
+   "acceptable_answers": [],
+   "hint_pt": "Bloco pronto.",
+   "explanation_pt": "Mucho gusto."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Muito obrigado.",
+   "options": [],
+   "answer": "Gracias por todo.",
+   "acceptable_answers": [
+    "Gracias por todo.",
+    "Muchas gracias."
+   ],
+   "hint_pt": "Use 'gracias'.",
+   "explanation_pt": "Gracias = obrigado."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "¿Podrías ayudarme, por favor?",
+   "acceptable_answers": [
+    "¿Podrías ayudarme, por favor?"
+   ],
+   "hint_pt": "Comece con '¿Podrías'.",
+   "explanation_pt": "Pedido educado.",
+   "audio_text": "¿Podrías ayudarme, por favor?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a despedida.",
+   "prompt": "Hasta ___.",
+   "options": [],
+   "answer": "luego",
+   "acceptable_answers": [
+    "luego",
+    "Luego"
+   ],
+   "hint_pt": "Despedida comum.",
+   "explanation_pt": "Hasta luego = até logo."
+  }
+ ],
+ "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+ "source": "authored-v1"
+}

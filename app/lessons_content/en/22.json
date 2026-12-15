@@ -1,0 +1,128 @@
+{
+ "title": "Telling Stories in the Past",
+ "explanation_pt": "Objetivo: contar histórias no passado.\nRegra: use passado simples para ações principais (I went, I saw) e past continuous para ação em andamento (I was walking). Conectores: then, after, when, suddenly.\nErro comum: usar presente para narrar fatos passados ou misturar os tempos sem sentido.",
+ "examples": [
+  {
+   "target_sentence": "I was walking home.",
+   "portuguese_translation": "Eu estava voltando para casa.",
+   "usage_note": "Past continuous."
+  },
+  {
+   "target_sentence": "Suddenly, I saw a dog.",
+   "portuguese_translation": "De repente, vi um cachorro.",
+   "usage_note": "Passado simples com suddenly."
+  },
+  {
+   "target_sentence": "Then, I went inside.",
+   "portuguese_translation": "Então, entrei.",
+   "usage_note": "Sequência com then."
+  }
+ ],
+ "common_pitfall_pt": "Usar presente para narrar fatos passados ou misturar tempos sem sentido.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o past continuous.",
+   "prompt": "I ___ walking home.",
+   "options": [
+    "was",
+    "were",
+    "am",
+    "is"
+   ],
+   "answer": "was",
+   "acceptable_answers": [],
+   "hint_pt": "Primeira pessoa com was.",
+   "explanation_pt": "I was walking."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o passado simples.",
+   "prompt": "Suddenly, I ___ a dog.",
+   "options": [],
+   "answer": "saw",
+   "acceptable_answers": [
+    "saw"
+   ],
+   "hint_pt": "Irregular see → saw.",
+   "explanation_pt": "I saw = vi."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o conector de sequência.",
+   "prompt": "___, I went inside.",
+   "options": [
+    "Then",
+    "Suddenly",
+    "Because",
+    "Although"
+   ],
+   "answer": "Then",
+   "acceptable_answers": [],
+   "hint_pt": "Sequência com then.",
+   "explanation_pt": "Then = então."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a história.",
+   "options": [
+    "walking",
+    "was",
+    "I",
+    "home"
+   ],
+   "answer": "I was walking home",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com I.",
+   "explanation_pt": "I was walking home."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Então, entrei.",
+   "options": [],
+   "answer": "Then, I went inside.",
+   "acceptable_answers": [
+    "Then, I went inside."
+   ],
+   "hint_pt": "Sequência com then.",
+   "explanation_pt": "Então."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "I was walking home.",
+   "acceptable_answers": [
+    "I was walking home."
+   ],
+   "hint_pt": "Comece com I was.",
+   "explanation_pt": "Ação em andamento no passado.",
+   "audio_text": "I was walking home."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o conector.",
+   "prompt": "___, I saw a dog.",
+   "options": [],
+   "answer": "Suddenly",
+   "acceptable_answers": [
+    "Suddenly",
+    "suddenly"
+   ],
+   "hint_pt": "Conector de surpresa.",
+   "explanation_pt": "Suddenly = de repente."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

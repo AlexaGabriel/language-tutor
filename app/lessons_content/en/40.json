@@ -1,0 +1,126 @@
+{
+ "title": "Mini Review: Nuance & Impact",
+ "explanation_pt": "Objetivo: integrar inversão, modalidade diplomática, apresentação e nuances num discurso final.\nRegra: combine cleft sentences, modais suaves, conectores avançados e estrutura de apresentação num discurso de impacto.\nErro comum: não variar o registro entre informal e formal conforme o contexto.",
+ "examples": [
+  {
+   "target_sentence": "It was the data that convinced us.",
+   "portuguese_translation": "Foram os dados que nos convenceram.",
+   "usage_note": "Cleft para ênfase."
+  },
+  {
+   "target_sentence": "Could you help me?",
+   "portuguese_translation": "Você poderia me ajudar?",
+   "usage_note": "Modal suave could."
+  },
+  {
+   "target_sentence": "in conclusion",
+   "portuguese_translation": "em conclusão",
+   "usage_note": "Encerramento formal."
+  }
+ ],
+ "common_pitfall_pt": "Não variar o registro entre informal e formal conforme o contexto.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o cleft de ênfase.",
+   "prompt": "___ the data that convinced us.",
+   "options": [
+    "It was",
+    "It is",
+    "It were",
+    "That was"
+   ],
+   "answer": "It was",
+   "acceptable_answers": [],
+   "hint_pt": "Cleft com It was.",
+   "explanation_pt": "It was the data."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o modal suave.",
+   "prompt": "___ you help me?",
+   "options": [],
+   "answer": "Could",
+   "acceptable_answers": [
+    "Could"
+   ],
+   "hint_pt": "Modal suave could.",
+   "explanation_pt": "Could you help me?"
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o encerramento formal.",
+   "prompt": "___",
+   "options": [
+    "In conclusion",
+    "In start",
+    "In middle",
+    "In end"
+   ],
+   "answer": "In conclusion",
+   "acceptable_answers": [],
+   "hint_pt": "Encerramento com in conclusion.",
+   "explanation_pt": "in conclusion."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o encerramento.",
+   "options": [
+    "conclusion",
+    "in"
+   ],
+   "answer": "in conclusion",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com in.",
+   "explanation_pt": "in conclusion."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "em conclusão",
+   "options": [],
+   "answer": "in conclusion",
+   "acceptable_answers": [
+    "in conclusion."
+   ],
+   "hint_pt": "Encerramento formal.",
+   "explanation_pt": "Conclusão."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "It was the data that convinced us.",
+   "acceptable_answers": [
+    "It was the data that convinced us."
+   ],
+   "hint_pt": "Comece com It was.",
+   "explanation_pt": "Cleft de ênfase.",
+   "audio_text": "It was the data that convinced us."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a estrutura.",
+   "prompt": "___",
+   "options": [],
+   "answer": "in conclusion",
+   "acceptable_answers": [
+    "In conclusion",
+    "in conclusion"
+   ],
+   "hint_pt": "Encerramento formal.",
+   "explanation_pt": "In conclusion."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

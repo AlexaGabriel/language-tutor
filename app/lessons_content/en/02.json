@@ -1,0 +1,124 @@
+{
+ "title": "First Conversations & Polite Chunks",
+ "explanation_pt": "Objetivo: usar cumprimentos, apresentações e fórmulas de cortesia em situações do dia a dia.\nRegra: chunks são blocos prontos. Use 'Hello/Hi', 'How are you?', 'Nice to meet you', 'Please', 'Thank you', 'Sorry', 'Excuse me'. Responda 'How are you?' com 'I'm fine, thanks' ou 'Great, thanks'.\nErro comum: traduzir literalmente 'como você está?' e responder com estado físico real. Pratique os blocos inteiros, não palavra por palavra.",
+ "examples": [
+  {
+   "target_sentence": "Nice to meet you.",
+   "portuguese_translation": "Prazer em conhecê-lo.",
+   "usage_note": "Após uma apresentação."
+  },
+  {
+   "target_sentence": "Could you help me, please?",
+   "portuguese_translation": "Você poderia me ajudar, por favor?",
+   "usage_note": "Pedido educado."
+  },
+  {
+   "target_sentence": "I'm fine, thanks. And you?",
+   "portuguese_translation": "Estou bem, obrigado. E você?",
+   "usage_note": "Resposta a 'How are you?'."
+  }
+ ],
+ "common_pitfall_pt": "Responder 'How are you?' com detalhes pessoais em vez de fórmulas curtas e educadas.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a saudação apropriada.",
+   "prompt": "You meet a friend. Say:",
+   "options": [
+    "Hi!",
+    "Goodbye!",
+    "Sorry.",
+    "Please."
+   ],
+   "answer": "Hi!",
+   "hint_pt": "Cumprimento informal.",
+   "explanation_pt": "Hi = oi (informal)."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o diálogo.",
+   "prompt": "A: How are you? B: I'm fine, ___.",
+   "answer": "thanks",
+   "acceptable_answers": [
+    "thanks",
+    "thank you"
+   ],
+   "hint_pt": "Resposta padrão.",
+   "explanation_pt": "I'm fine, thanks."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a fórmula de cortesia.",
+   "prompt": "You need to pass through a crowd. Say:",
+   "options": [
+    "Excuse me.",
+    "I'm sorry.",
+    "Thank you.",
+    "Please."
+   ],
+   "answer": "Excuse me.",
+   "hint_pt": "Para passar, use 'excuse me'.",
+   "explanation_pt": "Excuse me = com licença."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a apresentação.",
+   "options": [
+    "Nice",
+    "to",
+    "meet",
+    "you"
+   ],
+   "answer": "Nice to meet you",
+   "hint_pt": "Bloco pronto de apresentação.",
+   "explanation_pt": "Nice to meet you."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Muito obrigado.",
+   "answer": "Thank you very much.",
+   "acceptable_answers": [
+    "Thank you very much.",
+    "Thanks a lot."
+   ],
+   "hint_pt": "Use 'thank you'.",
+   "explanation_pt": "Thank you = obrigado."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "audio_text": "Could you help me, please?",
+   "answer": "Could you help me, please?",
+   "acceptable_answers": [
+    "Could you help me please?"
+   ],
+   "hint_pt": "Comece com 'Could you'.",
+   "explanation_pt": "Pedido educado."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a despedida.",
+   "prompt": "See you ___.",
+   "answer": "later",
+   "acceptable_answers": [
+    "later",
+    "tomorrow",
+    "soon"
+   ],
+   "hint_pt": "Despedida comum.",
+   "explanation_pt": "See you later = até logo."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

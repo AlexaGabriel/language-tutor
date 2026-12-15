@@ -368,14 +368,14 @@ export function renderLessonActivity() {
       <div id="lessonReorderBank" class="lesson-reorder-bank"></div>
       <div class="lesson-reorder-tools">
         <button type="button" class="btn btn-sm btn-ghost" data-action="lesson-reorder-clear" ${solved ? 'disabled' : ''}>Limpar</button>
-        <button type="button" class="btn btn-primary" data-action="lesson-check-reorder" ${solved ? 'disabled' : ''}>Conferir</button>
+        <button type="button" class="btn btn-primary" data-action="lesson-check-reorder" ${solved || state.lessonChecking ? 'disabled' : ''}>Conferir</button>
       </div>`;
     }
     else {
         const prefill = solved && feedback?.answer ? escapeHtml(feedback.answer) : '';
         answerArea = `<form id="lessonAnswerForm" class="lesson-answer-form" autocomplete="off">
       <input id="lessonAnswerInput" class="text-input" type="text" placeholder="${activity.kind === 'translate' ? 'Escreva no idioma alvo...' : 'Sua resposta...'}" value="${prefill}" ${solved ? 'disabled' : ''} />
-      <button type="submit" class="btn btn-primary" ${solved ? 'disabled' : ''}>Conferir</button>
+      <button type="submit" class="btn btn-primary" ${solved || state.lessonChecking ? 'disabled' : ''}>Conferir</button>
     </form>`;
     }
     host.innerHTML = `
@@ -387,6 +387,7 @@ export function renderLessonActivity() {
     </div>
     <h3 class="lesson-activity-instruction">${escapeHtml(activity.instruction_pt || '')}</h3>
     <p class="lesson-activity-prompt">${escapeHtml(activity.prompt || '')}</p>
+    ${state.lessonChecking ? `<span class="lesson-checking">Conferindo resposta…</span>` : ''}
     ${answerArea}
     ${hintOpen && activity.hint_pt ? `<p class="lesson-hint">Dica: ${escapeHtml(activity.hint_pt)}</p>` : ''}
     ${lessonFeedbackMarkup(feedback)}
@@ -570,9 +571,19 @@ export async function checkLessonAnswer(value) {
         }
         else {
             recordLessonMistake(index, answer, data.answer, data.explanation_pt);
-            toast('Quase! Veja o feedback e tente novamente.', 'info');
+            toast('Errado! A resposta correta será mostrada.', 'error');
         }
         applyLessonResult(data, wasCompleted);
+        if (!data.correct) {
+            setTimeout(() => {
+                const lesson = state.activeLesson;
+                const total = lesson?.module?.total_activities ?? (state.lessonBoard?.activities || []).length;
+                const idx = lessonCurrentIndex();
+                if (idx + 1 < total) {
+                    advanceLesson();
+                }
+            }, 1500);
+        }
     }
     catch (error) {
         toast(`Não foi possível conferir: ${error.message}`, 'error');

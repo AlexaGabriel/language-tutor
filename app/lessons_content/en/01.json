@@ -1,0 +1,123 @@
+{
+ "title": "Verb to Be & Subject Pronouns",
+ "explanation_pt": "Objetivo: dominar am/is/are, pronomes pessoais e frases afirmativas, negativas e interrogativas básicas.\nRegra: em inglês não se usa verbo 'ser/estar' separado; o verbo to be já é a cópia. Use I am, you/we/they are, he/she/it is. Para negar, acrescente not (I am not, you aren't). Para perguntar, inverta sujeito e verbo (Are you...? Is she...?).\nErro comum de brasileiro: dizer 'I am' e depois repetir 'am' (ex.: 'I am am happy') ou traduzir 'eu sou' como 'I be'. Pratique trocando apenas o sujeito ou o complemento por vez.",
+ "examples": [
+  {
+   "target_sentence": "I am a student.",
+   "portuguese_translation": "Eu sou estudante.",
+   "usage_note": "Afirmativa com I am e profissão."
+  },
+  {
+   "target_sentence": "She is not tired.",
+   "portuguese_translation": "Ela não está cansada.",
+   "usage_note": "Negativa com is not (isn't)."
+  },
+  {
+   "target_sentence": "Are they ready?",
+   "portuguese_translation": "Eles estão prontos?",
+   "usage_note": "Pergunta com inversão (are + sujeito)."
+  }
+ ],
+ "common_pitfall_pt": "Traduzir 'eu sou/estou' como 'I be' ou repetir o verbo to be duas vezes na frase.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a opção correta.",
+   "prompt": "___ from Brazil.",
+   "options": [
+    "I am",
+    "I is",
+    "I are",
+    "I be"
+   ],
+   "answer": "I am",
+   "hint_pt": "Com 'I' use 'am'.",
+   "explanation_pt": "Pronome 'I' combina com 'am'."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a frase.",
+   "prompt": "She ___ a teacher.",
+   "answer": "is",
+   "acceptable_answers": [
+    "is"
+   ],
+   "hint_pt": "Terceira pessoa singular usa 'is'.",
+   "explanation_pt": "He/she/it + is."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a resposta negativa correta.",
+   "prompt": "They are happy. (negativa)",
+   "options": [
+    "They aren't happy.",
+    "They don't happy.",
+    "They not are happy.",
+    "They aren't happys."
+   ],
+   "answer": "They aren't happy.",
+   "hint_pt": "Negue com 'not' após o verbo.",
+   "explanation_pt": "They are → they aren't (are not)."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras para formar a pergunta.",
+   "prompt": "Forme a pergunta.",
+   "options": [
+    "Are",
+    "you",
+    "ready",
+    "?"
+   ],
+   "answer": "Are you ready?",
+   "hint_pt": "Inverta verbo e sujeito.",
+   "explanation_pt": "Pergunta: Are + you + ready?"
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Nós somos amigos.",
+   "answer": "We are friends.",
+   "acceptable_answers": [
+    "We are friends.",
+    "We're friends."
+   ],
+   "hint_pt": "Use 'we' + 'are'.",
+   "explanation_pt": "We are = nós somos/estamos."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "audio_text": "He is my friend.",
+   "answer": "He is my friend.",
+   "acceptable_answers": [
+    "He is my friend.",
+    "He's my friend."
+   ],
+   "hint_pt": "Comece com 'He is'.",
+   "explanation_pt": "He is = ele é/está."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta.",
+   "prompt": "___ she your sister?",
+   "answer": "Is",
+   "acceptable_answers": [
+    "Is",
+    "is"
+   ],
+   "hint_pt": "Pergunta com 'she' usa 'Is'.",
+   "explanation_pt": "Inversão: Is + she?"
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

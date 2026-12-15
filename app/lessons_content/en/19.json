@@ -1,0 +1,130 @@
+{
+ "title": "Conditionals & Linking Words",
+ "explanation_pt": "Objetivo: usar condicionais e palavras de ligação.\nRegra: zero conditional (If + present, present) para fatos; first conditional (If + present, will + base) para futuro provável. Linking: therefore, however, moreover, although.\nErro comum: usar will após if (ex.: 'If I will go') em vez do presente simples.",
+ "examples": [
+  {
+   "target_sentence": "If it rains, we stay home.",
+   "portuguese_translation": "Se chover, ficamos em casa.",
+   "usage_note": "Zero conditional."
+  },
+  {
+   "target_sentence": "If you study, you will pass.",
+   "portuguese_translation": "Se você estudar, você passará.",
+   "usage_note": "First conditional."
+  },
+  {
+   "target_sentence": "Although it rained, we went out.",
+   "portuguese_translation": "Embora chovesse, saímos.",
+   "usage_note": "Contraste com although."
+  }
+ ],
+ "common_pitfall_pt": "Usar will após if (If I will go) em vez do presente simples.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o zero conditional.",
+   "prompt": "If you heat water, it ___.",
+   "options": [
+    "boils",
+    "will boil",
+    "boiled",
+    "boil"
+   ],
+   "answer": "boils",
+   "acceptable_answers": [],
+   "hint_pt": "Fato com presente simples.",
+   "explanation_pt": "it boils = ferve."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o first conditional.",
+   "prompt": "If you study, you ___ pass.",
+   "options": [],
+   "answer": "will",
+   "acceptable_answers": [
+    "will"
+   ],
+   "hint_pt": "Use will para o futuro.",
+   "explanation_pt": "you will pass."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o linking de contraste.",
+   "prompt": "___ it was late, we stayed.",
+   "options": [
+    "Although",
+    "Because",
+    "So",
+    "And"
+   ],
+   "answer": "Although",
+   "acceptable_answers": [],
+   "hint_pt": "Contraste com although.",
+   "explanation_pt": "Although = embora."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme o condicional.",
+   "options": [
+    "study",
+    "you",
+    "If",
+    "will",
+    "pass",
+    ","
+   ],
+   "answer": "If you study, you will pass",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com If.",
+   "explanation_pt": "If you study, you will pass."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Se chove, não saímos de casa.",
+   "options": [],
+   "answer": "If it rains, we stay home.",
+   "acceptable_answers": [
+    "If it rains, we stay home."
+   ],
+   "hint_pt": "Zero conditional.",
+   "explanation_pt": "Se chover."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Although it rained, we went out.",
+   "acceptable_answers": [
+    "Although it rained, we went out."
+   ],
+   "hint_pt": "Comece com Although.",
+   "explanation_pt": "Contraste com although.",
+   "audio_text": "Although it rained, we went out."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o linking.",
+   "prompt": "___ it rained, we stayed.",
+   "options": [],
+   "answer": "Although",
+   "acceptable_answers": [
+    "Although",
+    "although"
+   ],
+   "hint_pt": "Contraste com although.",
+   "explanation_pt": "Although it rained."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

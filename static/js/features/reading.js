@@ -281,9 +281,11 @@ export async function saveSelection() {
             loadFlashcards();
     }
     catch (error) {
+        toast(`Não foi possível salvar o card: ${error.message}`, 'error');
+    }
+    finally {
         if (button)
             button.disabled = false;
-        toast(`Não foi possível salvar o card: ${error.message}`, 'error');
     }
 }
 export function closeSelectionPopover() {

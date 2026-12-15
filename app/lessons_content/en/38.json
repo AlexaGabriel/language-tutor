@@ -1,0 +1,129 @@
+{
+ "title": "Advanced Modality & Diplomacy",
+ "explanation_pt": "Objetivo: usar modalidade avançada e diplomacia.\nRegra: modais: 'could', 'might', 'would' para suavizar pedidos. Diplomacia: 'I was wondering if', 'perhaps', 'it would be great if'.\nErro comum: usar imperativo direto (ex.: 'Give me') em vez de modal suave (Could you...).",
+ "examples": [
+  {
+   "target_sentence": "Could you help me?",
+   "portuguese_translation": "Você poderia me ajudar?",
+   "usage_note": "Modal suave could."
+  },
+  {
+   "target_sentence": "I was wondering if...",
+   "portuguese_translation": "Estava me perguntando se...",
+   "usage_note": "Diplomacia com wondering."
+  },
+  {
+   "target_sentence": "it would be great if",
+   "portuguese_translation": "seria ótimo se",
+   "usage_note": "Diplomacia condicional."
+  }
+ ],
+ "common_pitfall_pt": "Usar imperativo direto em vez de modal suave para pedir.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o modal suave.",
+   "prompt": "___ you help me?",
+   "options": [
+    "Could",
+    "Can",
+    "Will",
+    "Must"
+   ],
+   "answer": "Could",
+   "acceptable_answers": [],
+   "hint_pt": "Modal suave could.",
+   "explanation_pt": "Could you help me?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete a diplomacia.",
+   "prompt": "___ wondering if",
+   "options": [],
+   "answer": "I was",
+   "acceptable_answers": [
+    "I was"
+   ],
+   "hint_pt": "Diplomacia com I was wondering.",
+   "explanation_pt": "I was wondering if."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a condição diplomática.",
+   "prompt": "___ be great if",
+   "options": [
+    "It would",
+    "It is",
+    "It was",
+    "It will"
+   ],
+   "answer": "It would",
+   "acceptable_answers": [],
+   "hint_pt": "Diplomacia com it would be great.",
+   "explanation_pt": "it would be great if."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a diplomacia condicional.",
+   "options": [
+    "great",
+    "be",
+    "would",
+    "it",
+    "if"
+   ],
+   "answer": "It would be great if",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com It would.",
+   "explanation_pt": "It would be great if."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "seria ótimo se",
+   "options": [],
+   "answer": "it would be great if",
+   "acceptable_answers": [
+    "it would be great if."
+   ],
+   "hint_pt": "Diplomacia condicional.",
+   "explanation_pt": "Seria ótimo se."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "Could you help me?",
+   "acceptable_answers": [
+    "Could you help me?"
+   ],
+   "hint_pt": "Comece com Could.",
+   "explanation_pt": "Pedido diplomático.",
+   "audio_text": "Could you help me?"
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a diplomacia.",
+   "prompt": "___ wondering if",
+   "options": [],
+   "answer": "I was",
+   "acceptable_answers": [
+    "I was",
+    "i was"
+   ],
+   "hint_pt": "Diplomacia com I was wondering.",
+   "explanation_pt": "I was wondering if."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

@@ -1,0 +1,130 @@
+{
+ "title": "Directions Around Town",
+ "explanation_pt": "Objetivo: pedir e dar direções na cidade.\nRegra: use 'Where is...?' para perguntar localização. Respostas usam 'It's...', 'on the corner', 'next to', 'across from', 'turn left/right', 'go straight'.\nErro comum: responder só com o nome do lugar em vez de uma direção completa com preposições de lugar.",
+ "examples": [
+  {
+   "target_sentence": "The bank is next to the park.",
+   "portuguese_translation": "O banco fica ao lado do parque.",
+   "usage_note": "Preposição de lugar next to."
+  },
+  {
+   "target_sentence": "Where is the supermarket?",
+   "portuguese_translation": "Onde fica o supermercado?",
+   "usage_note": "Pergunta de localização."
+  },
+  {
+   "target_sentence": "Turn left at the corner.",
+   "portuguese_translation": "Vire à esquerda na esquina.",
+   "usage_note": "Direção com turn left."
+  }
+ ],
+ "common_pitfall_pt": "Responder apenas com o nome do lugar, sem preposição de lugar ou direção.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a pergunta de localização.",
+   "prompt": "___ is the post office?",
+   "options": [
+    "Where",
+    "What",
+    "When",
+    "Who"
+   ],
+   "answer": "Where",
+   "acceptable_answers": [],
+   "hint_pt": "Use Where para lugar.",
+   "explanation_pt": "Where is = onde fica."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete com a preposição.",
+   "prompt": "It's ___ the corner.",
+   "options": [],
+   "answer": "on",
+   "acceptable_answers": [
+    "on"
+   ],
+   "hint_pt": "Na esquina usa on.",
+   "explanation_pt": "on the corner = na esquina."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a direção.",
+   "prompt": "___ straight.",
+   "options": [
+    "Go",
+    "Come",
+    "Walk to",
+    "Turn"
+   ],
+   "answer": "Go",
+   "acceptable_answers": [],
+   "hint_pt": "Siga em frente com go straight.",
+   "explanation_pt": "Go straight = siga em frente."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a direção.",
+   "options": [
+    "left",
+    "Turn",
+    "at",
+    "the",
+    "corner"
+   ],
+   "answer": "Turn left at the corner",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com Turn.",
+   "explanation_pt": "Turn left at the corner."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Onde fica a farmácia?",
+   "options": [],
+   "answer": "Where is the pharmacy?",
+   "acceptable_answers": [
+    "Where is the pharmacy?",
+    "Where's the pharmacy?"
+   ],
+   "hint_pt": "Use Where is.",
+   "explanation_pt": "Onde fica."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "It's across from the school.",
+   "acceptable_answers": [
+    "It's across from the school."
+   ],
+   "hint_pt": "Comece com It's.",
+   "explanation_pt": "It's across from = fica em frente a.",
+   "audio_text": "It's across from the school."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta.",
+   "prompt": "___ is the train station?",
+   "options": [],
+   "answer": "Where",
+   "acceptable_answers": [
+    "Where",
+    "where"
+   ],
+   "hint_pt": "Pergunta de localização.",
+   "explanation_pt": "Where is = onde fica."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

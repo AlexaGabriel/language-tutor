@@ -1,0 +1,131 @@
+{
+ "title": "Passive Voice & Reported Speech",
+ "explanation_pt": "Objetivo: usar voz passiva e discurso indireto.\nRegra: voz passiva = be + particípio (The report was written). Discurso indireto: backshift (she said she was...). Use para relatar fatos de forma objetiva.\nErro comum de brasileiro: esquecer o particípio na passiva ou não fazer backshift no indireto.",
+ "examples": [
+  {
+   "target_sentence": "The report was written by the team.",
+   "portuguese_translation": "O relatório foi escrito pela equipe.",
+   "usage_note": "Voz passiva."
+  },
+  {
+   "target_sentence": "She said she was tired.",
+   "portuguese_translation": "Ela disse que estava cansada.",
+   "usage_note": "Discurso indireto com backshift."
+  },
+  {
+   "target_sentence": "It was decided yesterday.",
+   "portuguese_translation": "Foi decidido ontem.",
+   "usage_note": "Passiva com tempo passado."
+  }
+ ],
+ "common_pitfall_pt": "Esquecer o particípio na voz passiva ou não fazer backshift no discurso indireto.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a voz passiva.",
+   "prompt": "The letter ___ yesterday.",
+   "options": [
+    "was sent",
+    "sent",
+    "sends",
+    "send"
+   ],
+   "answer": "was sent",
+   "acceptable_answers": [],
+   "hint_pt": "Passiva com was + particípio.",
+   "explanation_pt": "was sent = foi enviado."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete o particípio.",
+   "prompt": "The report ___ by the team.",
+   "options": [],
+   "answer": "written",
+   "acceptable_answers": [
+    "written"
+   ],
+   "hint_pt": "Particípio de write.",
+   "explanation_pt": "written = escrito."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha o indireto.",
+   "prompt": "She said she ___.",
+   "options": [
+    "was",
+    "is",
+    "am",
+    "are"
+   ],
+   "answer": "was",
+   "acceptable_answers": [],
+   "hint_pt": "Backshift com was.",
+   "explanation_pt": "she said she was."
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a passiva.",
+   "options": [
+    "by",
+    "team",
+    "the",
+    "written",
+    "was",
+    "report",
+    "The"
+   ],
+   "answer": "The report was written by the team",
+   "acceptable_answers": [],
+   "hint_pt": "Comece com The report.",
+   "explanation_pt": "The report was written by the team."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "Foi decidido ontem.",
+   "options": [],
+   "answer": "It was decided yesterday.",
+   "acceptable_answers": [
+    "It was decided yesterday."
+   ],
+   "hint_pt": "Passiva com it was.",
+   "explanation_pt": "Foi decidido."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "The report was written by the team.",
+   "acceptable_answers": [
+    "The report was written by the team."
+   ],
+   "hint_pt": "Comece com The report.",
+   "explanation_pt": "Passiva de relatório.",
+   "audio_text": "The report was written by the team."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete o particípio.",
+   "prompt": "The decision ___ made.",
+   "options": [],
+   "answer": "was",
+   "acceptable_answers": [
+    "was",
+    "Was"
+   ],
+   "hint_pt": "Passiva com was + particípio.",
+   "explanation_pt": "was made = foi decidido."
+  }
+ ],
+ "consolidation_prompt": "Write two sentences of your own using today's pattern.",
+ "source": "authored-v1"
+}

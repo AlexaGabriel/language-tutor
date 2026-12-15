@@ -1,0 +1,131 @@
+{
+ "title": "Números, Horas y Precios",
+ "explanation_pt": "Objetivo: usar números, decir la hora y falar de preços.\nRegra: números cardinais y ordinais. La hora: 'Son las...' / 'Es la...'. Precios: '¿Cuánto cuesta?'.\nErro comum: esquecer o 'Son las' ou confundir 'o'clock'.",
+ "examples": [
+  {
+   "target_sentence": "Son las cinco.",
+   "portuguese_translation": "São cinco horas.",
+   "usage_note": "Hora em ponto."
+  },
+  {
+   "target_sentence": "El boleto cuesta diez dólares.",
+   "portuguese_translation": "O ingresso custa dez dólares.",
+   "usage_note": "Preço con 'cuesta'."
+  },
+  {
+   "target_sentence": "Nos vemos a las ocho y media.",
+   "portuguese_translation": "Nos encontramos às oito e meia.",
+   "usage_note": "Minutos con 'y media'."
+  }
+ ],
+ "common_pitfall_pt": "Esquecer 'Son las' ao dizer a hora.",
+ "activities": [
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a forma correta da hora.",
+   "prompt": "___ las cinco.",
+   "options": [
+    "Son",
+    "Es",
+    "Son las",
+    "Es las"
+   ],
+   "answer": "Son las",
+   "acceptable_answers": [],
+   "hint_pt": "Use 'Son las' para a hora.",
+   "explanation_pt": "Son las = são."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "practice",
+   "instruction_pt": "Complete com o número.",
+   "prompt": "El precio es ___ dólares.",
+   "options": [],
+   "answer": "veinte",
+   "acceptable_answers": [
+    "veinte",
+    "20"
+   ],
+   "hint_pt": "Número por extenso.",
+   "explanation_pt": "veinte = 20."
+  },
+  {
+   "kind": "multiple_choice",
+   "phase": "practice",
+   "instruction_pt": "Escolha a pergunta de preço.",
+   "prompt": "___ cuesta?",
+   "options": [
+    "¿Cuánto",
+    "¿Qué hora",
+    "¿Dónde",
+    "¿Quién"
+   ],
+   "answer": "¿Cuánto",
+   "acceptable_answers": [],
+   "hint_pt": "Preço usa '¿Cuánto'.",
+   "explanation_pt": "¿Cuánto cuesta? = Quanto custa?"
+  },
+  {
+   "kind": "reorder",
+   "phase": "application",
+   "instruction_pt": "Ordene as palavras.",
+   "prompt": "Forme a frase da hora.",
+   "options": [
+    "media",
+    "ocho",
+    "Son",
+    "las",
+    "y"
+   ],
+   "answer": "Son las ocho y media",
+   "acceptable_answers": [],
+   "hint_pt": "Comece con 'Son las'.",
+   "explanation_pt": "Son las ocho y media."
+  },
+  {
+   "kind": "translate",
+   "phase": "application",
+   "instruction_pt": "Traduza para o inglês.",
+   "prompt": "São três horas e quarto.",
+   "options": [],
+   "answer": "Son las tres y cuarto.",
+   "acceptable_answers": [
+    "Son las tres y cuarto.",
+    "Son las tres quince."
+   ],
+   "hint_pt": "Use 'y cuarto'.",
+   "explanation_pt": "Y cuarto = e quarto."
+  },
+  {
+   "kind": "listen",
+   "phase": "application",
+   "instruction_pt": "Ouça e escreva a frase.",
+   "prompt": "Listen and type.",
+   "options": [],
+   "answer": "El boleto cuesta quince dólares.",
+   "acceptable_answers": [
+    "El boleto cuesta 15 dólares."
+   ],
+   "hint_pt": "Comece con 'El boleto cuesta'.",
+   "explanation_pt": "El boleto cuesta = o ingresso custa.",
+   "audio_text": "El boleto cuesta quince dólares."
+  },
+  {
+   "kind": "fill_blank",
+   "phase": "review",
+   "instruction_pt": "Complete a pergunta de horário.",
+   "prompt": "___ hora es?",
+   "options": [],
+   "answer": "¿Qué",
+   "acceptable_answers": [
+    "¿Qué",
+    "Qué"
+   ],
+   "hint_pt": "Pergunta de hora começa com '¿Qué'.",
+   "explanation_pt": "¿Qué hora es?"
+  }
+ ],
+ "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+ "source": "authored-v1"
+}

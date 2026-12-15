@@ -310,3 +310,18 @@
   padding-top: 12px;
   border-top: 2px dashed var(--ink);
 }
+
+.lesson-checking {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: lessonPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes lessonPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
