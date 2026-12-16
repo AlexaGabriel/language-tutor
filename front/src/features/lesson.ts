@@ -408,6 +408,7 @@ export function renderLessonActivity() {
   const activity = activities[index] || {};
   const result = lessonResultMap(progress)[index];
   const solved = Boolean(result && ['correct', 'revealed'].includes(result.status));
+  const answered = Boolean(result);
   const feedback = state.lessonFeedback[index];
   const hintOpen = state.lessonHints.has(index);
   const kind = LESSON_KIND_LABELS[activity.kind] || activity.kind || 'Atividade';
@@ -432,7 +433,7 @@ export function renderLessonActivity() {
         }>Limpar</button>
         <button type="button" class="btn btn-primary" data-action="lesson-check-reorder" ${
           solved || state.lessonChecking ? 'disabled' : ''
-        }>Conferir</button>
+        }>${state.lessonChecking ? '<span class="btn-spinner" aria-hidden="true"></span> Conferindo…' : 'Conferir'}</button>
       </div>`;
   } else {
     const prefill = solved && feedback?.answer ? escapeHtml(feedback.answer) : '';
@@ -440,7 +441,9 @@ export function renderLessonActivity() {
       <input id="lessonAnswerInput" class="text-input" type="text" placeholder="${
         activity.kind === 'translate' ? 'Escreva no idioma alvo...' : 'Sua resposta...'
       }" value="${prefill}" ${solved ? 'disabled' : ''} />
-      <button type="submit" class="btn btn-primary" ${solved || state.lessonChecking ? 'disabled' : ''}>Conferir</button>
+      <button type="submit" class="btn btn-primary" ${solved || state.lessonChecking ? 'disabled' : ''}>${
+        state.lessonChecking ? '<span class="btn-spinner" aria-hidden="true"></span> Conferindo…' : 'Conferir'
+      }</button>
     </form>`;
   }
 
@@ -466,7 +469,7 @@ export function renderLessonActivity() {
           : ''
       }
       ${
-        solved
+        answered
           ? `<button type="button" class="btn btn-primary" data-action="lesson-advance" data-index="${index}">${
               index + 1 >= total ? 'Ver resultado' : 'Próxima atividade'
             }</button>`
@@ -633,7 +636,6 @@ export function recordLessonMistake(index, userAnswer, correctAnswer, explanatio
 export async function checkLessonAnswer(value) {
   const lesson = state.activeLesson;
   if (!lesson || state.lessonChecking) return;
-  state.lessonChecking = true;
   const index = lessonCurrentIndex();
   const answer = String(value ?? '').trim();
   if (!answer) {
@@ -641,7 +643,8 @@ export async function checkLessonAnswer(value) {
     return;
   }
   const wasCompleted = lesson.module?.status === 'completed';
-
+  state.lessonChecking = true;
+  renderLessonActivity();
   try {
     const data = await api(`/api/lessons/${lesson.module.id}/check`, {
       method: 'POST',

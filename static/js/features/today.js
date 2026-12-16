@@ -110,20 +110,25 @@ export function renderToday(data) {
         <span class="today-stat-label">cards vencidos</span>
       </div>
     </div>
+
     ${goalDone
         ? `<div class="today-goal-met">✅ Objetivo diário cumprido! Volte amanhã para novos objetivos.</div>`
         : ''}
+
     <h3 class="today-section-title">Plano de hoje</h3>
     <div class="today-plan">
-      ${plan.map((item) => planItemMarkup(item, completed)).join('') || '<div class="empty-state empty-wide"><strong>Nada por aqui</strong><span>Gere um texto na aba Tradução para começar.</span></div>'}
+      ${plan.map((item) => planItemMarkup(item, completed)).join('') ||
+        '<div class="empty-state empty-wide"><strong>Nada por aqui</strong><span>Gere um texto na aba Tradução para começar.</span></div>'}
     </div>
     ${allDone ? `<div class="today-goal-met">🎉 Você completou todo o plano de hoje!</div>` : ''}
     ${weaknesses.length ? `<h3 class="today-section-title">Focos recentes</h3><div class="today-weaknesses">${weaknesses.map((topic) => `<span class="pill">${escapeHtml(topic)}</span>`).join('')}</div>` : ''}`;
+    // CTA buttons (open feature)
     host.querySelectorAll('[data-today-action]').forEach((button) => {
         button.addEventListener('click', () => {
             void runTodayAction(button);
         });
     });
+    // Checkboxes (mark item done)
     host.querySelectorAll('[data-today-checkbox]').forEach((checkbox) => {
         checkbox.addEventListener('change', (event) => {
             const target = event.target;
