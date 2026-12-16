@@ -61,6 +61,10 @@ export function cardIsDue(card) {
   return Number.isNaN(due.getTime()) || due.getTime() <= Date.now();
 }
 
+export function cardIsConsolidated(card) {
+  return (card.mastered_count || 0) >= 3 || (card.interval_days || 0) >= 30;
+}
+
 export async function loadFlashcards() {
   const grid = $<HTMLDivElement>('flashcardsGrid');
   const counter = $<HTMLSpanElement>('cardsCount');
@@ -212,6 +216,7 @@ export function startStudy() {
 
   const mode = $<HTMLSelectElement>('studyMode').value || 'term';
   const ordered = [...cards]
+    .filter((card) => !cardIsConsolidated(card))
     .map((card) => ({
       card,
       due: cardIsDue(card) ? 0 : 1,
@@ -221,6 +226,11 @@ export function startStudy() {
     .sort((a, b) => a.due - b.due || a.mastery - b.mastery || b.lapses - a.lapses)
     .slice(0, 20)
     .map((item) => item.card);
+
+  if (!ordered.length) {
+    toast('Não há cards para revisar hoje. Tudo em dia!', 'success');
+    return;
+  }
 
   state.study = {
     active: true,

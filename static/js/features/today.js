@@ -7,6 +7,29 @@ import { state } from '../core/state.js';
 import { loadFlashcards, startStudy } from './flashcards.js';
 import { loadCurriculum, openLesson } from './lesson.js';
 import { showTab } from '../main.js';
+const COMPLETED_KEY = (lang, date) => `today|${lang}|${date}`;
+function getCompletedToday(lang, date) {
+    try {
+        const raw = localStorage.getItem(COMPLETED_KEY(lang, date));
+        if (!raw)
+            return new Set();
+        return new Set(JSON.parse(raw));
+    }
+    catch {
+        return new Set();
+    }
+}
+function saveCompletedToday(lang, date, completed) {
+    try {
+        localStorage.setItem(COMPLETED_KEY(lang, date), JSON.stringify([...completed]));
+    }
+    catch {
+        // ignore quota/private-mode errors
+    }
+}
+function itemKey(item) {
+    return `${item.type}|${item.module_id ?? ''}`;
+}
 export async function loadToday() {
     const host = document.getElementById('todayResult');
     if (!host)
@@ -28,16 +51,21 @@ function renderTodayError(host, error) {
     </div>`;
     toast('Falha ao carregar o Hoje.', 'error');
 }
-function planItemMarkup(item) {
+function planItemMarkup(item, completed) {
     const moduleId = item.module_id ? ` data-module-id="${Number(item.module_id)}"` : '';
+    const key = itemKey(item);
+    const done = completed.has(key);
+    const doneCls = done ? 'is-done' : '';
+    const checked = done ? 'checked' : '';
     return `
-    <div class="today-plan-item">
+    <div class="today-plan-item ${doneCls}">
+      <input type="checkbox" class="today-checkbox" data-today-checkbox="${escapeHtml(key)}" ${checked} />
       <div>
-        <strong>${escapeHtml(item.title || '')}</strong>
-        <span>${escapeHtml(item.detail || '')}</span>
+        <strong class="${doneCls ? 'is-done' : ''}">${escapeHtml(item.title || '')}</strong>
+        <span class="${doneCls ? 'is-done' : ''}">${escapeHtml(item.detail || '')}</span>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" data-today-action="${escapeHtml(item.type || '')}"${moduleId}>
-        ${escapeHtml(item.cta || 'Abrir')}
+      <button type="button" class="btn btn-ghost btn-sm" data-today-action="${escapeHtml(item.type || '')}"${moduleId} ${done ? 'disabled' : ''}>
+        ${done ? 'Feito' : (escapeHtml(item.cta || 'Abrir'))}
       </button>
     </div>`;
 }
@@ -54,11 +82,14 @@ export function renderToday(data) {
     }
     const today = data.today || {};
     const goal = Number(data.daily_goal || 5);
-    const done = Number(today.events || 0);
-    const pct = goal > 0 ? Math.min(100, Math.round((done / goal) * 100)) : 0;
-    const streak = Number(data.streak_days || 0);
     const plan = Array.isArray(data.plan) ? data.plan : [];
     const weaknesses = Array.isArray(data.weaknesses) ? data.weaknesses : [];
+    const completed = getCompletedToday(state.lang, data.date);
+    const done = completed.size;
+    const pct = goal > 0 ? Math.min(100, Math.round((done / goal) * 100)) : 0;
+    const streak = Number(data.streak_days || 0);
+    const goalDone = done >= goal && goal > 0;
+    const allDone = plan.length > 0 && done >= plan.length;
     host.innerHTML = `
     <div class="today-stats">
       <div class="today-stat">
@@ -79,14 +110,31 @@ export function renderToday(data) {
         <span class="today-stat-label">cards vencidos</span>
       </div>
     </div>
+    ${goalDone
+        ? `<div class="today-goal-met">✅ Objetivo diário cumprido! Volte amanhã para novos objetivos.</div>`
+        : ''}
     <h3 class="today-section-title">Plano de hoje</h3>
     <div class="today-plan">
-      ${plan.map(planItemMarkup).join('') || '<div class="empty-state empty-wide"><strong>Nada por aqui</strong><span>Gere um texto na aba Tradução para começar.</span></div>'}
+      ${plan.map((item) => planItemMarkup(item, completed)).join('') || '<div class="empty-state empty-wide"><strong>Nada por aqui</strong><span>Gere um texto na aba Tradução para começar.</span></div>'}
     </div>
+    ${allDone ? `<div class="today-goal-met">🎉 Você completou todo o plano de hoje!</div>` : ''}
     ${weaknesses.length ? `<h3 class="today-section-title">Focos recentes</h3><div class="today-weaknesses">${weaknesses.map((topic) => `<span class="pill">${escapeHtml(topic)}</span>`).join('')}</div>` : ''}`;
     host.querySelectorAll('[data-today-action]').forEach((button) => {
         button.addEventListener('click', () => {
             void runTodayAction(button);
+        });
+    });
+    host.querySelectorAll('[data-today-checkbox]').forEach((checkbox) => {
+        checkbox.addEventListener('change', (event) => {
+            const target = event.target;
+            const key = target.dataset.todayCheckbox || '';
+            const next = new Set(completed);
+            if (target.checked)
+                next.add(key);
+            else
+                next.delete(key);
+            saveCompletedToday(state.lang, data.date, next);
+            void loadToday();
         });
     });
 }
