@@ -112,11 +112,12 @@ responsive layout. The `docs/screenshots/chat.svg` mockup is still available as 
 - NVIDIA GPU with CUDA 12 (optional; CPU works, but is slower)
 - About 3 GB free for the model + ~500 MB for the Whisper `small` model
 - A modern browser with microphone permission (Chrome or Edge recommended)
+- Node.js 18+ (optional; only needed to rebuild the front-end from `front/src`)
 
 ### 1. Clone and create the environment
 
 ```powershell
-git clone <your-repository-url>
+git clone https://github.com/AlexaGabriel/language-tutor.git
 cd language-tutor
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -130,9 +131,23 @@ On Linux/macOS:
 source venv/bin/activate
 ```
 
-### 2. Prepare the local model
+### 2. Local model and voices (setup script)
 
-Place `Qwen3.5-4B.Q4_K_M.gguf` at the project root. The `Modelfile` points to it:
+With the virtual environment active, the quickest path is to run the setup script:
+
+```powershell
+.\venv\Scripts\python.exe scripts\setup.py --download-model
+```
+
+It downloads the Q4_K_M GGUF (~2.7 GB) from
+[`unsloth/Qwen3.5-4B-GGUF`](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF), creates the
+`meu-tutor` model in Ollama and downloads the Piper voices. Without `--download-model`, the script
+only validates what is already installed and reports what is missing.
+
+#### Manual steps (optional)
+
+Download `Qwen3.5-4B-Q4_K_M.gguf` from [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF)
+and save it at the project root as `Qwen3.5-4B.Q4_K_M.gguf` (the name used by `Modelfile`):
 
 ```text
 FROM ./Qwen3.5-4B.Q4_K_M.gguf
@@ -145,12 +160,14 @@ ollama create meu-tutor -f Modelfile
 ollama list
 ```
 
-> The GGUF file is not versioned because of its size. If your file has a different name,
-> update the `FROM` line in `Modelfile` before creating the model.
+> The GGUF file is not versioned because of its size. If your file has a different name, update the
+> `FROM` line in `Modelfile` before creating the model. You can also use another model already
+> installed in Ollama: `ollama pull qwen2.5:3b` and start the app with `OLLAMA_MODEL=qwen2.5:3b`.
 
-### 3. Download the Piper voices
+### 3. Piper voices (optional)
 
-With the virtual environment active:
+The setup script in step 2 already downloads the voices. To download them manually, with the
+virtual environment active:
 
 ```powershell
 .\venv\Scripts\python.exe -m piper.download_voices en_US-lessac-medium es_ES-davefx-medium --download-dir voices
@@ -161,7 +178,8 @@ Or download manually from [rhasspy/piper-voices](https://huggingface.co/rhasspy/
 - `voices/en_US-lessac-medium.onnx` and `voices/en_US-lessac-medium.onnx.json`
 - `voices/es_ES-davefx-medium.onnx` and `voices/es_ES-davefx-medium.onnx.json`
 
-These are the exact filenames expected by the app.
+These are the exact filenames expected by the app. Without the voices the app keeps working in
+text mode (tutor audio is unavailable).
 
 ### 4. Start the server
 
@@ -175,10 +193,26 @@ Or manually:
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
 ```
 
-Open [http://127.0.0.1:8010](http://127.0.0.1:8010).
+Open [http://127.0.0.1:8010](http://127.0.0.1:8010). To check whether Ollama, the model and the
+voices are ready, open [http://127.0.0.1:8010/api/health](http://127.0.0.1:8010/api/health).
 
-> On the first run, faster-whisper downloads the `small` model automatically.
+> On first use of the microphone, faster-whisper downloads the `small` model automatically.
 > This may take a few minutes depending on your connection.
+
+### Environment variables
+
+Set these in your shell before starting the server (the app does not load `.env` automatically):
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `STUDY_DB_PATH` | `study_logs.db` | Path to the local SQLite database. |
+| `OLLAMA_MODEL` | `meu-tutor` | Ollama model name. |
+| `OLLAMA_HOST` | empty (local) | Ollama server URL, e.g. `http://127.0.0.1:11434`. |
+| `OLLAMA_TIMEOUT_S` | `300` | Ollama request timeout (seconds). |
+| `WHISPER_MODEL` | `small` | faster-whisper model for transcription. |
+| `VOICES_DIR` | `voices` | Piper voices directory. |
+| `DICTIONARY_DB` | `data/dictionary.db` | Offline dictionary database. |
+| `PORT` | `8010` | Port used by `run.ps1`/`run.bat`. |
 
 ### GPU or CPU?
 
@@ -210,6 +244,11 @@ language-tutor/
 │  ├─ curriculum_seed.json # 40 base modules per language (A1–C1)
 │  ├─ videos_seed.json   # curated channel/video catalog by level and theme
 │  └─ __init__.py
+├─ scripts/
+│  ├─ setup.py           # validates Ollama/model and downloads GGUF/voices
+│  ├─ build_lessons_seed.py
+│  ├─ pregenerate_lessons.py
+│  └─ build_dictionary.py
 ├─ static/
 │  ├─ index.html         # interface structure
 │  ├─ styles.css         # editorial design system
@@ -233,6 +272,7 @@ language-tutor/
 
 | Method | Route | Description |
 | --- | --- | --- |
+| `GET` | `/api/health` | Diagnostics: Ollama reachable, model present and Piper voices installed. |
 | `GET` | `/api/init/{lang}` | Loads level, scenario, memory and session history. |
 | `POST` | `/api/level` | Updates the CEFR level for a language. |
 | `POST` | `/api/scenario` | Changes the conversation scenario. |

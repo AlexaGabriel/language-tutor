@@ -313,8 +313,13 @@ _tts = PiperTextToSpeech()
 
 
 def synthesize_base64_wav(text: str, lang_code: str, level: str) -> str:
-    speed_scale = LEVEL_CONFIGS.get(level, LEVEL_CONFIGS["B1"])["speed_scale"]
-    return _tts.synthesize(text, lang_code, speed_scale)
+    """Sintetiza áudio; se a voz Piper não estiver disponível, degrada para silêncio."""
+    try:
+        speed_scale = LEVEL_CONFIGS.get(level, LEVEL_CONFIGS["B1"])["speed_scale"]
+        return _tts.synthesize(text, lang_code, speed_scale)
+    except Exception as error:  # noqa: BLE001 - áudio é opcional, nunca quebra o turno
+        print(f"[Audio] TTS indisponível ({lang_code}): {error}")
+        return ""
 
 
 def transcribe_audio_file(file_path: str, lang_code: str) -> str:

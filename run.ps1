@@ -18,12 +18,12 @@ if (-not (Test-Path $python)) {
 
 if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
     Write-Host "Aviso: Ollama nao encontrado no PATH." -ForegroundColor Yellow
-    Write-Host "Instale em https://ollama.com e rode: ollama create meu-tutor -f Modelfile" -ForegroundColor Yellow
+    Write-Host "Instale em https://ollama.com e rode: .\venv\Scripts\python.exe scripts\setup.py --download-model" -ForegroundColor Yellow
 } else {
     $models = ollama list 2>$null
     if ($models -notmatch "meu-tutor") {
         Write-Host "Aviso: o modelo 'meu-tutor' nao foi encontrado no Ollama." -ForegroundColor Yellow
-        Write-Host "Rode: ollama create meu-tutor -f Modelfile" -ForegroundColor Yellow
+        Write-Host "Rode: .\venv\Scripts\python.exe scripts\setup.py" -ForegroundColor Yellow
     }
 }
 
@@ -34,9 +34,9 @@ foreach ($voice in @("voices\en_US-lessac-medium.onnx", "voices\es_ES-davefx-med
     }
 }
 if ($missingVoices.Count -gt 0) {
-    Write-Host "Aviso: vozes Piper ausentes:" -ForegroundColor Yellow
+    Write-Host "Aviso: vozes Piper ausentes (o app roda em modo texto sem elas):" -ForegroundColor Yellow
     $missingVoices | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
-    Write-Host "Veja a secao 'Vozes' no README para baixar." -ForegroundColor Yellow
+    Write-Host "Para baixar: .\venv\Scripts\python.exe scripts\setup.py --skip-model" -ForegroundColor Yellow
 }
 
 $frontDir = Join-Path $root "front"

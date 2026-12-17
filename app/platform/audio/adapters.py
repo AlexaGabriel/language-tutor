@@ -1,7 +1,13 @@
-"""Adaptadores de áudio (Whisper STT + Piper TTS), carregados sob demanda."""
+"""Adaptadores de áudio (Whisper STT + Piper TTS), carregados sob demanda.
+
+Cada recurso é carregado apenas quando é usado: transcrever carrega só o
+Whisper; sintetizar carrega só a voz Piper do idioma pedido. Assim quem usa
+somente texto não baixa o Whisper nem precisa ter as vozes instaladas.
+"""
 
 import base64
 import io
+import threading
 import wave
 
 import ctranslate2
@@ -12,40 +18,75 @@ from piper.config import SynthesisConfig
 
 from app.config import get_settings
 
+VOICE_FILES = {
+    "en": "en_US-lessac-medium.onnx",
+    "es": "es_ES-davefx-medium.onnx",
+}
+
 _whisper_model = None
 _voices: dict = {}
+_whisper_lock = threading.Lock()
+_voices_lock = threading.Lock()
 
 device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
 compute_type = "float16" if device == "cuda" else "int8"
 
 
-def _ensure_audio_models() -> None:
-    global _whisper_model, _voices
+def voice_path(lang_code: str):
     settings = get_settings()
+    filename = VOICE_FILES.get(lang_code)
+    if filename is None:
+        raise FileNotFoundError(f"Voz Piper não configurada para '{lang_code}'.")
+    return settings.voices_dir / filename
+
+
+def voices_available() -> dict[str, bool]:
+    return {lang: voice_path(lang).exists() for lang in VOICE_FILES}
+
+
+def _get_whisper_model():
+    global _whisper_model
     if _whisper_model is None:
-        print(f"[Audio] Carregando Whisper ('{settings.whisper_model}' em {device.upper()}) e Piper TTS...")
-        _whisper_model = WhisperModel(settings.whisper_model, device=device, compute_type=compute_type)
-    if not _voices:
-        _voices = {
-            "en": PiperVoice.load(str(settings.voices_dir / "en_US-lessac-medium.onnx")),
-            "es": PiperVoice.load(str(settings.voices_dir / "es_ES-davefx-medium.onnx")),
-        }
+        with _whisper_lock:
+            if _whisper_model is None:
+                settings = get_settings()
+                print(
+                    f"[Audio] Carregando Whisper ('{settings.whisper_model}' em {device.upper()})..."
+                )
+                _whisper_model = WhisperModel(
+                    settings.whisper_model, device=device, compute_type=compute_type
+                )
+    return _whisper_model
+
+
+def _get_voice(lang_code: str):
+    if lang_code not in _voices:
+        with _voices_lock:
+            if lang_code not in _voices:
+                path = voice_path(lang_code)
+                if not path.exists():
+                    raise FileNotFoundError(
+                        f"Voz Piper ausente para '{lang_code}': {path.name}. "
+                        "Baixe as vozes (veja o README) ou rode scripts/setup.py."
+                    )
+                print(f"[Audio] Carregando voz Piper '{path.name}'...")
+                _voices[lang_code] = PiperVoice.load(str(path))
+    return _voices[lang_code]
 
 
 class WhisperSpeechToText:
     def transcribe(self, file_path: str, lang_code: str) -> str:
-        _ensure_audio_models()
+        model = _get_whisper_model()
         with wave.open(file_path, "rb") as wf:
             frames = wf.readframes(wf.getnframes())
             audio_np = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
-        segments, _ = _whisper_model.transcribe(audio_np, language=lang_code, beam_size=5)
+        segments, _ = model.transcribe(audio_np, language=lang_code, beam_size=5)
         return " ".join([seg.text for seg in segments]).strip()
 
 
 class PiperTextToSpeech:
     def synthesize(self, text: str, lang_code: str, speed_scale: float) -> str:
-        _ensure_audio_models()
-        voice = _voices[lang_code]
+        voice = _get_voice(lang_code)
         syn_config = SynthesisConfig(length_scale=speed_scale)
         chunks = list(voice.synthesize(text, syn_config=syn_config))
         if not chunks:

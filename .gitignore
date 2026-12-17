@@ -29,6 +29,7 @@ RELATORIO_REFACTOR.md
 *.gguf
 voices/*.onnx
 voices/*.onnx.json
+.cache/
 
 # Sistema / editores
 .DS_Store

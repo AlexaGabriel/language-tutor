@@ -23,12 +23,12 @@ if not exist "%PYTHON%" (
 where ollama >nul 2>&1
 if errorlevel 1 (
     echo [AVISO] Ollama nao encontrado no PATH.
-    echo Instale em https://ollama.com e rode: ollama create meu-tutor -f Modelfile
+    echo Instale em https://ollama.com e rode: venv\Scripts\python.exe scripts\setup.py --download-model
 ) else (
     ollama list 2>nul | findstr /i "meu-tutor" >nul
     if errorlevel 1 (
         echo [AVISO] O modelo "meu-tutor" nao foi encontrado no Ollama.
-        echo Rode: ollama create meu-tutor -f Modelfile
+        echo Rode: venv\Scripts\python.exe scripts\setup.py
     )
 )
 
@@ -36,7 +36,8 @@ set "MISSING="
 if not exist "%ROOT%voices\en_US-lessac-medium.onnx" set "MISSING=1"
 if not exist "%ROOT%voices\es_ES-davefx-medium.onnx" set "MISSING=1"
 if defined MISSING (
-    echo [AVISO] Vozes Piper ausentes. Veja a secao "Vozes" no README para baixar.
+    echo [AVISO] Vozes Piper ausentes ^(o app roda em modo texto sem elas^).
+    echo Para baixar: venv\Scripts\python.exe scripts\setup.py --skip-model
 )
 
 echo Iniciando servidor em http://127.0.0.1:%PORT%

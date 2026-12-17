@@ -121,11 +121,12 @@ além do layout responsivo. O mockup `docs/screenshots/chat.svg` continua dispon
 - GPU NVIDIA com CUDA 12 (opcional; sem GPU a aplicação roda em CPU, mais devagar)
 - Cerca de 3 GB livres para o modelo + ~500 MB para o Whisper `small`
 - Navegador moderno com permissão de microfone (Chrome ou Edge recomendados)
+- Node.js 18+ (opcional; só necessário para recompilar o front em `front/src`)
 
 ### 1. Clone e crie o ambiente
 
 ```powershell
-git clone <url-do-seu-repositorio>
+git clone https://github.com/AlexaGabriel/language-tutor.git
 cd language-tutor
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -139,9 +140,23 @@ No Linux/macOS, ative o ambiente com:
 source venv/bin/activate
 ```
 
-### 2. Prepare o modelo local
+### 2. Modelo local e vozes (script de setup)
 
-Coloque o arquivo `Qwen3.5-4B.Q4_K_M.gguf` na raiz do projeto. O `Modelfile` aponta para esse caminho:
+Com o ambiente virtual ativo, o caminho mais rápido é rodar o script de setup:
+
+```powershell
+.\venv\Scripts\python.exe scripts\setup.py --download-model
+```
+
+Ele baixa o GGUF Q4_K_M (~2,7 GB) do repositório
+[`unsloth/Qwen3.5-4B-GGUF`](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF), cria o modelo
+`meu-tutor` no Ollama e baixa as vozes do Piper. Sem `--download-model`, o script apenas valida o
+que já existe e indica o que falta.
+
+#### Passo a passo manual (opcional)
+
+Baixe `Qwen3.5-4B-Q4_K_M.gguf` do [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF)
+e salve na raiz do projeto como `Qwen3.5-4B.Q4_K_M.gguf` (nome usado pelo `Modelfile`):
 
 ```text
 FROM ./Qwen3.5-4B.Q4_K_M.gguf
@@ -155,11 +170,14 @@ ollama list
 ```
 
 > O arquivo GGUF não é versionado por causa do tamanho. Se o seu arquivo tiver outro nome,
-> ajuste a linha `FROM` do `Modelfile` antes de criar o modelo.
+> ajuste a linha `FROM` do `Modelfile` antes de criar o modelo. Também é possível usar outro
+> modelo já instalado no Ollama: `ollama pull qwen2.5:3b` e iniciar o app com
+> `OLLAMA_MODEL=qwen2.5:3b`.
 
-### 3. Baixe as vozes do Piper
+### 3. Vozes do Piper (opcional)
 
-Com o ambiente virtual ativo:
+O script de setup do passo 2 já baixa as vozes. Para baixar manualmente, com o ambiente virtual
+ativo:
 
 ```powershell
 .\venv\Scripts\python.exe -m piper.download_voices en_US-lessac-medium es_ES-davefx-medium --download-dir voices
@@ -170,7 +188,8 @@ Ou baixe manualmente do repositório [rhasspy/piper-voices](https://huggingface.
 - `voices/en_US-lessac-medium.onnx` e `voices/en_US-lessac-medium.onnx.json`
 - `voices/es_ES-davefx-medium.onnx` e `voices/es_ES-davefx-medium.onnx.json`
 
-Os arquivos esperados pela aplicação são exatamente esses nomes.
+Os arquivos esperados pela aplicação são exatamente esses nomes. Sem as vozes o app continua
+funcionando em modo texto (o áudio do tutor fica indisponível).
 
 ### 4. Inicie o servidor
 
@@ -184,10 +203,26 @@ Ou manualmente:
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
 ```
 
-Abra [http://127.0.0.1:8010](http://127.0.0.1:8010).
+Abra [http://127.0.0.1:8010](http://127.0.0.1:8010). Para checar se o Ollama, o modelo e as vozes
+estão prontos, acesse [http://127.0.0.1:8010/api/health](http://127.0.0.1:8010/api/health).
 
-> Na primeira execução, o faster-whisper baixa o modelo `small` automaticamente.
-> Isso pode levar alguns minutos dependendo da sua conexão.
+> Na primeira execução, o faster-whisper baixa o modelo `small` automaticamente **apenas quando você
+> usa o microfone**. Isso pode levar alguns minutos dependendo da sua conexão.
+
+### Variáveis de ambiente
+
+Defina no shell antes de iniciar o servidor (o app não carrega `.env` automaticamente):
+
+| Variável | Padrão | Descrição |
+| --- | --- | --- |
+| `STUDY_DB_PATH` | `study_logs.db` | Caminho do banco SQLite local. |
+| `OLLAMA_MODEL` | `meu-tutor` | Nome do modelo usado no Ollama. |
+| `OLLAMA_HOST` | vazio (local) | URL do servidor Ollama, ex.: `http://127.0.0.1:11434`. |
+| `OLLAMA_TIMEOUT_S` | `300` | Timeout das chamadas ao Ollama (segundos). |
+| `WHISPER_MODEL` | `small` | Modelo do faster-whisper para transcrição. |
+| `VOICES_DIR` | `voices` | Pasta das vozes Piper. |
+| `DICTIONARY_DB` | `data/dictionary.db` | Banco do dicionário offline. |
+| `PORT` | `8010` | Porta usada por `run.ps1`/`run.bat`. |
 
 ### GPU ou CPU?
 
@@ -235,6 +270,7 @@ language-tutor/
 │  ├─ videos_seed.json   # catálogo curado de canais e vídeos por nível/tema
 │  └─ __init__.py
 ├─ scripts/
+│  ├─ setup.py                 # valida Ollama/modelo e baixa GGUF/vozes
 │  ├─ build_lessons_seed.py    # regenera lessons_seed.json (determinístico)
 │  ├─ pregenerate_lessons.py   # pré-geração única com IA local para o seed
 │  └─ build_dictionary.py      # constrói data/dictionary.db do Wiktionary
@@ -265,6 +301,7 @@ language-tutor/
 
 | Método | Rota | Descrição |
 | --- | --- | --- |
+| `GET` | `/api/health` | Diagnóstico: Ollama acessível, modelo presente e vozes Piper instaladas. |
 | `GET` | `/api/init/{lang}` | Carrega nível, cenário, memória e histórico da sessão. |
 | `POST` | `/api/level` | Atualiza o nível CEFR do idioma. |
 | `POST` | `/api/scenario` | Troca o cenário da conversa. |

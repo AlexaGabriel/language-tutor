@@ -43,6 +43,8 @@ from app.modules.lessons.domain import (
     results_map as _results_map,
 )  # noqa: F401
 from app.modules.lessons.service import persist_lesson_state
+from app.platform.ai.client import ollama_status
+from app.platform.audio.adapters import voices_available
 
 settings = get_settings()
 container = build_container(settings)
@@ -131,6 +133,20 @@ def _require_direction(direction: str) -> str:
 @app.get("/")
 def serve_home():
     return FileResponse(str(STATIC_DIR / "index.html"))
+
+@app.get("/api/health")
+def health():
+    ollama = ollama_status()
+    voices = voices_available()
+    ok = bool(ollama.get("model_available"))
+    return {
+        "status": "ok" if ok else "degraded",
+        "ollama": ollama,
+        "audio": {
+            "voices": voices,
+            "tts_ready": any(voices.values()),
+        },
+    }
 
 @app.get("/api/init/{lang}")
 def init_session(lang: str):
@@ -237,12 +253,18 @@ async def chat_audio(
     history: str = Form("[]"),
     audio: UploadFile = File(...)
 ):
+    _require_lang(lang)
     with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as tmp:
         tmp.write(await audio.read())
         tmp_path = tmp.name
 
     try:
         transcribed = transcribe_audio_file(tmp_path, lang)
+    except Exception as error:  # noqa: BLE001 - Whisper ausente/erro de áudio vira 503 amigável
+        raise HTTPException(
+            status_code=503,
+            detail=f"Transcrição indisponível no momento: {error}",
+        )
     finally:
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
