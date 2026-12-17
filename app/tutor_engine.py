@@ -131,57 +131,177 @@ SCENARIOS = {
         "en_prompt": "Focus on everyday situations: travel, restaurants, shopping, health, routines, city life, and social interactions. Do NOT bring up football or woodworking unless the student mentions them first.",
         "es_prompt": "Enfócate en situaciones cotidianas: viajes, restaurantes, compras, salud, rutinas, vida en la ciudad e interacciones sociales. NO menciones fútbol ni carpintería a menos que el alumno los mencione primero.",
         "en_init": {
-            "A1": "Hello! Imagine we are at a café in London. What would you like to order today?",
-            "A2": "Hey! How is your week going so far? Did you do anything interesting outside of work or study?",
-            "B1": "Hey there! If you could travel anywhere in the world next month with all expenses paid, where would you go and why?",
-            "B2": "Hi! Let's talk about daily habits and lifestyle: what's one routine change that made a big difference in your life recently?",
-            "C1": "Hi! Let's discuss a nuanced everyday topic: how has the way people balance work, rest, and city life changed in recent years?"
+            "A1": [
+                "Hello! Imagine we are at a café in London. What would you like to order today?",
+                "Hi! We just met at a bus stop. Where are you heading to today?",
+                "Hello! Imagine you are at a supermarket. What do you need to buy for dinner?",
+            ],
+            "A2": [
+                "Hey! How is your week going so far? Did you do anything interesting outside of work or study?",
+                "Hi! What did you do last weekend? Tell me about it.",
+                "Hey! How do you usually spend your free time after work or classes?",
+            ],
+            "B1": [
+                "Hey there! If you could travel anywhere in the world next month with all expenses paid, where would you go and why?",
+                "Hi! Tell me about a memorable trip you have taken. What did you like most?",
+                "Hey! If you could live in any city for a year, which one would you choose and what would you do there?",
+            ],
+            "B2": [
+                "Hi! Let's talk about daily habits and lifestyle: what's one routine change that made a big difference in your life recently?",
+                "Hey! How has your morning routine changed over the years? What works best for you now?",
+                "Hi! Let's talk about work-life balance. What do you do to relax after a busy day?",
+            ],
+            "C1": [
+                "Hi! Let's discuss a nuanced everyday topic: how has the way people balance work, rest, and city life changed in recent years?",
+                "Hey! In your opinion, how has technology changed the way people interact in everyday situations?",
+                "Hi! Let's talk about cultural habits: what everyday custom in your country would surprise a foreigner?",
+            ],
         },
         "es_init": {
-            "A1": "¡Hola! Imagina que estamos en un restaurante en Madrid. ¿Qué te gustaría comer o beber hoy?",
-            "A2": "¡Hola! ¿Cómo va tu semana? ¿Qué hiciste este fin de semana?",
-            "B1": "¡Hola! Si pudieras viajar a cualquier país hispanohablante el próximo mes, ¿cuál elegirías y qué harías allí?",
-            "B2": "¡Buenas! Hablemos de estilo de vida: ¿cómo crees que ha cambiado la forma en que la gente trabaja y descansa en las grandes ciudades?",
-            "C1": "¡Hola! Hablemos de un tema cotidiano con matices: ¿cómo ha cambiado la forma en que las personas equilibran trabajo, descanso y vida urbana en los últimos años?"
-        }
+            "A1": [
+                "¡Hola! Imagina que estamos en un restaurante en Madrid. ¿Qué te gustaría comer o beber hoy?",
+                "Hola! Imagina que estamos en una parada de autobús. ¿Hacia dónde te diriges hoy?",
+                "¡Hola! Imagina que estás en un supermercado. ¿Qué necesitas comprar para la cena?",
+            ],
+            "A2": [
+                "¡Hola! ¿Cómo va tu semana? ¿Qué hiciste este fin de semana?",
+                "Hola! ¿Qué hiciste el fin de semana pasado? Cuéntamelo.",
+                "¡Hola! ¿Cómo sueles pasar tu tiempo libre después del trabajo o las clases?",
+            ],
+            "B1": [
+                "¡Hola! Si pudieras viajar a cualquier país hispanohablante el próximo mes, ¿cuál elegirías y qué harías allí?",
+                "Hola! Cuéntame sobre un viaje memorable que hayas hecho. ¿Qué te gustó más?",
+                "¡Hola! Si pudieras vivir en cualquier ciudad durante un año, ¿cuál elegirías y qué harías allí?",
+            ],
+            "B2": [
+                "¡Buenas! Hablemos de estilo de vida: ¿cómo crees que ha cambiado la forma en que la gente trabaja y descansa en las grandes ciudades?",
+                "Hola! ¿Cómo ha cambiado tu rutina matutina a lo largo de los años? ¿Qué funciona mejor para ti ahora?",
+                "¡Buenas! Hablemos de equilibrio entre vida personal y laboral. ¿Qué haces para relajarte después de un día ocupado?",
+            ],
+            "C1": [
+                "¡Hola! Hablemos de un tema cotidiano con matices: ¿cómo ha cambiado la forma en que las personas equilibran trabajo, descanso y vida urbana en los últimos años?",
+                "¡Hola! En tu opinión, ¿cómo ha cambiado la tecnología la forma en que las personas interactúan en situaciones cotidianas?",
+                "Hablemos de costumbres culturales: ¿qué costumbre cotidiana de tu país sorprendería a un extranjero?",
+            ],
+        },
     },
     "tech": {
         "label": "Carreira & Tech",
         "en_prompt": "Act as a senior tech interviewer or international teammate. Discuss software architecture, AI engineering, problem-solving, teamwork, and career goals.",
         "es_prompt": "Actúa como un entrevistador técnico o compañero de equipo internacional. Habla sobre desarrollo de software, inteligencia artificial, trabajo en equipo y metas profesionales.",
         "en_init": {
-            "A1": "Hello! Welcome to the tech team. What kind of software or projects do you like to build?",
-            "A2": "Hi! Tell me a little about your experience as a developer and what technologies you use every day.",
-            "B1": "Hey! Welcome to the mock interview. Can you tell me about a challenging bug or technical project you solved recently?",
-            "B2": "Hi! Let's discuss system design and AI: what trade-offs do you consider most important when running local AI models vs cloud APIs?",
-            "C1": "Welcome. Let's discuss a senior-level trade-off: how would you justify running local AI models versus cloud APIs for a privacy-sensitive product?"
+            "A1": [
+                "Hello! Welcome to the tech team. What kind of software or projects do you like to build?",
+                "Hi! Are you learning to program? What language or tool are you using right now?",
+                "Hello! Imagine we just started working together on an app. What feature would you like to build first?",
+            ],
+            "A2": [
+                "Hi! Tell me a little about your experience as a developer and what technologies you use every day.",
+                "Hello! What was the first computer or phone you ever used? Tell me about it.",
+                "Hi! Do you prefer working alone or in a team when building software? Why?",
+            ],
+            "B1": [
+                "Hey! Welcome to the mock interview. Can you tell me about a challenging bug or technical project you solved recently?",
+                "Hi! Tell me about a project you are proud of. What was your role in it?",
+                "Hey! What is the most useful programming tool or library you have discovered recently?",
+            ],
+            "B2": [
+                "Hi! Let's discuss system design and AI: what trade-offs do you consider most important when running local AI models vs cloud APIs?",
+                "Hey! How do you decide which programming language to use for a new project?",
+                "Hi! Let's talk about remote work in tech. What are the advantages and challenges for developers?",
+            ],
+            "C1": [
+                "Welcome. Let's discuss a senior-level trade-off: how would you justify running local AI models versus cloud APIs for a privacy-sensitive product?",
+                "Hello! How would you mentor a junior developer who is struggling with a complex codebase?",
+                "Hey! Let's discuss the ethics of AI in software development. Where should we draw the line?",
+            ],
         },
         "es_init": {
-            "A1": "¡Hola! Bienvenido al equipo de tecnología. ¿Qué tipo de programas o aplicaciones te gusta crear?",
-            "A2": "¡Hola! Cuéntame un poco sobre tu trabajo como programador y qué herramientas usas.",
-            "B1": "¡Hola! Hoy practicaremos una entrevista técnica. ¿Cuál ha sido el proyecto más desafiante en el que has trabajado?",
-            "B2": "¡Buenas! Hablemos de arquitectura de software e IA: ¿qué ventajas y desafíos ves en el desarrollo de sistemas locales frente a la nube?",
-            "C1": "Bienvenido. Hablemos de una decisión de nivel senior: ¿cómo justificarías usar modelos de IA locales frente a APIs en la nube para un producto sensible a la privacidad?"
-        }
+            "A1": [
+                "¡Hola! Bienvenido al equipo de tecnología. ¿Qué tipo de programas o aplicaciones te gusta crear?",
+                "Hola! ¿Estás aprendiendo a programar? ¿Qué lenguaje o herramienta estás usando ahora?",
+                "¡Hola! Imagina que acabamos de empezar a trabajar juntos en una aplicación. ¿Qué función construirías primero?",
+            ],
+            "A2": [
+                "¡Hola! Cuéntame un poco sobre tu trabajo como programador y qué herramientas usas.",
+                "Hola! ¿Cuál fue la primera computadora o teléfono que usaste? Cuéntame sobre ello.",
+                "¡Hola! ¿Prefieres trabajar solo o en equipo al desarrollar software? ¿Por qué?",
+            ],
+            "B1": [
+                "¡Hola! Hoy practicaremos una entrevista técnica. ¿Cuál ha sido el proyecto más desafiante en el que has trabajado?",
+                "Hola! Cuéntame sobre un proyecto del que estés orgulloso. ¿Cuál fue tu papel?",
+                "¡Hola! ¿Cuál es la herramienta o biblioteca de programación más útil que has descubierto recientemente?",
+            ],
+            "B2": [
+                "¡Buenas! Hablemos de arquitectura de software e IA: ¿qué ventajas y desafíos ves en el desarrollo de sistemas locales frente a la nube?",
+                "Hola! ¿Cómo decides qué lenguaje de programación usar para un proyecto nuevo?",
+                "¡Buenas! Hablemos del trabajo remoto en tecnología. ¿Cuáles son las ventajas y desafíos para los desarrolladores?",
+            ],
+            "C1": [
+                "Bienvenido. Hablemos de una decisión de nivel senior: ¿cómo justificarías usar modelos de IA locales frente a APIs en la nube para un producto sensible a la privacidad?",
+                "Hola! ¿Cómo mentorizarías a un desarrollador junior que está luchando con una base de código compleja?",
+                "¡Hola! Debatamos la ética de la IA en el desarrollo de software. ¿Dónde deberíamos trazar la línea?",
+            ],
+        },
     },
     "debate": {
         "label": "Cultura & Atualidades",
         "en_prompt": "Discuss movies, music, science, books, psychology, and modern society. Keep the conversation intellectually engaging and varied.",
         "es_prompt": "Habla sobre cine, música, ciencia, libros, cultura y sociedad actual. Mantén la conversación interesante y variada.",
         "en_init": {
-            "A1": "Hello! Let's talk about culture. What kind of music or movies do you like?",
-            "A2": "Hey! Have you watched any good movies or series lately? What are they about?",
-            "B1": "Hey! Do you think artificial intelligence will change how people create music and movies in the next five years?",
-            "B2": "Hi! Let's debate a modern dilemma: how can people balance staying informed with avoiding digital burnout?",
-            "C1": "Let's debate a complex cultural question: to what extent should AI-generated art be regulated without stifling human creativity?"
+            "A1": [
+                "Hello! Let's talk about culture. What kind of music or movies do you like?",
+                "Hi! Do you have a favorite book or author? Tell me about it.",
+                "Hello! What do you usually do on a lazy Sunday?",
+            ],
+            "A2": [
+                "Hey! Have you watched any good movies or series lately? What are they about?",
+                "Hi! What kind of music do you listen to when you want to relax?",
+                "Hey! Have you traveled anywhere interesting recently?",
+            ],
+            "B1": [
+                "Hey! Do you think artificial intelligence will change how people create music and movies in the next five years?",
+                "Hi! Do you think social media helps people connect or isolates them more in real life?",
+                "Hey! If you could have dinner with any famous person, who would you choose and why?",
+            ],
+            "B2": [
+                "Hi! Let's debate a modern dilemma: how can people balance staying informed with avoiding digital burnout?",
+                "Hey! Should influencers be held responsible for the products they promote to their followers?",
+                "Hi! Let's talk about travel and culture: what can we learn from visiting other countries?",
+            ],
+            "C1": [
+                "Let's debate a complex cultural question: to what extent should AI-generated art be regulated without stifling human creativity?",
+                "Hello! How has streaming changed the way we consume movies, music, and series compared to the past?",
+                "Hey! Let's discuss cancel culture: does it promote accountability or limit free expression?",
+            ],
         },
         "es_init": {
-            "A1": "¡Hola! Hablemos de cultura. ¿Qué tipo de música o películas te gustan?",
-            "A2": "¡Hola! ¿Has visto alguna buena película o serie últimamente? ¿De qué trata?",
-            "B1": "¡Hola! ¿Crees que las redes sociales ayudan a conectar a las personas o nos aíslan más en la vida real?",
-            "B2": "¡Buenas! Debatamos sobre cultura y tecnología: ¿hasta qué punto la automatización transforma la creatividad humana?",
-            "C1": "Debatamos una cuestión cultural compleja: ¿hasta qué punto debería regularse el arte generado por IA sin sofocar la creatividad humana?"
-        }
+            "A1": [
+                "¡Hola! Hablemos de cultura. ¿Qué tipo de música o películas te gustan?",
+                "Hola! ¿Tienes un libro o autor favorito? Cuéntame sobre ello.",
+                "¡Hola! ¿Qué sueles hacer en un domingo tranquilo?",
+            ],
+            "A2": [
+                "¡Hola! ¿Has visto alguna buena película o serie últimamente? ¿De qué trata?",
+                "Hola! ¿Qué tipo de música escuchas cuando quieres relajarte?",
+                "¡Hola! ¿Has viajado a algún lugar interesante recientemente?",
+            ],
+            "B1": [
+                "¡Hola! ¿Crees que las redes sociales ayudan a conectar a las personas o nos aíslan más en la vida real?",
+                "Hola! ¿Crees que la inteligencia artificial cambiará la forma en que las personas crean música y películas en los próximos cinco años?",
+                "¡Hola! Si pudieras cenar con una persona famosa, ¿a quién elegirías y por qué?",
+            ],
+            "B2": [
+                "¡Buenas! Debatamos sobre cultura y tecnología: ¿hasta qué punto la automatización transforma la creatividad humana?",
+                "Hola! ¿Deberían los influencers ser responsables por los productos que promocionan a sus seguidores?",
+                "¡Buenas! Hablemos de viajes y cultura: ¿qué podemos aprender al visitar otros países?",
+            ],
+            "C1": [
+                "Debatamos una cuestión cultural compleja: ¿hasta qué punto debería regularse el arte generado por IA sin sofocar la creatividad humana?",
+                "Hola! ¿Cómo han cambiado los servicios de streaming la forma en que consumimos películas, música y series en comparación con el pasado?",
+                "¡Hola! Debatemos la cultura de la cancelación: ¿promueve la responsabilidad o limita la libertad de expresión?",
+            ],
+        },
     }
 }
 

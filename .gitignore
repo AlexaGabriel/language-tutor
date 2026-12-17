@@ -18,8 +18,11 @@ node_modules/
 
 # Banco de dados local (dados pessoais de estudo)
 study_logs.db
+study_logs.db.*
 study_logs.db-*
+*.db.bak*
 data/dictionary.db
+training_data.jsonl
 RELATORIO_REFACTOR.md
 
 # Modelos e vozes grandes (baixe separadamente — veja o README)

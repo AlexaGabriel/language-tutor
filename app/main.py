@@ -2,6 +2,7 @@ import os
 import json
 import tempfile
 import threading
+import random
 from pathlib import Path
 from urllib.parse import quote_plus
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
@@ -141,7 +142,8 @@ def init_session(lang: str):
 
     if not history:
         scenario_data = SCENARIOS.get(scenario, SCENARIOS["daily"])
-        initial_msg = scenario_data[f"{lang}_init"].get(level) or scenario_data[f"{lang}_init"]["B1"]
+        options = scenario_data[f"{lang}_init"].get(level) or scenario_data[f"{lang}_init"]["B1"]
+        initial_msg = random.choice(options) if isinstance(options, list) else options
         save_chat_message(lang, scenario, "assistant", initial_msg)
         history = [{"role": "assistant", "content": initial_msg, "correction": None}]
         audio_b64 = synthesize_base64_wav(initial_msg, lang, level)
