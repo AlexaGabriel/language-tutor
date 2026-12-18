@@ -1,0 +1,4 @@
+# --- CUDA 12 (opcional; instale apenas em máquinas com GPU NVIDIA) ---
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.28.1.4
+nvidia-cuda-nvrtc-cu12==12.9.86

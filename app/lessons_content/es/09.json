@@ -1,0 +1,142 @@
+{
+  "title": "Pasado Simple: Regulares e Irregulares",
+  "explanation_pt": "Objetivo: contar ações passadas com verbos regulares e irregulares e formar perguntas.\nRegra: regulares em -ar fazem -é, -aste, -ó, -amos, -aron; memorize irregulares como fui, vi, hice, tuve e estuve. Use 'ayer', 'anoche' e 'la semana pasada'.\nErro comum: usar o presente ou o particípio em lugar do pretérito indefinido.",
+  "examples": [
+    {
+      "target_sentence": "Ayer caminé hasta el centro por la mañana.",
+      "portuguese_translation": "Ontem eu caminhei até o centro pela manhã.",
+      "usage_note": "Verbo regular em -ar na primeira pessoa."
+    },
+    {
+      "target_sentence": "Anoche vi una película muy buena.",
+      "portuguese_translation": "Ontem à noite vi um filme muito bom.",
+      "usage_note": "Irregular 'ver': vi."
+    },
+    {
+      "target_sentence": "La semana pasada hicimos una excursión.",
+      "portuguese_translation": "Na semana passada fizemos uma excursão.",
+      "usage_note": "Irregular 'hacer': hice, hiciste, hizo, hicimos."
+    }
+  ],
+  "common_pitfall_pt": "Misturar presente e passado na mesma narrativa ou esquecer as formas irregulares.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Ontem eu caminhei até o centro pela manhã.”?",
+      "options": [
+        "Ayer caminé hasta el centro por la mañana.",
+        "Anoche vi una película muy buena.",
+        "La semana pasada hicimos una excursión."
+      ],
+      "answer": "Ayer caminé hasta el centro por la mañana.",
+      "acceptable_answers": [],
+      "hint_pt": "Verbo regular em -ar na primeira pessoa.",
+      "explanation_pt": "Ayer caminé hasta el centro por la mañana. = Ontem eu caminhei até o centro pela manhã.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Conjugue no passado simples.",
+      "prompt": "Ayer yo ___ (caminar) por el parque.",
+      "options": [],
+      "answer": "caminé",
+      "acceptable_answers": [
+        "caminé",
+        "camine"
+      ],
+      "hint_pt": "Verbo regular em -ar: eu caminhei.",
+      "explanation_pt": "Ayer yo caminé por el parque.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o passado simples de 'hacer' em 'yo'.",
+      "prompt": "Qual é a forma correta de 'yo hacer' no passado?",
+      "options": [
+        "hice",
+        "hací",
+        "hago",
+        "hacía"
+      ],
+      "answer": "hice",
+      "acceptable_answers": [],
+      "hint_pt": "'Hacer' é irregular: hice, hiciste, hizo...",
+      "explanation_pt": "Yo hice = eu fiz.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "película",
+        "muy",
+        "vi",
+        "una",
+        "buena.",
+        "Anoche"
+      ],
+      "answer": "Anoche vi una película muy buena.",
+      "acceptable_answers": [],
+      "hint_pt": "Irregular 'ver': vi.",
+      "explanation_pt": "Anoche vi una película muy buena. = Ontem à noite vi um filme muito bom.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Na semana passada fizemos uma excursão.",
+      "options": [],
+      "answer": "La semana pasada hicimos una excursión.",
+      "acceptable_answers": [
+        "La semana pasada hicimos una excursión."
+      ],
+      "hint_pt": "Irregular 'hacer': hice, hiciste, hizo, hicimos.",
+      "explanation_pt": "La semana pasada hicimos una excursión. = Na semana passada fizemos uma excursão.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Ayer caminé hasta el centro por la mañana.",
+      "acceptable_answers": [
+        "Ayer caminé hasta el centro por la mañana."
+      ],
+      "hint_pt": "Verbo regular em -ar na primeira pessoa.",
+      "explanation_pt": "Ayer caminé hasta el centro por la mañana. = Ontem eu caminhei até o centro pela manhã.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Ayer caminé hasta el centro por la mañana."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Conjugue no passado simples.",
+      "prompt": "Anoche nosotros ___ (ver) una película.",
+      "options": [],
+      "answer": "vimos",
+      "acceptable_answers": [
+        "vimos"
+      ],
+      "hint_pt": "Irregular: vi, viste, vio, vimos.",
+      "explanation_pt": "Anoche nosotros vimos una película.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

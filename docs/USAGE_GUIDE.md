@@ -20,11 +20,18 @@ see the [README](../README.en.md).
 The interface has three areas:
 
 - **Top bar:** brand, language/level/scenario selectors and the **Novo papo** (New chat) button.
-- **Tabs:** Chat, Lesson, Reading, Flashcards, Review and Progress.
+- **Tabs:** Today, Placement test, Chat, Lesson, Reading, Translation, Flashcards, Review and Progress.
 - **Footer:** a reminder that everything runs locally.
 
 The **Novo papo** button saves a summary of the current conversation into long-term memory and
 starts a new conversation with the opening message for the selected scenario.
+
+### Today
+
+The **Hoje** (Today) tab is the home screen. It shows your study streak, daily action goal, XP and a
+plan for the day: continue the current lesson, review due cards, revisit recent mistakes and get
+reading, translation or chat suggestions. Mark items as done as you go; each action opens the
+matching tab.
 
 ## 3. Settings
 
@@ -58,6 +65,24 @@ start on the adaptive trail.
 
 Changing the scenario updates the tutor's behavior for the next messages. To start fresh with that
 scenario's opening message, use **Novo papo**.
+
+## 3.1 Placement test
+
+The **Teste de nível** (Placement test) tab estimates your current CEFR in **English or Spanish**
+(according to the language selected at the top):
+
+1. Open the **Teste de nível** tab and click **Começar o teste** (Start test).
+2. Answer **30 objective questions** on grammar, vocabulary, reading and listening (A1 to C1),
+   drawn and shuffled from a validated bank of 60 questions per language. Listening questions can
+   be played up to twice.
+3. In the final step, write a short response to the prompt (aim for 80–120 words).
+4. Click **Enviar teste** (Submit test). Objective questions are graded deterministically on the
+   server and writing is evaluated by a local AI judge.
+5. Review your estimated CEFR, subscores per skill, strengths/weaknesses and attempt history.
+   Applying the level to the trail is optional.
+
+The test takes about 12–18 minutes without consulting references; speaking is not assessed and the
+result is an estimate, not an official certificate.
 
 ## 4. Chat tab
 
@@ -114,9 +139,14 @@ Memory also stores structured facts by category. You can review and edit everyth
 
 ## 5. Lesson tab
 
-**Teacher mode** organizes study into an A1–C1 trail with **40 base modules per language**, split
-into two units per level. Each unit combines grammar, vocabulary chunks, dialogues, applied practice
-and a checkpoint mission, using general contexts.
+**Teacher mode** organizes study into an A1–C1 trail with **40 authored lessons per language**
+(English and Spanish), split into two units per level. Each unit combines grammar, vocabulary
+chunks, dialogues, applied practice and a checkpoint mission, using general contexts.
+
+The base lessons are ready to use (validated local seed): opening a module does not wait for the
+local model to generate anything. AI is only called for chat, reading and, in lessons, to judge open
+translation answers that did not match the expected answers. Personal remedial lessons are still
+generated on demand.
 
 ### How the trail works
 
@@ -132,12 +162,12 @@ and a checkpoint mission, using general contexts.
 1. Open the **Aula** tab.
 2. Click **Começar** (Start) or **Continuar** (Continue) on the current module.
 3. Read the board: Portuguese explanation, 3 progressive examples, a common pitfall and the first exercise.
-4. Answer by text or click **Falar** (Speak).
+4. Answer the **7 activities** by text or click **Falar** (Speak); you can reveal an answer before advancing.
 5. The tutor evaluates, corrects and proposes the next step.
-6. The lesson is completed with **3 correct answers**.
+6. The lesson is completed when every activity has been answered.
 
-Each correct step is worth **20 XP** and completion adds **40 XP**, up to **100 XP per module**. The
-server calculates XP and accuracy, not the model.
+Module XP is proportional to accuracy (up to **80 XP**) and completion adds **20 XP**, up to
+**100 XP per module**. The server calculates XP and accuracy, not the model.
 
 ### Progress and review
 
@@ -185,9 +215,21 @@ Repeated expressions are not duplicated within the same language.
 
 Feedback also has audio and, if there is a mistake, a correction block.
 
+## 6.1 Translation tab
+
+The **Tradução** (Translation) tab trains guided translation between the target language and
+Portuguese:
+
+1. Choose the direction: **target language → Portuguese** or **Portuguese → target language**.
+2. (Optional) Type a topic and click **Gerar texto** (Generate text).
+3. Type your translation in the answer field and click **Corrigir** (Check).
+4. The AI judge evaluates meaning, shows a natural version, an explanation in Portuguese and the
+   relevant grammar topic. You can retry or generate another text.
+
 ## 7. Flashcards tab
 
-Flashcards are created from reading vocabulary. Each card stores:
+Flashcards can be created from reading vocabulary, selected snippets in chat/lessons through the
+selection translator, or manually in the tab itself. Each card stores:
 
 - term in the target language;
 - Portuguese translation;
@@ -321,16 +363,15 @@ Browsers block autoplay before a user interaction. Click **Ouvir resposta** or *
 - The local model must be loaded into memory on the first call.
 - CPU generation is slower. An NVIDIA GPU with CUDA 12 speeds it up significantly.
 
-### The Lesson tab does not generate the board
+### The Lesson tab does not show the board
 
-- Make sure Ollama is running and the `meu-tutor` model exists.
-- The first generation of each module can take a few seconds.
-- If the board fails, close the lesson and click **Começar** again.
+- Base lessons are ready-made and do not depend on Ollama to open; if a personal **remedial** lesson
+  fails to generate, make sure Ollama is running and the `meu-tutor` model exists, then try again.
 - XP and lesson history are saved; restarting does not remove what you already earned.
 
 ### GPU is not being used
 
-- Confirm that the `nvidia-*` packages from `requirements.txt` are installed.
+- Confirm that the `nvidia-*` packages from `requirements-cuda.txt` are installed.
 - Check that the NVIDIA driver and CUDA 12 are available.
 - The engine automatically falls back to CPU when CUDA is not found.
 
@@ -354,7 +395,7 @@ There is no login. Delete `study_logs.db` while the server is stopped.
 - Flashcards can be created from reading passages, chat messages and lessons through the selection translator.
 - Audio is generated by local Piper voices; quality varies by language.
 - Memory combines a short summary and structured facts; it is not a full transcript.
-- The trail has 40 base modules per language, plus automatically created remedial lessons.
+- The trail has 40 authored lessons per language, plus automatically created remedial lessons.
 - The app is single-user and runs locally, with no authentication.
 
 ## 15. Getting help

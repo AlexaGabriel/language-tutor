@@ -1,0 +1,144 @@
+{
+  "title": "Dar Opiniones y Estar de Acuerdo",
+  "explanation_pt": "Objetivo: expressar opiniões, concordar e discordar com educação.\nRegra: 'En mi opinión...', 'Desde mi punto de vista...', 'Estoy de acuerdo contigo', 'Tienes razón en parte' e 'No comparto del todo esa idea'.\nErro comum: ser direto demais ('Estás equivocado') e dizer 'de acuerdo con tú' em vez de 'contigo'.",
+  "examples": [
+    {
+      "target_sentence": "En mi opinión, deberíamos escuchar a los clientes.",
+      "portuguese_translation": "Na minha opinião, deveríamos ouvir os clientes.",
+      "usage_note": "Opinião com en mi opinión."
+    },
+    {
+      "target_sentence": "Estoy de acuerdo contigo, pero cambiaría el orden.",
+      "portuguese_translation": "Concordo com você, mas mudaria a ordem.",
+      "usage_note": "Concordância parcial."
+    },
+    {
+      "target_sentence": "No comparto del todo esa idea; hay otra alternativa.",
+      "portuguese_translation": "Não compartilho totalmente essa ideia; há outra alternativa.",
+      "usage_note": "Discordância educada."
+    }
+  ],
+  "common_pitfall_pt": "Discordar de forma agressiva ou errar o pronome em 'de acuerdo contigo'.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Na minha opinião, deveríamos ouvir os clientes.”?",
+      "options": [
+        "En mi opinión, deberíamos escuchar a los clientes.",
+        "Estoy de acuerdo contigo, pero cambiaría el orden.",
+        "No comparto del todo esa idea; hay otra alternativa."
+      ],
+      "answer": "En mi opinión, deberíamos escuchar a los clientes.",
+      "acceptable_answers": [],
+      "hint_pt": "Opinião com en mi opinión.",
+      "explanation_pt": "En mi opinión, deberíamos escuchar a los clientes. = Na minha opinião, deveríamos ouvir os clientes.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a concordância.",
+      "prompt": "Estoy de acuerdo ___ tu propuesta.",
+      "options": [],
+      "answer": "con",
+      "acceptable_answers": [
+        "con"
+      ],
+      "hint_pt": "A expressão é 'de acuerdo con'.",
+      "explanation_pt": "Estoy de acuerdo con tu propuesta.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase que discorda com educação.",
+      "prompt": "Como discordar mantendo a conversa respeitosa?",
+      "options": [
+        "No comparto del todo esa idea.",
+        "Estás equivocado.",
+        "Eso es una tontería.",
+        "No me importa."
+      ],
+      "answer": "No comparto del todo esa idea.",
+      "acceptable_answers": [],
+      "hint_pt": "'No comparto del todo' suaviza a discordância.",
+      "explanation_pt": "No comparto del todo = Não compartilho totalmente.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "cambiaría",
+        "pero",
+        "orden.",
+        "contigo,",
+        "el",
+        "acuerdo",
+        "Estoy",
+        "de"
+      ],
+      "answer": "Estoy de acuerdo contigo, pero cambiaría el orden.",
+      "acceptable_answers": [],
+      "hint_pt": "Concordância parcial.",
+      "explanation_pt": "Estoy de acuerdo contigo, pero cambiaría el orden. = Concordo com você, mas mudaria a ordem.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Não compartilho totalmente essa ideia; há outra alternativa.",
+      "options": [],
+      "answer": "No comparto del todo esa idea; hay otra alternativa.",
+      "acceptable_answers": [
+        "No comparto del todo esa idea; hay otra alternativa."
+      ],
+      "hint_pt": "Discordância educada.",
+      "explanation_pt": "No comparto del todo esa idea; hay otra alternativa. = Não compartilho totalmente essa ideia; há outra alternativa.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "En mi opinión, deberíamos escuchar a los clientes.",
+      "acceptable_answers": [
+        "En mi opinión, deberíamos escuchar a los clientes."
+      ],
+      "hint_pt": "Opinião com en mi opinión.",
+      "explanation_pt": "En mi opinión, deberíamos escuchar a los clientes. = Na minha opinião, deveríamos ouvir os clientes.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "En mi opinión, deberíamos escuchar a los clientes."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a fórmula de ponto de vista.",
+      "prompt": "___ mi punto de vista, el plan es viable.",
+      "options": [],
+      "answer": "Desde",
+      "acceptable_answers": [
+        "Desde",
+        "desde"
+      ],
+      "hint_pt": "From my point of view = desde mi punto de vista.",
+      "explanation_pt": "Desde mi punto de vista, el plan es viable.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

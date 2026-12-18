@@ -1,0 +1,144 @@
+{
+  "title": "Trabajo, Entrevistas y Habilidades Blandas",
+  "explanation_pt": "Objetivo: falar de experiência, habilidades e entrevistas com vocabulário profissional.\nRegra: use blocos como 'tener experiencia en', 'trabajar en equipo', 'cumplir plazos', 'resolver problemas' e 'adaptarse a los cambios'.\nErro comum: dar só adjetivos ('soy bueno') sem citar experiências e habilidades concretas.",
+  "examples": [
+    {
+      "target_sentence": "Tengo experiencia en atención al cliente y resolución de conflictos.",
+      "portuguese_translation": "Tenho experiência em atendimento ao cliente e resolução de conflitos.",
+      "usage_note": "Experiência + áreas de atuação."
+    },
+    {
+      "target_sentence": "Sé trabajar en equipo y cumplir plazos ajustados.",
+      "portuguese_translation": "Sei trabalhar em equipe e cumprir prazos apertados.",
+      "usage_note": "Habilidades com saber + infinitivo."
+    },
+    {
+      "target_sentence": "En la entrevista, intenté demostrar mis habilidades de comunicación.",
+      "portuguese_translation": "Na entrevista, tentei demonstrar minhas habilidades de comunicação.",
+      "usage_note": "Falar sobre a entrevista."
+    }
+  ],
+  "common_pitfall_pt": "Falar de si mesmo só com adjetivos vagos, sem blocos profissionais nem exemplos.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Tenho experiência em atendimento ao cliente e resolução de conflitos.”?",
+      "options": [
+        "Tengo experiencia en atención al cliente y resolución de conflictos.",
+        "Sé trabajar en equipo y cumplir plazos ajustados.",
+        "En la entrevista, intenté demostrar mis habilidades de comunicación."
+      ],
+      "answer": "Tengo experiencia en atención al cliente y resolución de conflictos.",
+      "acceptable_answers": [],
+      "hint_pt": "Experiência + áreas de atuação.",
+      "explanation_pt": "Tengo experiencia en atención al cliente y resolución de conflictos. = Tenho experiência em atendimento ao cliente e resolução de conflitos.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a habilidade profissional.",
+      "prompt": "___ trabajar en equipo sin dificultad.",
+      "options": [],
+      "answer": "Sé",
+      "acceptable_answers": [
+        "Sé",
+        "Se"
+      ],
+      "hint_pt": "Eu sei = 'sé'.",
+      "explanation_pt": "Sé trabajar en equipo sin dificultad.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a expressão que significa cumprir prazos.",
+      "prompt": "Qual é o bloco correto em espanhol?",
+      "options": [
+        "cumplir plazos",
+        "romper plazos",
+        "cambiar plazos",
+        "contar plazos"
+      ],
+      "answer": "cumplir plazos",
+      "acceptable_answers": [],
+      "hint_pt": "Cumprir prazos = 'cumplir (los) plazos'.",
+      "explanation_pt": "cumplir plazos = cumprir prazos.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "cumplir",
+        "ajustados.",
+        "plazos",
+        "equipo",
+        "Sé",
+        "en",
+        "y",
+        "trabajar"
+      ],
+      "answer": "Sé trabajar en equipo y cumplir plazos ajustados.",
+      "acceptable_answers": [],
+      "hint_pt": "Habilidades com saber + infinitivo.",
+      "explanation_pt": "Sé trabajar en equipo y cumplir plazos ajustados. = Sei trabalhar em equipe e cumprir prazos apertados.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Na entrevista, tentei demonstrar minhas habilidades de comunicação.",
+      "options": [],
+      "answer": "En la entrevista, intenté demostrar mis habilidades de comunicación.",
+      "acceptable_answers": [
+        "En la entrevista, intenté demostrar mis habilidades de comunicación."
+      ],
+      "hint_pt": "Falar sobre a entrevista.",
+      "explanation_pt": "En la entrevista, intenté demostrar mis habilidades de comunicación. = Na entrevista, tentei demonstrar minhas habilidades de comunicação.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Tengo experiencia en atención al cliente y resolución de conflictos.",
+      "acceptable_answers": [
+        "Tengo experiencia en atención al cliente y resolución de conflictos."
+      ],
+      "hint_pt": "Experiência + áreas de atuação.",
+      "explanation_pt": "Tengo experiencia en atención al cliente y resolución de conflictos. = Tenho experiência em atendimento ao cliente e resolução de conflitos.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Tengo experiencia en atención al cliente y resolución de conflictos."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a experiência profissional.",
+      "prompt": "Tengo ___ en atención al cliente.",
+      "options": [],
+      "answer": "experiencia",
+      "acceptable_answers": [
+        "experiencia"
+      ],
+      "hint_pt": "Experiência em espanhol é 'experiencia'.",
+      "explanation_pt": "Tengo experiencia en atención al cliente.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

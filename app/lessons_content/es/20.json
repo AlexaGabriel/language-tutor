@@ -1,0 +1,146 @@
+{
+  "title": "Misión: Entrevista de Trabajo",
+  "explanation_pt": "Objetivo: simular uma entrevista ou atualização de projeto usando pretérito perfecto, blocos profissionais e condicionais.\nRegra: apresente experiência com 'he trabajado...', responsabilidade com 'estoy a cargo de...' e hipótese educada com 'si me dieran la oportunidad, aportaría...'.\nErro comum: responder só com adjetivos, sem exemplos concretos nem tempos verbais adequados.",
+  "examples": [
+    {
+      "target_sentence": "He trabajado durante tres años en atención al cliente.",
+      "portuguese_translation": "Trabalhei durante três anos no atendimento ao cliente.",
+      "usage_note": "Experiência com pretérito perfecto."
+    },
+    {
+      "target_sentence": "Actualmente estoy a cargo de la planificación del equipo.",
+      "portuguese_translation": "Atualmente estou encarregado do planejamento da equipe.",
+      "usage_note": "Responsabilidade atual."
+    },
+    {
+      "target_sentence": "Si me dieran la oportunidad, aportaría mi experiencia al proyecto.",
+      "portuguese_translation": "Se me dessem a oportunidade, eu contribuiria com minha experiência no projeto.",
+      "usage_note": "Hipótese educada em entrevista."
+    }
+  ],
+  "common_pitfall_pt": "Falar em geral sem comprovar experiência com ações e sem usar condicional de cortesia.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Trabalhei durante três anos no atendimento ao cliente.”?",
+      "options": [
+        "He trabajado durante tres años en atención al cliente.",
+        "Actualmente estoy a cargo de la planificación del equipo.",
+        "Si me dieran la oportunidad, aportaría mi experiencia al proyecto."
+      ],
+      "answer": "He trabajado durante tres años en atención al cliente.",
+      "acceptable_answers": [],
+      "hint_pt": "Experiência com pretérito perfecto.",
+      "explanation_pt": "He trabajado durante tres años en atención al cliente. = Trabalhei durante três anos no atendimento ao cliente.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a experiência profissional.",
+      "prompt": "___ trabajado en ventas durante dos años.",
+      "options": [],
+      "answer": "He",
+      "acceptable_answers": [
+        "He",
+        "he"
+      ],
+      "hint_pt": "Pretérito perfecto: he + participio.",
+      "explanation_pt": "He trabajado en ventas durante dos años.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase para dizer que está encarregado de uma equipe.",
+      "prompt": "Você quer destacar sua responsabilidade atual. O que diz?",
+      "options": [
+        "Estoy a cargo de un equipo.",
+        "Estoy en cargo de un equipo.",
+        "Estoy bajo cargo de un equipo.",
+        "Estoy por cargo de un equipo."
+      ],
+      "answer": "Estoy a cargo de un equipo.",
+      "acceptable_answers": [],
+      "hint_pt": "A expressão correta é 'estar a cargo de'.",
+      "explanation_pt": "Estoy a cargo de un equipo = Estou encarregado de uma equipe.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "equipo.",
+        "de",
+        "la",
+        "Actualmente",
+        "del",
+        "planificación",
+        "a",
+        "cargo",
+        "estoy"
+      ],
+      "answer": "Actualmente estoy a cargo de la planificación del equipo.",
+      "acceptable_answers": [],
+      "hint_pt": "Responsabilidade atual.",
+      "explanation_pt": "Actualmente estoy a cargo de la planificación del equipo. = Atualmente estou encarregado do planejamento da equipe.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Se me dessem a oportunidade, eu contribuiria com minha experiência no projeto.",
+      "options": [],
+      "answer": "Si me dieran la oportunidad, aportaría mi experiencia al proyecto.",
+      "acceptable_answers": [
+        "Si me dieran la oportunidad, aportaría mi experiencia al proyecto."
+      ],
+      "hint_pt": "Hipótese educada em entrevista.",
+      "explanation_pt": "Si me dieran la oportunidad, aportaría mi experiencia al proyecto. = Se me dessem a oportunidade, eu contribuiria com minha experiência no projeto.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "He trabajado durante tres años en atención al cliente.",
+      "acceptable_answers": [
+        "He trabajado durante tres años en atención al cliente."
+      ],
+      "hint_pt": "Experiência com pretérito perfecto.",
+      "explanation_pt": "He trabajado durante tres años en atención al cliente. = Trabalhei durante três anos no atendimento ao cliente.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "He trabajado durante tres años en atención al cliente."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a hipótese educada.",
+      "prompt": "Si me dieran la oportunidad, ___ mi experiencia al proyecto.",
+      "options": [],
+      "answer": "aportaría",
+      "acceptable_answers": [
+        "aportaría",
+        "aportaria"
+      ],
+      "hint_pt": "Condicional de 'aportar' em eu.",
+      "explanation_pt": "Si me dieran la oportunidad, aportaría mi experiencia al proyecto.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

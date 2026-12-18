@@ -1,0 +1,148 @@
+{
+  "title": "Misión: Debate sobre IA y Sociedad",
+  "explanation_pt": "Objetivo: debater o impacto da IA combinando voz passiva, blocos de opinião e conectores avançados.\nRegra: apresente fatos com 'se han desarrollado...', equilibre com 'por un lado... por otro' e feche com uma tese matizada 'en mi opinión...'.\nErro comum: fazer afirmações radicais sobre a IA sem dados, exemplos ou atenuação.",
+  "examples": [
+    {
+      "target_sentence": "Se han desarrollado sistemas de IA que automatizan tareas repetitivas.",
+      "portuguese_translation": "Foram desenvolvidos sistemas de IA que automatizam tarefas repetitivas.",
+      "usage_note": "Passiva com se + pretérito perfecto."
+    },
+    {
+      "target_sentence": "Por un lado, la IA aumenta la productividad; por otro, plantea riesgos éticos.",
+      "portuguese_translation": "Por um lado, a IA aumenta a produtividade; por outro, levanta riscos éticos.",
+      "usage_note": "Equilíbrio de argumentos."
+    },
+    {
+      "target_sentence": "En mi opinión, es necesario regular su uso sin frenar la innovación.",
+      "portuguese_translation": "Na minha opinião, é necessário regular seu uso sem frear a inovação.",
+      "usage_note": "Tese matizada."
+    }
+  ],
+  "common_pitfall_pt": "Debater com extremos e generalizações sobre a IA sem matizar nem exemplificar.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Foram desenvolvidos sistemas de IA que automatizam tarefas repetitivas.”?",
+      "options": [
+        "Se han desarrollado sistemas de IA que automatizan tareas repetitivas.",
+        "Por un lado, la IA aumenta la productividad; por otro, plantea riesgos éticos.",
+        "En mi opinión, es necesario regular su uso sin frenar la innovación."
+      ],
+      "answer": "Se han desarrollado sistemas de IA que automatizan tareas repetitivas.",
+      "acceptable_answers": [],
+      "hint_pt": "Passiva com se + pretérito perfecto.",
+      "explanation_pt": "Se han desarrollado sistemas de IA que automatizan tareas repetitivas. = Foram desenvolvidos sistemas de IA que automatizam tarefas repetitivas.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a passiva com se.",
+      "prompt": "Se ___ publicado nuevos estudios sobre la IA.",
+      "options": [],
+      "answer": "han",
+      "acceptable_answers": [
+        "han"
+      ],
+      "hint_pt": "Sujeito plural 'estudios' pede 'han'.",
+      "explanation_pt": "Se han publicado nuevos estudios sobre la IA.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase com atenuação adequada para um debate.",
+      "prompt": "Qual afirmação mantém um tom acadêmico?",
+      "options": [
+        "En cierta medida, la IA puede mejorar la educación.",
+        "La IA siempre mejora la educación.",
+        "La IA nunca sirve para la educación.",
+        "La IA es perfecta para la educación."
+      ],
+      "answer": "En cierta medida, la IA puede mejorar la educación.",
+      "acceptable_answers": [],
+      "hint_pt": "'En cierta medida' e 'puede' moderam a tese.",
+      "explanation_pt": "En cierta medida = Em certa medida.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "plantea",
+        "éticos.",
+        "productividad;",
+        "la",
+        "por",
+        "aumenta",
+        "otro,",
+        "la",
+        "Por",
+        "lado,",
+        "un",
+        "IA",
+        "riesgos"
+      ],
+      "answer": "Por un lado, la IA aumenta la productividad; por otro, plantea riesgos éticos.",
+      "acceptable_answers": [],
+      "hint_pt": "Equilíbrio de argumentos.",
+      "explanation_pt": "Por un lado, la IA aumenta la productividad; por otro, plantea riesgos éticos. = Por um lado, a IA aumenta a produtividade; por outro, levanta riscos éticos.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Na minha opinião, é necessário regular seu uso sem frear a inovação.",
+      "options": [],
+      "answer": "En mi opinión, es necesario regular su uso sin frenar la innovación.",
+      "acceptable_answers": [
+        "En mi opinión, es necesario regular su uso sin frenar la innovación."
+      ],
+      "hint_pt": "Tese matizada.",
+      "explanation_pt": "En mi opinión, es necesario regular su uso sin frenar la innovación. = Na minha opinião, é necessário regular seu uso sem frear a inovação.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Se han desarrollado sistemas de IA que automatizan tareas repetitivas.",
+      "acceptable_answers": [
+        "Se han desarrollado sistemas de IA que automatizan tareas repetitivas."
+      ],
+      "hint_pt": "Passiva com se + pretérito perfecto.",
+      "explanation_pt": "Se han desarrollado sistemas de IA que automatizan tareas repetitivas. = Foram desenvolvidos sistemas de IA que automatizam tarefas repetitivas.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Se han desarrollado sistemas de IA que automatizan tareas repetitivas."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o contraste formal.",
+      "prompt": "La tecnología es útil; ___, requiere control.",
+      "options": [],
+      "answer": "sin embargo",
+      "acceptable_answers": [
+        "sin embargo"
+      ],
+      "hint_pt": "Duas palavras formais para contraste.",
+      "explanation_pt": "La tecnología es útil; sin embargo, requiere control.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

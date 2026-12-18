@@ -1,0 +1,144 @@
+{
+  "title": "Opinión, Debate y Matices",
+  "explanation_pt": "Objetivo: argumentar com expressões de opinião, acordo parcial, dúvida e matizes.\nRegra: 'por un lado... por otro', 'hasta cierto punto', 'cabe destacar que', 'es discutible' e 'sin lugar a dudas' ajustam a força do argumento.\nErro comum: usar extremos ('siempre', 'nunca') quando o contexto pede nuance.",
+  "examples": [
+    {
+      "target_sentence": "Por un lado, la medida reduce costes; por otro, puede afectar la calidad.",
+      "portuguese_translation": "Por um lado, a medida reduz custos; por outro, pode afetar a qualidade.",
+      "usage_note": "Equilíbrio com por un lado... por otro."
+    },
+    {
+      "target_sentence": "Hasta cierto punto estoy de acuerdo, aunque faltan datos.",
+      "portuguese_translation": "Até certo ponto concordo, embora faltem dados.",
+      "usage_note": "Concordância parcial."
+    },
+    {
+      "target_sentence": "Cabe destacar que la participación ciudadana fue clave.",
+      "portuguese_translation": "Cabe destacar que a participação cidadã foi fundamental.",
+      "usage_note": "Ênfase formal."
+    }
+  ],
+  "common_pitfall_pt": "Argumentar em termos absolutos e não modular a certeza.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Por um lado, a medida reduz custos; por outro, pode afetar a qualidade.”?",
+      "options": [
+        "Por un lado, la medida reduce costes; por otro, puede afectar la calidad.",
+        "Hasta cierto punto estoy de acuerdo, aunque faltan datos.",
+        "Cabe destacar que la participación ciudadana fue clave."
+      ],
+      "answer": "Por un lado, la medida reduce costes; por otro, puede afectar la calidad.",
+      "acceptable_answers": [],
+      "hint_pt": "Equilíbrio com por un lado... por otro.",
+      "explanation_pt": "Por un lado, la medida reduce costes; por otro, puede afectar la calidad. = Por um lado, a medida reduz custos; por outro, pode afetar a qualidade.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a concordância parcial.",
+      "prompt": "___ cierto punto, tienes razón.",
+      "options": [],
+      "answer": "Hasta",
+      "acceptable_answers": [
+        "Hasta"
+      ],
+      "hint_pt": "Até certo ponto = hasta cierto punto.",
+      "explanation_pt": "Hasta cierto punto, tienes razón.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a expressão que marca dúvida.",
+      "prompt": "Qual fórmula introduz uma afirmação discutível?",
+      "options": [
+        "Es discutible.",
+        "Sin duda.",
+        "Siempre.",
+        "Nunca."
+      ],
+      "answer": "Es discutible.",
+      "acceptable_answers": [],
+      "hint_pt": "'Es discutible' relativiza a afirmação.",
+      "explanation_pt": "Es discutible = É discutível.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "punto",
+        "acuerdo,",
+        "cierto",
+        "Hasta",
+        "estoy",
+        "aunque",
+        "faltan",
+        "datos.",
+        "de"
+      ],
+      "answer": "Hasta cierto punto estoy de acuerdo, aunque faltan datos.",
+      "acceptable_answers": [],
+      "hint_pt": "Concordância parcial.",
+      "explanation_pt": "Hasta cierto punto estoy de acuerdo, aunque faltan datos. = Até certo ponto concordo, embora faltem dados.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Cabe destacar que a participação cidadã foi fundamental.",
+      "options": [],
+      "answer": "Cabe destacar que la participación ciudadana fue clave.",
+      "acceptable_answers": [
+        "Cabe destacar que la participación ciudadana fue clave."
+      ],
+      "hint_pt": "Ênfase formal.",
+      "explanation_pt": "Cabe destacar que la participación ciudadana fue clave. = Cabe destacar que a participação cidadã foi fundamental.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Por un lado, la medida reduce costes; por otro, puede afectar la calidad.",
+      "acceptable_answers": [
+        "Por un lado, la medida reduce costes; por otro, puede afectar la calidad."
+      ],
+      "hint_pt": "Equilíbrio com por un lado... por otro.",
+      "explanation_pt": "Por un lado, la medida reduce costes; por otro, puede afectar la calidad. = Por um lado, a medida reduz custos; por outro, pode afetar a qualidade.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Por un lado, la medida reduce costes; por otro, puede afectar la calidad."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a ênfase formal.",
+      "prompt": "___ destacar que los resultados son preliminares.",
+      "options": [],
+      "answer": "Cabe",
+      "acceptable_answers": [
+        "Cabe"
+      ],
+      "hint_pt": "Cabe destacar que = vale destacar que.",
+      "explanation_pt": "Cabe destacar que los resultados son preliminares.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

@@ -1,87 +1,2127 @@
 {
   "version": 1,
-  "languages": ["en"],
+  "languages": [
+    "en",
+    "es"
+  ],
   "questions": [
-    {"id": "en-a1-g1", "lang": "en", "level": "A1", "skill": "grammar", "topic_key": "verb-to-be", "topic_label_pt": "Verb to Be", "prompt": "She ___ a doctor.", "options": ["is", "are", "am", "be"], "answer": "is", "explanation_pt": "Com 'she' usamos 'is': She is a doctor."},
-    {"id": "en-a1-g2", "lang": "en", "level": "A1", "skill": "grammar", "topic_key": "present-simple", "topic_label_pt": "Present Simple", "prompt": "He ___ to school by bus every day.", "options": ["go", "goes", "going", "gone"], "answer": "goes", "explanation_pt": "Com he/she/it, o verbo no presente simples ganha -s: He goes."},
-    {"id": "en-a1-g3", "lang": "en", "level": "A1", "skill": "grammar", "topic_key": "plurals", "topic_label_pt": "Plurais irregulares", "prompt": "I have two ___ at home.", "options": ["childs", "children", "childes", "child"], "answer": "children", "explanation_pt": "'Child' tem plural irregular: child → children."},
-    {"id": "en-a1-g4", "lang": "en", "level": "A1", "skill": "grammar", "topic_key": "prepositions-time", "topic_label_pt": "Preposições de tempo", "prompt": "The class starts ___ 9 o'clock.", "options": ["in", "on", "at", "of"], "answer": "at", "explanation_pt": "Para horas exatas usamos 'at': at 9 o'clock."},
-    {"id": "en-a1-v1", "lang": "en", "level": "A1", "skill": "vocab", "topic_key": "restaurant", "topic_label_pt": "Vocabulário de restaurante", "prompt": "You are at a restaurant and want to pay. You ask for the ___.", "options": ["bill", "book", "food", "chair"], "answer": "bill", "explanation_pt": "'Bill' é a conta que você paga no restaurante."},
-    {"id": "en-a1-v2", "lang": "en", "level": "A1", "skill": "vocab", "topic_key": "family", "topic_label_pt": "Família", "prompt": "My mother's sister is my ___.", "options": ["cousin", "niece", "aunt", "wife"], "answer": "aunt", "explanation_pt": "A irmã da mãe é a 'aunt' (tia)."},
-    {"id": "en-a1-v3", "lang": "en", "level": "A1", "skill": "vocab", "topic_key": "time-numbers", "topic_label_pt": "Horas e números", "prompt": "'It's half past seven.' That means:", "options": ["7:15", "5:30", "8:30", "7:30"], "answer": "7:30", "explanation_pt": "'Half past seven' = 7h30."},
-    {"id": "en-a1-v4", "lang": "en", "level": "A1", "skill": "vocab", "topic_key": "antonyms", "topic_label_pt": "Antônimos básicos", "prompt": "The opposite of 'hot' is ___.", "options": ["cold", "big", "new", "fast"], "answer": "cold", "explanation_pt": "'Hot' (quente) é o oposto de 'cold' (frio)."},
-    {"id": "en-a1-r1", "lang": "en", "level": "A1", "skill": "reading", "topic_key": "reading-short-message", "topic_label_pt": "Leitura de mensagens curtas", "passage": "Hi Tom, I'm at the beach with Ana. We are swimming and the water is warm. See you at 7!", "prompt": "Where is the writer?", "options": ["At the beach", "At home", "At school", "At a café"], "answer": "At the beach", "explanation_pt": "O texto diz 'I'm at the beach'."},
-    {"id": "en-a1-r2", "lang": "en", "level": "A1", "skill": "reading", "topic_key": "reading-routine", "topic_label_pt": "Leitura de rotina", "passage": "Lucy gets up at 6. She eats breakfast and goes to work by bus. She arrives at work at 8:30.", "prompt": "How does Lucy go to work?", "options": ["By car", "By bus", "On foot", "By bike"], "answer": "By bus", "explanation_pt": "O texto diz: 'goes to work by bus'."},
-    {"id": "en-a1-l1", "lang": "en", "level": "A1", "skill": "listening", "topic_key": "listening-message", "topic_label_pt": "Escuta: recados simples", "audio_text": "Hello. This is Anna. Please call me at five o'clock.", "prompt": "When should you call Anna?", "options": ["At six o'clock", "At eight o'clock", "At five o'clock", "At seven o'clock"], "answer": "At five o'clock", "explanation_pt": "Anna pede para ligar às cinco: 'at five o'clock'."},
-    {"id": "en-a1-l2", "lang": "en", "level": "A1", "skill": "listening", "topic_key": "listening-travel", "topic_label_pt": "Escuta: viagem", "audio_text": "The train leaves at nine o'clock. It goes to London. Please have your ticket ready.", "prompt": "Where does the train go?", "options": ["To Paris", "To London", "To Madrid", "To Rome"], "answer": "To London", "explanation_pt": "O anúncio diz que o trem vai para Londres."},
-
-    {"id": "en-a2-g1", "lang": "en", "level": "A2", "skill": "grammar", "topic_key": "past-simple", "topic_label_pt": "Past Simple irregular", "prompt": "Yesterday we ___ to the museum.", "options": ["go", "gone", "went", "going"], "answer": "went", "explanation_pt": "Com 'yesterday' usamos passado simples: go → went."},
-    {"id": "en-a2-g2", "lang": "en", "level": "A2", "skill": "grammar", "topic_key": "comparatives", "topic_label_pt": "Comparativos", "prompt": "This book is ___ than that one.", "options": ["interestingest", "most interesting", "interests", "more interesting"], "answer": "more interesting", "explanation_pt": "Adjetivos longos usam 'more ... than' no comparativo."},
-    {"id": "en-a2-g3", "lang": "en", "level": "A2", "skill": "grammar", "topic_key": "quantifiers", "topic_label_pt": "Some / Any", "prompt": "There aren't ___ eggs in the fridge.", "options": ["some", "a", "any", "an"], "answer": "any", "explanation_pt": "Em frases negativas usamos 'any' com substantivos contáveis."},
-    {"id": "en-a2-g4", "lang": "en", "level": "A2", "skill": "grammar", "topic_key": "present-continuous", "topic_label_pt": "Present Continuous", "prompt": "Look! It ___ raining. We need an umbrella.", "options": ["are", "is", "am", "be"], "answer": "is", "explanation_pt": "Ação acontecendo agora com 'it': It is raining."},
-    {"id": "en-a2-v1", "lang": "en", "level": "A2", "skill": "vocab", "topic_key": "travel-documents", "topic_label_pt": "Documentos de viagem", "prompt": "Before boarding an international flight, you show your ___.", "options": ["umbrella", "passport", "keys", "glasses"], "answer": "passport", "explanation_pt": "Para voar para outro país você mostra o passaporte."},
-    {"id": "en-a2-v2", "lang": "en", "level": "A2", "skill": "vocab", "topic_key": "verb-meanings", "topic_label_pt": "Significado de verbos", "prompt": "What does 'borrow' mean?", "options": ["To buy something", "To take something and return it later", "To sell something", "To break something"], "answer": "To take something and return it later", "explanation_pt": "'Borrow' é pegar algo emprestado para devolver depois."},
-    {"id": "en-a2-v3", "lang": "en", "level": "A2", "skill": "vocab", "topic_key": "travel-actions", "topic_label_pt": "Ações de viagem", "prompt": "The departure of a plane is when it ___.", "options": ["arrives", "lands", "waits", "leaves"], "answer": "leaves", "explanation_pt": "'Departure' é o momento em que o avião parte."},
-    {"id": "en-a2-v4", "lang": "en", "level": "A2", "skill": "vocab", "topic_key": "table-requests", "topic_label_pt": "Pedidos à mesa", "prompt": "Please ___ me the salt.", "options": ["pass", "push", "throw", "take away"], "answer": "pass", "explanation_pt": "'Pass me the salt' é o pedido natural à mesa."},
-    {"id": "en-a2-r1", "lang": "en", "level": "A2", "skill": "reading", "topic_key": "reading-email", "topic_label_pt": "Leitura de e-mail", "passage": "Hi Sam, I bought a new bike yesterday because my old one broke. I rode it to work today and it was faster than the bus.", "prompt": "Why did the writer buy a new bike?", "options": ["Because he lost the old one", "Because his old bike broke", "Because it was a gift", "Because he wants to race"], "answer": "Because his old bike broke", "explanation_pt": "O e-mail diz: 'my old one broke'."},
-    {"id": "en-a2-r2", "lang": "en", "level": "A2", "skill": "reading", "topic_key": "reading-notice", "topic_label_pt": "Leitura de avisos", "passage": "NOTICE: The library closes at 6 p.m. on Fridays. All books must be returned before closing time.", "prompt": "On Friday, when must the books be returned?", "options": ["At 8 p.m.", "On Monday", "Before 6 p.m.", "At 7 p.m."], "answer": "Before 6 p.m.", "explanation_pt": "O aviso manda devolver antes do fechamento às 18h de sexta."},
-    {"id": "en-a2-l1", "lang": "en", "level": "A2", "skill": "listening", "topic_key": "listening-announcement", "topic_label_pt": "Escuta: anúncios", "audio_text": "Passengers for flight BA204 to New York, please go to gate 12. Boarding starts in ten minutes.", "prompt": "Which gate should the passengers go to?", "options": ["Gate 2", "Gate 20", "Gate 21", "Gate 12"], "answer": "Gate 12", "explanation_pt": "O anúncio indica o portão 12 ('gate 12')."},
-    {"id": "en-a2-l2", "lang": "en", "level": "A2", "skill": "listening", "topic_key": "listening-voicemail", "topic_label_pt": "Escuta: recados de voz", "audio_text": "Hi, this is Mark. I can't come to dinner tonight because I have to work late. Please call me tomorrow.", "prompt": "Why can't Mark come to dinner?", "options": ["He is sick", "He has to work late", "There is too much traffic", "He lost his wallet"], "answer": "He has to work late", "explanation_pt": "Mark diz: 'I have to work late'."},
-
-    {"id": "en-b1-g1", "lang": "en", "level": "B1", "skill": "grammar", "topic_key": "present-perfect", "topic_label_pt": "Present Perfect vs. Past Simple", "prompt": "I ___ here since 2019.", "options": ["live", "lived", "have lived", "am live"], "answer": "have lived", "explanation_pt": "'Since 2019' pede presente perfeito: ação que começou no passado e continua."},
-    {"id": "en-b1-g2", "lang": "en", "level": "B1", "skill": "grammar", "topic_key": "since-for", "topic_label_pt": "Since / For", "prompt": "She has worked there ___ five years.", "options": ["since", "from", "for", "by"], "answer": "for", "explanation_pt": "Com duração ('five years') usamos 'for'; 'since' pede um ponto no tempo."},
-    {"id": "en-b1-g3", "lang": "en", "level": "B1", "skill": "grammar", "topic_key": "future-going-to", "topic_label_pt": "Will vs. Going to", "prompt": "Watch out! You ___ drop your phone!", "options": ["will to", "gone to", "are going to", "go to"], "answer": "are going to", "explanation_pt": "Ação iminente diante dos olhos pede 'going to'."},
-    {"id": "en-b1-g4", "lang": "en", "level": "B1", "skill": "grammar", "topic_key": "conditionals-linking", "topic_label_pt": "Conditionals & Linking Words", "prompt": "If it rains tomorrow, we ___ at home.", "options": ["would stay", "stayed", "stay yesterday", "will stay"], "answer": "will stay", "explanation_pt": "Condicional real de futuro: If + presente, will + infinitivo."},
-    {"id": "en-b1-v1", "lang": "en", "level": "B1", "skill": "vocab", "topic_key": "phrasal-verbs-meetings", "topic_label_pt": "Phrasal verbs de reuniões", "prompt": "We need to put off the meeting. That means we need to ___ it.", "options": ["delay", "attend", "forget", "cancel forever"], "answer": "delay", "explanation_pt": "'Put off' significa adiar, não cancelar para sempre."},
-    {"id": "en-b1-v2", "lang": "en", "level": "B1", "skill": "vocab", "topic_key": "phrasal-verbs-care", "topic_label_pt": "Phrasal verbs de cuidado", "prompt": "Can you look after the children this afternoon? (= ___ them)", "options": ["wait for", "look for", "turn into", "take care of"], "answer": "take care of", "explanation_pt": "'Look after someone' = cuidar de alguém."},
-    {"id": "en-b1-v3", "lang": "en", "level": "B1", "skill": "vocab", "topic_key": "breakdown", "topic_label_pt": "Vocabulário de problemas", "prompt": "My car broke down on the highway. That means it ___.", "options": ["got faster", "stopped working", "ran out of fuel only", "became new"], "answer": "stopped working", "explanation_pt": "'Break down' (carro) = parar de funcionar."},
-    {"id": "en-b1-v4", "lang": "en", "level": "B1", "skill": "vocab", "topic_key": "connectors", "topic_label_pt": "Conectores", "prompt": "I was very tired, ___ I finished the project.", "options": ["because", "although", "so", "unless"], "answer": "so", "explanation_pt": "'So' liga causa e consequência: estava cansado, então terminei."},
-    {"id": "en-b1-r1", "lang": "en", "level": "B1", "skill": "reading", "topic_key": "reading-story", "topic_label_pt": "Leitura de narrativa", "passage": "Last year, Daniel lost his job. He studied programming at night and built small apps on weekends. After six months, a technology company offered him a job.", "prompt": "What did Daniel do after losing his job?", "options": ["He traveled abroad", "He sold his house", "He studied programming", "He bought a company"], "answer": "He studied programming", "explanation_pt": "Daniel estudou programação à noite e montou apps nos fins de semana."},
-    {"id": "en-b1-r2", "lang": "en", "level": "B1", "skill": "reading", "topic_key": "reading-invitation", "topic_label_pt": "Leitura de convites", "passage": "Dear Paula, would you like to join us for dinner on Saturday? We are celebrating my sister's graduation. Please let me know by Thursday.", "prompt": "Why is there a dinner on Saturday?", "options": ["A birthday party", "A graduation celebration", "A wedding", "A new job"], "answer": "A graduation celebration", "explanation_pt": "O jantar celebra a formatura ('graduation') da irmã."},
-    {"id": "en-b1-l1", "lang": "en", "level": "B1", "skill": "listening", "topic_key": "listening-station", "topic_label_pt": "Escuta: estação", "audio_text": "Attention passengers. The train to Chicago is delayed by twenty minutes because of the snow. We apologize for the inconvenience.", "prompt": "Why is the train delayed?", "options": ["Because of traffic", "Because of the snow", "Because of rain", "Because of a technical problem"], "answer": "Because of the snow", "explanation_pt": "O atraso é 'because of the snow'."},
-    {"id": "en-b1-l2", "lang": "en", "level": "B1", "skill": "listening", "topic_key": "listening-interview", "topic_label_pt": "Escuta: entrevista", "audio_text": "Interviewer: Why did you start running last year? Woman: I started because I wanted more energy during the day, and it really worked.", "prompt": "Why did the woman start running?", "options": ["To win a prize", "To make new friends", "To have more energy", "To lose her job stress entirely"], "answer": "To have more energy", "explanation_pt": "Ela começou a correr para ter mais energia durante o dia."},
-
-    {"id": "en-b2-g1", "lang": "en", "level": "B2", "skill": "grammar", "topic_key": "passive-voice", "topic_label_pt": "Passive Voice & Reported Speech", "prompt": "The report ___ tomorrow morning.", "options": ["will publish", "publishes itself", "will be published", "will publishing"], "answer": "will be published", "explanation_pt": "Futuro na voz passiva: will be + particípio."},
-    {"id": "en-b2-g2", "lang": "en", "level": "B2", "skill": "grammar", "topic_key": "second-conditional", "topic_label_pt": "Second Conditional", "prompt": "If I ___ rich, I would travel around the world.", "options": ["were", "am", "will be", "be"], "answer": "were", "explanation_pt": "No segundo condicional, 'be' vira 'were' para todas as pessoas."},
-    {"id": "en-b2-g3", "lang": "en", "level": "B2", "skill": "grammar", "topic_key": "reported-speech", "topic_label_pt": "Reported Speech", "prompt": "He said that he ___ busy that day.", "options": ["is", "be", "was been", "was"], "answer": "was", "explanation_pt": "No discurso indireto, o presente simples volta para o passado: is → was."},
-    {"id": "en-b2-g4", "lang": "en", "level": "B2", "skill": "grammar", "topic_key": "modal-perfect", "topic_label_pt": "Modais perfeitos", "prompt": "She failed the exam. She ___ harder.", "options": ["must to have studied", "should have studied", "will have studied", "should to study"], "answer": "should have studied", "explanation_pt": "Arrependimento sobre o passado: should have + particípio."},
-    {"id": "en-b2-v1", "lang": "en", "level": "B2", "skill": "vocab", "topic_key": "work-deadline", "topic_label_pt": "Vocabulário de trabalho", "prompt": "What is a 'deadline'?", "options": ["A long holiday", "The time by which something must be done", "A type of meeting", "A salary increase"], "answer": "The time by which something must be done", "explanation_pt": "'Deadline' é o prazo final para entregar algo."},
-    {"id": "en-b2-v2", "lang": "en", "level": "B2", "skill": "vocab", "topic_key": "collocations-effort", "topic_label_pt": "Colocações", "prompt": "You need to ___ an effort if you want to improve.", "options": ["do", "give", "take", "make"], "answer": "make", "explanation_pt": "A colocação natural é 'make an effort'."},
-    {"id": "en-b2-v3", "lang": "en", "level": "B2", "skill": "vocab", "topic_key": "run-out-of", "topic_label_pt": "Run out of", "prompt": "'We've run out of milk.' That means we ___ any left.", "options": ["don't have", "want to buy", "just bought", "prefer"], "answer": "don't have", "explanation_pt": "'Run out of' = acabar, não ter mais."},
-    {"id": "en-b2-v4", "lang": "en", "level": "B2", "skill": "vocab", "topic_key": "formal-synonyms", "topic_label_pt": "Sinônimos formais", "prompt": "In a formal text, 'purchase' means ___.", "options": ["sell", "borrow", "buy", "fix"], "answer": "buy", "explanation_pt": "'Purchase' é a forma formal de 'buy' (comprar)."},
-    {"id": "en-b2-r1", "lang": "en", "level": "B2", "skill": "reading", "topic_key": "reading-article", "topic_label_pt": "Leitura de artigo", "passage": "Some managers fear that remote work reduces collaboration. Recent studies, however, show similar productivity at home and in the office. The real challenge is not the location, but clear goals and trust between teams.", "prompt": "What is the author's main idea?", "options": ["Remote work always fails", "Offices are becoming useless", "Working from home is illegal", "Clear goals matter more than location"], "answer": "Clear goals matter more than location", "explanation_pt": "O autor conclui que o desafio são metas claras, não o local."},
-    {"id": "en-b2-r2", "lang": "en", "level": "B2", "skill": "reading", "topic_key": "reading-review", "topic_label_pt": "Leitura de avaliações", "passage": "The room was spotless and the staff were very friendly. Unfortunately, street noise kept me awake most of the night, so I probably won't return.", "prompt": "What is the reviewer's main complaint?", "options": ["The room was dirty", "The staff were rude", "Street noise at night", "The breakfast was expensive"], "answer": "Street noise at night", "explanation_pt": "A reclamação é o barulho da rua durante a noite."},
-    {"id": "en-b2-l1", "lang": "en", "level": "B2", "skill": "listening", "topic_key": "listening-business", "topic_label_pt": "Escuta: negócios", "audio_text": "Our sales rose last quarter, even though online prices went up. The main reason was our new delivery system, which brought orders to customers much faster.", "prompt": "Why did sales rise?", "options": ["Prices went down", "A new delivery system", "A big advertising campaign", "More shops opened"], "answer": "A new delivery system", "explanation_pt": "As vendas subiram por causa do novo sistema de entregas mais rápido."},
-    {"id": "en-b2-l2", "lang": "en", "level": "B2", "skill": "listening", "topic_key": "listening-airport", "topic_label_pt": "Escuta: aeroporto", "audio_text": "Passengers on flight 88: your flight has been delayed by two hours. Please go to the transfer desk to rebook your connection.", "prompt": "What should the passengers do?", "options": ["Board immediately", "Collect their luggage now", "Go to the transfer desk", "Wait at gate 88"], "answer": "Go to the transfer desk", "explanation_pt": "O anúncio manda ir ao balcão de transferências para remarcar a conexão."},
-
-    {"id": "en-c1-g1", "lang": "en", "level": "C1", "skill": "grammar", "topic_key": "inversion", "topic_label_pt": "Inversão", "prompt": "Not only ___ late for the meeting, but he also forgot the files.", "options": ["he was", "was he", "did he was", "is he was"], "answer": "was he", "explanation_pt": "Com 'Not only' no início, verbo e sujeito invertem: was he."},
-    {"id": "en-c1-g2", "lang": "en", "level": "C1", "skill": "grammar", "topic_key": "mixed-conditional", "topic_label_pt": "Condicionais mistos", "prompt": "If I had studied medicine, I ___ a doctor now.", "options": ["would be", "would have been", "am being", "was"], "answer": "would be", "explanation_pt": "Condicional misto: passado hipotético (had studied) com resultado presente (would be now)."},
-    {"id": "en-c1-g3", "lang": "en", "level": "C1", "skill": "grammar", "topic_key": "perfect-continuous", "topic_label_pt": "Perfect Continuous", "prompt": "By next June, Mark ___ at the company for ten years.", "options": ["works", "will work", "is working since", "will have been working"], "answer": "will have been working", "explanation_pt": "Duração até um ponto futuro pede futuro perfeito contínuo."},
-    {"id": "en-c1-g4", "lang": "en", "level": "C1", "skill": "grammar", "topic_key": "subjunctive", "topic_label_pt": "Subjuntivo formal", "prompt": "The board insists that every manager ___ present at the meeting.", "options": ["is", "be", "will be", "being"], "answer": "be", "explanation_pt": "Após verbos de exigência (insist), o subjuntivo formal usa a forma base: be."},
-    {"id": "en-c1-v1", "lang": "en", "level": "C1", "skill": "vocab", "topic_key": "collocations-threat", "topic_label_pt": "Colocações avançadas", "prompt": "Pollution ___ a serious threat to coastal towns.", "options": ["makes", "does", "poses", "gives"], "answer": "poses", "explanation_pt": "A colocação idiomática é 'pose a threat'."},
-    {"id": "en-c1-v2", "lang": "en", "level": "C1", "skill": "vocab", "topic_key": "advanced-adjectives", "topic_label_pt": "Adjetivos avançados", "prompt": "A 'meticulous' researcher is someone who is ___.", "options": ["very fast", "extremely careful about details", "always late", "afraid of people"], "answer": "extremely careful about details", "explanation_pt": "'Meticulous' descreve quem é extremamente cuidadoso com detalhes."},
-    {"id": "en-c1-v3", "lang": "en", "level": "C1", "skill": "vocab", "topic_key": "in-spite-of", "topic_label_pt": "In spite of", "prompt": "In spite ___ the rain, the match continued.", "options": ["of", "despite", "for", "to"], "answer": "of", "explanation_pt": "A construção é 'in spite of' + substantivo."},
-    {"id": "en-c1-v4", "lang": "en", "level": "C1", "skill": "vocab", "topic_key": "formal-register", "topic_label_pt": "Registro formal", "prompt": "In formal writing, 'commence' means ___.", "options": ["begin", "end", "postpone", "avoid"], "answer": "begin", "explanation_pt": "'Commence' é 'begin' em registro formal (começar)."},
-    {"id": "en-c1-r1", "lang": "en", "level": "C1", "skill": "reading", "topic_key": "reading-editorial", "topic_label_pt": "Leitura de editorial", "passage": "Regulating AI-generated art is tempting, yet heavy-handed rules could punish small creators while barely touching large platforms. A lighter approach — transparency labels and clear ownership — might protect both audiences and artists without freezing a young field in place.", "prompt": "What is the author's stance on regulation?", "options": ["Art should be banned entirely", "Only large companies need rules", "Heavy regulation would help small creators most", "Light, transparency-based rules are preferable"], "answer": "Light, transparency-based rules are preferable", "explanation_pt": "O autor defende regras leves, com transparência, em vez de regulação pesada."},
-    {"id": "en-c1-r2", "lang": "en", "level": "C1", "skill": "reading", "topic_key": "reading-study", "topic_label_pt": "Leitura de estudo", "passage": "In a study of 120 adults, participants who slept at least seven hours consolidated new vocabulary significantly better than those who slept five. The effect was strongest when sleep followed study within three hours.", "prompt": "According to the study, when was the effect strongest?", "options": ["When participants studied in the morning", "When sleep followed study within three hours", "When participants drank coffee", "When there were more than 120 adults"], "answer": "When sleep followed study within three hours", "explanation_pt": "O efeito foi maior quando o sono veio até 3h após o estudo."},
-    {"id": "en-c1-l1", "lang": "en", "level": "C1", "skill": "listening", "topic_key": "listening-lecture", "topic_label_pt": "Escuta: palestra", "audio_text": "These results show a correlation between ice-cream sales and sunburn. But correlation is not causation: both rise simply because summer brings more people outdoors.", "prompt": "What is the speaker warning about?", "options": ["Ice cream causes sunburn", "Summer should be avoided", "Correlation does not prove causation", "More research is impossible"], "answer": "Correlation does not prove causation", "explanation_pt": "O palestrante alerta: correlação não é causalidade."},
-    {"id": "en-c1-l2", "lang": "en", "level": "C1", "skill": "listening", "topic_key": "listening-interview-nuance", "topic_label_pt": "Escuta: entrevista com nuance", "audio_text": "Interviewer: Do time-saving apps really save time? Guest: Ironically, the better the apps get, the more tasks we voluntarily take on — so we end up feeling busier than before.", "prompt": "What is the irony mentioned by the guest?", "options": ["Apps are getting worse", "People take on more tasks, so they feel busier", "Interviewers never save time", "Technology has stopped improving"], "answer": "People take on more tasks, so they feel busier", "explanation_pt": "A ironia: apps que economizam tempo geram mais tarefas — e mais sensação de ocupação."}
+    {
+      "id": "en-a1-g1",
+      "lang": "en",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "verb-to-be",
+      "topic_label_pt": "Verb to Be",
+      "prompt": "She ___ a doctor.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "answer": "is",
+      "explanation_pt": "Com 'she' usamos 'is': She is a doctor."
+    },
+    {
+      "id": "en-a1-g2",
+      "lang": "en",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "present-simple",
+      "topic_label_pt": "Present Simple",
+      "prompt": "He ___ to school by bus every day.",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "gone"
+      ],
+      "answer": "goes",
+      "explanation_pt": "Com he/she/it, o verbo no presente simples ganha -s: He goes."
+    },
+    {
+      "id": "en-a1-g3",
+      "lang": "en",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "plurals",
+      "topic_label_pt": "Plurais irregulares",
+      "prompt": "I have two ___ at home.",
+      "options": [
+        "childs",
+        "children",
+        "childes",
+        "child"
+      ],
+      "answer": "children",
+      "explanation_pt": "'Child' tem plural irregular: child → children."
+    },
+    {
+      "id": "en-a1-g4",
+      "lang": "en",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "prepositions-time",
+      "topic_label_pt": "Preposições de tempo",
+      "prompt": "The class starts ___ 9 o'clock.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "of"
+      ],
+      "answer": "at",
+      "explanation_pt": "Para horas exatas usamos 'at': at 9 o'clock."
+    },
+    {
+      "id": "en-a1-v1",
+      "lang": "en",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "restaurant",
+      "topic_label_pt": "Vocabulário de restaurante",
+      "prompt": "You are at a restaurant and want to pay. You ask for the ___.",
+      "options": [
+        "bill",
+        "book",
+        "food",
+        "chair"
+      ],
+      "answer": "bill",
+      "explanation_pt": "'Bill' é a conta que você paga no restaurante."
+    },
+    {
+      "id": "en-a1-v2",
+      "lang": "en",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "family",
+      "topic_label_pt": "Família",
+      "prompt": "My mother's sister is my ___.",
+      "options": [
+        "cousin",
+        "niece",
+        "aunt",
+        "wife"
+      ],
+      "answer": "aunt",
+      "explanation_pt": "A irmã da mãe é a 'aunt' (tia)."
+    },
+    {
+      "id": "en-a1-v3",
+      "lang": "en",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "time-numbers",
+      "topic_label_pt": "Horas e números",
+      "prompt": "'It's half past seven.' That means:",
+      "options": [
+        "7:15",
+        "5:30",
+        "8:30",
+        "7:30"
+      ],
+      "answer": "7:30",
+      "explanation_pt": "'Half past seven' = 7h30."
+    },
+    {
+      "id": "en-a1-v4",
+      "lang": "en",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "antonyms",
+      "topic_label_pt": "Antônimos básicos",
+      "prompt": "The opposite of 'hot' is ___.",
+      "options": [
+        "cold",
+        "big",
+        "new",
+        "fast"
+      ],
+      "answer": "cold",
+      "explanation_pt": "'Hot' (quente) é o oposto de 'cold' (frio)."
+    },
+    {
+      "id": "en-a1-r1",
+      "lang": "en",
+      "level": "A1",
+      "skill": "reading",
+      "topic_key": "reading-short-message",
+      "topic_label_pt": "Leitura de mensagens curtas",
+      "passage": "Hi Tom, I'm at the beach with Ana. We are swimming and the water is warm. See you at 7!",
+      "prompt": "Where is the writer?",
+      "options": [
+        "At the beach",
+        "At home",
+        "At school",
+        "At a café"
+      ],
+      "answer": "At the beach",
+      "explanation_pt": "O texto diz 'I'm at the beach'."
+    },
+    {
+      "id": "en-a1-r2",
+      "lang": "en",
+      "level": "A1",
+      "skill": "reading",
+      "topic_key": "reading-routine",
+      "topic_label_pt": "Leitura de rotina",
+      "passage": "Lucy gets up at 6. She eats breakfast and goes to work by bus. She arrives at work at 8:30.",
+      "prompt": "How does Lucy go to work?",
+      "options": [
+        "By car",
+        "By bus",
+        "On foot",
+        "By bike"
+      ],
+      "answer": "By bus",
+      "explanation_pt": "O texto diz: 'goes to work by bus'."
+    },
+    {
+      "id": "en-a1-l1",
+      "lang": "en",
+      "level": "A1",
+      "skill": "listening",
+      "topic_key": "listening-message",
+      "topic_label_pt": "Escuta: recados simples",
+      "audio_text": "Hello. This is Anna. Please call me at five o'clock.",
+      "prompt": "When should you call Anna?",
+      "options": [
+        "At six o'clock",
+        "At eight o'clock",
+        "At five o'clock",
+        "At seven o'clock"
+      ],
+      "answer": "At five o'clock",
+      "explanation_pt": "Anna pede para ligar às cinco: 'at five o'clock'."
+    },
+    {
+      "id": "en-a1-l2",
+      "lang": "en",
+      "level": "A1",
+      "skill": "listening",
+      "topic_key": "listening-travel",
+      "topic_label_pt": "Escuta: viagem",
+      "audio_text": "The train leaves at nine o'clock. It goes to London. Please have your ticket ready.",
+      "prompt": "Where does the train go?",
+      "options": [
+        "To Paris",
+        "To London",
+        "To Madrid",
+        "To Rome"
+      ],
+      "answer": "To London",
+      "explanation_pt": "O anúncio diz que o trem vai para Londres."
+    },
+    {
+      "id": "en-a2-g1",
+      "lang": "en",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "past-simple",
+      "topic_label_pt": "Past Simple irregular",
+      "prompt": "Yesterday we ___ to the museum.",
+      "options": [
+        "go",
+        "gone",
+        "went",
+        "going"
+      ],
+      "answer": "went",
+      "explanation_pt": "Com 'yesterday' usamos passado simples: go → went."
+    },
+    {
+      "id": "en-a2-g2",
+      "lang": "en",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "comparatives",
+      "topic_label_pt": "Comparativos",
+      "prompt": "This book is ___ than that one.",
+      "options": [
+        "interestingest",
+        "most interesting",
+        "interests",
+        "more interesting"
+      ],
+      "answer": "more interesting",
+      "explanation_pt": "Adjetivos longos usam 'more ... than' no comparativo."
+    },
+    {
+      "id": "en-a2-g3",
+      "lang": "en",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "quantifiers",
+      "topic_label_pt": "Some / Any",
+      "prompt": "There aren't ___ eggs in the fridge.",
+      "options": [
+        "some",
+        "a",
+        "any",
+        "an"
+      ],
+      "answer": "any",
+      "explanation_pt": "Em frases negativas usamos 'any' com substantivos contáveis."
+    },
+    {
+      "id": "en-a2-g4",
+      "lang": "en",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "present-continuous",
+      "topic_label_pt": "Present Continuous",
+      "prompt": "Look! It ___ raining. We need an umbrella.",
+      "options": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "answer": "is",
+      "explanation_pt": "Ação acontecendo agora com 'it': It is raining."
+    },
+    {
+      "id": "en-a2-v1",
+      "lang": "en",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "travel-documents",
+      "topic_label_pt": "Documentos de viagem",
+      "prompt": "Before boarding an international flight, you show your ___.",
+      "options": [
+        "umbrella",
+        "passport",
+        "keys",
+        "glasses"
+      ],
+      "answer": "passport",
+      "explanation_pt": "Para voar para outro país você mostra o passaporte."
+    },
+    {
+      "id": "en-a2-v2",
+      "lang": "en",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "verb-meanings",
+      "topic_label_pt": "Significado de verbos",
+      "prompt": "What does 'borrow' mean?",
+      "options": [
+        "To buy something",
+        "To take something and return it later",
+        "To sell something",
+        "To break something"
+      ],
+      "answer": "To take something and return it later",
+      "explanation_pt": "'Borrow' é pegar algo emprestado para devolver depois."
+    },
+    {
+      "id": "en-a2-v3",
+      "lang": "en",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "travel-actions",
+      "topic_label_pt": "Ações de viagem",
+      "prompt": "The departure of a plane is when it ___.",
+      "options": [
+        "arrives",
+        "lands",
+        "waits",
+        "leaves"
+      ],
+      "answer": "leaves",
+      "explanation_pt": "'Departure' é o momento em que o avião parte."
+    },
+    {
+      "id": "en-a2-v4",
+      "lang": "en",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "table-requests",
+      "topic_label_pt": "Pedidos à mesa",
+      "prompt": "Please ___ me the salt.",
+      "options": [
+        "pass",
+        "push",
+        "throw",
+        "take away"
+      ],
+      "answer": "pass",
+      "explanation_pt": "'Pass me the salt' é o pedido natural à mesa."
+    },
+    {
+      "id": "en-a2-r1",
+      "lang": "en",
+      "level": "A2",
+      "skill": "reading",
+      "topic_key": "reading-email",
+      "topic_label_pt": "Leitura de e-mail",
+      "passage": "Hi Sam, I bought a new bike yesterday because my old one broke. I rode it to work today and it was faster than the bus.",
+      "prompt": "Why did the writer buy a new bike?",
+      "options": [
+        "Because he lost the old one",
+        "Because his old bike broke",
+        "Because it was a gift",
+        "Because he wants to race"
+      ],
+      "answer": "Because his old bike broke",
+      "explanation_pt": "O e-mail diz: 'my old one broke'."
+    },
+    {
+      "id": "en-a2-r2",
+      "lang": "en",
+      "level": "A2",
+      "skill": "reading",
+      "topic_key": "reading-notice",
+      "topic_label_pt": "Leitura de avisos",
+      "passage": "NOTICE: The library closes at 6 p.m. on Fridays. All books must be returned before closing time.",
+      "prompt": "On Friday, when must the books be returned?",
+      "options": [
+        "At 8 p.m.",
+        "On Monday",
+        "Before 6 p.m.",
+        "At 7 p.m."
+      ],
+      "answer": "Before 6 p.m.",
+      "explanation_pt": "O aviso manda devolver antes do fechamento às 18h de sexta."
+    },
+    {
+      "id": "en-a2-l1",
+      "lang": "en",
+      "level": "A2",
+      "skill": "listening",
+      "topic_key": "listening-announcement",
+      "topic_label_pt": "Escuta: anúncios",
+      "audio_text": "Passengers for flight BA204 to New York, please go to gate 12. Boarding starts in ten minutes.",
+      "prompt": "Which gate should the passengers go to?",
+      "options": [
+        "Gate 2",
+        "Gate 20",
+        "Gate 21",
+        "Gate 12"
+      ],
+      "answer": "Gate 12",
+      "explanation_pt": "O anúncio indica o portão 12 ('gate 12')."
+    },
+    {
+      "id": "en-a2-l2",
+      "lang": "en",
+      "level": "A2",
+      "skill": "listening",
+      "topic_key": "listening-voicemail",
+      "topic_label_pt": "Escuta: recados de voz",
+      "audio_text": "Hi, this is Mark. I can't come to dinner tonight because I have to work late. Please call me tomorrow.",
+      "prompt": "Why can't Mark come to dinner?",
+      "options": [
+        "He is sick",
+        "He has to work late",
+        "There is too much traffic",
+        "He lost his wallet"
+      ],
+      "answer": "He has to work late",
+      "explanation_pt": "Mark diz: 'I have to work late'."
+    },
+    {
+      "id": "en-b1-g1",
+      "lang": "en",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "present-perfect",
+      "topic_label_pt": "Present Perfect vs. Past Simple",
+      "prompt": "I ___ here since 2019.",
+      "options": [
+        "live",
+        "lived",
+        "have lived",
+        "am live"
+      ],
+      "answer": "have lived",
+      "explanation_pt": "'Since 2019' pede presente perfeito: ação que começou no passado e continua."
+    },
+    {
+      "id": "en-b1-g2",
+      "lang": "en",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "since-for",
+      "topic_label_pt": "Since / For",
+      "prompt": "She has worked there ___ five years.",
+      "options": [
+        "since",
+        "from",
+        "for",
+        "by"
+      ],
+      "answer": "for",
+      "explanation_pt": "Com duração ('five years') usamos 'for'; 'since' pede um ponto no tempo."
+    },
+    {
+      "id": "en-b1-g3",
+      "lang": "en",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "future-going-to",
+      "topic_label_pt": "Will vs. Going to",
+      "prompt": "Watch out! You ___ drop your phone!",
+      "options": [
+        "will to",
+        "gone to",
+        "are going to",
+        "go to"
+      ],
+      "answer": "are going to",
+      "explanation_pt": "Ação iminente diante dos olhos pede 'going to'."
+    },
+    {
+      "id": "en-b1-g4",
+      "lang": "en",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "conditionals-linking",
+      "topic_label_pt": "Conditionals & Linking Words",
+      "prompt": "If it rains tomorrow, we ___ at home.",
+      "options": [
+        "would stay",
+        "stayed",
+        "stay yesterday",
+        "will stay"
+      ],
+      "answer": "will stay",
+      "explanation_pt": "Condicional real de futuro: If + presente, will + infinitivo."
+    },
+    {
+      "id": "en-b1-v1",
+      "lang": "en",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "phrasal-verbs-meetings",
+      "topic_label_pt": "Phrasal verbs de reuniões",
+      "prompt": "We need to put off the meeting. That means we need to ___ it.",
+      "options": [
+        "delay",
+        "attend",
+        "forget",
+        "cancel forever"
+      ],
+      "answer": "delay",
+      "explanation_pt": "'Put off' significa adiar, não cancelar para sempre."
+    },
+    {
+      "id": "en-b1-v2",
+      "lang": "en",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "phrasal-verbs-care",
+      "topic_label_pt": "Phrasal verbs de cuidado",
+      "prompt": "Can you look after the children this afternoon? (= ___ them)",
+      "options": [
+        "wait for",
+        "look for",
+        "turn into",
+        "take care of"
+      ],
+      "answer": "take care of",
+      "explanation_pt": "'Look after someone' = cuidar de alguém."
+    },
+    {
+      "id": "en-b1-v3",
+      "lang": "en",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "breakdown",
+      "topic_label_pt": "Vocabulário de problemas",
+      "prompt": "My car broke down on the highway. That means it ___.",
+      "options": [
+        "got faster",
+        "stopped working",
+        "ran out of fuel only",
+        "became new"
+      ],
+      "answer": "stopped working",
+      "explanation_pt": "'Break down' (carro) = parar de funcionar."
+    },
+    {
+      "id": "en-b1-v4",
+      "lang": "en",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "connectors",
+      "topic_label_pt": "Conectores",
+      "prompt": "I was very tired, ___ I finished the project.",
+      "options": [
+        "because",
+        "although",
+        "so",
+        "unless"
+      ],
+      "answer": "so",
+      "explanation_pt": "'So' liga causa e consequência: estava cansado, então terminei."
+    },
+    {
+      "id": "en-b1-r1",
+      "lang": "en",
+      "level": "B1",
+      "skill": "reading",
+      "topic_key": "reading-story",
+      "topic_label_pt": "Leitura de narrativa",
+      "passage": "Last year, Daniel lost his job. He studied programming at night and built small apps on weekends. After six months, a technology company offered him a job.",
+      "prompt": "What did Daniel do after losing his job?",
+      "options": [
+        "He traveled abroad",
+        "He sold his house",
+        "He studied programming",
+        "He bought a company"
+      ],
+      "answer": "He studied programming",
+      "explanation_pt": "Daniel estudou programação à noite e montou apps nos fins de semana."
+    },
+    {
+      "id": "en-b1-r2",
+      "lang": "en",
+      "level": "B1",
+      "skill": "reading",
+      "topic_key": "reading-invitation",
+      "topic_label_pt": "Leitura de convites",
+      "passage": "Dear Paula, would you like to join us for dinner on Saturday? We are celebrating my sister's graduation. Please let me know by Thursday.",
+      "prompt": "Why is there a dinner on Saturday?",
+      "options": [
+        "A birthday party",
+        "A graduation celebration",
+        "A wedding",
+        "A new job"
+      ],
+      "answer": "A graduation celebration",
+      "explanation_pt": "O jantar celebra a formatura ('graduation') da irmã."
+    },
+    {
+      "id": "en-b1-l1",
+      "lang": "en",
+      "level": "B1",
+      "skill": "listening",
+      "topic_key": "listening-station",
+      "topic_label_pt": "Escuta: estação",
+      "audio_text": "Attention passengers. The train to Chicago is delayed by twenty minutes because of the snow. We apologize for the inconvenience.",
+      "prompt": "Why is the train delayed?",
+      "options": [
+        "Because of traffic",
+        "Because of the snow",
+        "Because of rain",
+        "Because of a technical problem"
+      ],
+      "answer": "Because of the snow",
+      "explanation_pt": "O atraso é 'because of the snow'."
+    },
+    {
+      "id": "en-b1-l2",
+      "lang": "en",
+      "level": "B1",
+      "skill": "listening",
+      "topic_key": "listening-interview",
+      "topic_label_pt": "Escuta: entrevista",
+      "audio_text": "Interviewer: Why did you start running last year? Woman: I started because I wanted more energy during the day, and it really worked.",
+      "prompt": "Why did the woman start running?",
+      "options": [
+        "To win a prize",
+        "To make new friends",
+        "To have more energy",
+        "To lose her job stress entirely"
+      ],
+      "answer": "To have more energy",
+      "explanation_pt": "Ela começou a correr para ter mais energia durante o dia."
+    },
+    {
+      "id": "en-b2-g1",
+      "lang": "en",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "passive-voice",
+      "topic_label_pt": "Passive Voice & Reported Speech",
+      "prompt": "The report ___ tomorrow morning.",
+      "options": [
+        "will publish",
+        "publishes itself",
+        "will be published",
+        "will publishing"
+      ],
+      "answer": "will be published",
+      "explanation_pt": "Futuro na voz passiva: will be + particípio."
+    },
+    {
+      "id": "en-b2-g2",
+      "lang": "en",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "second-conditional",
+      "topic_label_pt": "Second Conditional",
+      "prompt": "If I ___ rich, I would travel around the world.",
+      "options": [
+        "were",
+        "am",
+        "will be",
+        "be"
+      ],
+      "answer": "were",
+      "explanation_pt": "No segundo condicional, 'be' vira 'were' para todas as pessoas."
+    },
+    {
+      "id": "en-b2-g3",
+      "lang": "en",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "reported-speech",
+      "topic_label_pt": "Reported Speech",
+      "prompt": "He said that he ___ busy that day.",
+      "options": [
+        "is",
+        "be",
+        "was been",
+        "was"
+      ],
+      "answer": "was",
+      "explanation_pt": "No discurso indireto, o presente simples volta para o passado: is → was."
+    },
+    {
+      "id": "en-b2-g4",
+      "lang": "en",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "modal-perfect",
+      "topic_label_pt": "Modais perfeitos",
+      "prompt": "She failed the exam. She ___ harder.",
+      "options": [
+        "must to have studied",
+        "should have studied",
+        "will have studied",
+        "should to study"
+      ],
+      "answer": "should have studied",
+      "explanation_pt": "Arrependimento sobre o passado: should have + particípio."
+    },
+    {
+      "id": "en-b2-v1",
+      "lang": "en",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "work-deadline",
+      "topic_label_pt": "Vocabulário de trabalho",
+      "prompt": "What is a 'deadline'?",
+      "options": [
+        "A long holiday",
+        "The time by which something must be done",
+        "A type of meeting",
+        "A salary increase"
+      ],
+      "answer": "The time by which something must be done",
+      "explanation_pt": "'Deadline' é o prazo final para entregar algo."
+    },
+    {
+      "id": "en-b2-v2",
+      "lang": "en",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "collocations-effort",
+      "topic_label_pt": "Colocações",
+      "prompt": "You need to ___ an effort if you want to improve.",
+      "options": [
+        "do",
+        "give",
+        "take",
+        "make"
+      ],
+      "answer": "make",
+      "explanation_pt": "A colocação natural é 'make an effort'."
+    },
+    {
+      "id": "en-b2-v3",
+      "lang": "en",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "run-out-of",
+      "topic_label_pt": "Run out of",
+      "prompt": "'We've run out of milk.' That means we ___ any left.",
+      "options": [
+        "don't have",
+        "want to buy",
+        "just bought",
+        "prefer"
+      ],
+      "answer": "don't have",
+      "explanation_pt": "'Run out of' = acabar, não ter mais."
+    },
+    {
+      "id": "en-b2-v4",
+      "lang": "en",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "formal-synonyms",
+      "topic_label_pt": "Sinônimos formais",
+      "prompt": "In a formal text, 'purchase' means ___.",
+      "options": [
+        "sell",
+        "borrow",
+        "buy",
+        "fix"
+      ],
+      "answer": "buy",
+      "explanation_pt": "'Purchase' é a forma formal de 'buy' (comprar)."
+    },
+    {
+      "id": "en-b2-r1",
+      "lang": "en",
+      "level": "B2",
+      "skill": "reading",
+      "topic_key": "reading-article",
+      "topic_label_pt": "Leitura de artigo",
+      "passage": "Some managers fear that remote work reduces collaboration. Recent studies, however, show similar productivity at home and in the office. The real challenge is not the location, but clear goals and trust between teams.",
+      "prompt": "What is the author's main idea?",
+      "options": [
+        "Remote work always fails",
+        "Offices are becoming useless",
+        "Working from home is illegal",
+        "Clear goals matter more than location"
+      ],
+      "answer": "Clear goals matter more than location",
+      "explanation_pt": "O autor conclui que o desafio são metas claras, não o local."
+    },
+    {
+      "id": "en-b2-r2",
+      "lang": "en",
+      "level": "B2",
+      "skill": "reading",
+      "topic_key": "reading-review",
+      "topic_label_pt": "Leitura de avaliações",
+      "passage": "The room was spotless and the staff were very friendly. Unfortunately, street noise kept me awake most of the night, so I probably won't return.",
+      "prompt": "What is the reviewer's main complaint?",
+      "options": [
+        "The room was dirty",
+        "The staff were rude",
+        "Street noise at night",
+        "The breakfast was expensive"
+      ],
+      "answer": "Street noise at night",
+      "explanation_pt": "A reclamação é o barulho da rua durante a noite."
+    },
+    {
+      "id": "en-b2-l1",
+      "lang": "en",
+      "level": "B2",
+      "skill": "listening",
+      "topic_key": "listening-business",
+      "topic_label_pt": "Escuta: negócios",
+      "audio_text": "Our sales rose last quarter, even though online prices went up. The main reason was our new delivery system, which brought orders to customers much faster.",
+      "prompt": "Why did sales rise?",
+      "options": [
+        "Prices went down",
+        "A new delivery system",
+        "A big advertising campaign",
+        "More shops opened"
+      ],
+      "answer": "A new delivery system",
+      "explanation_pt": "As vendas subiram por causa do novo sistema de entregas mais rápido."
+    },
+    {
+      "id": "en-b2-l2",
+      "lang": "en",
+      "level": "B2",
+      "skill": "listening",
+      "topic_key": "listening-airport",
+      "topic_label_pt": "Escuta: aeroporto",
+      "audio_text": "Passengers on flight 88: your flight has been delayed by two hours. Please go to the transfer desk to rebook your connection.",
+      "prompt": "What should the passengers do?",
+      "options": [
+        "Board immediately",
+        "Collect their luggage now",
+        "Go to the transfer desk",
+        "Wait at gate 88"
+      ],
+      "answer": "Go to the transfer desk",
+      "explanation_pt": "O anúncio manda ir ao balcão de transferências para remarcar a conexão."
+    },
+    {
+      "id": "en-c1-g1",
+      "lang": "en",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "inversion",
+      "topic_label_pt": "Inversão",
+      "prompt": "Not only ___ late for the meeting, but he also forgot the files.",
+      "options": [
+        "he was",
+        "was he",
+        "did he was",
+        "is he was"
+      ],
+      "answer": "was he",
+      "explanation_pt": "Com 'Not only' no início, verbo e sujeito invertem: was he."
+    },
+    {
+      "id": "en-c1-g2",
+      "lang": "en",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "mixed-conditional",
+      "topic_label_pt": "Condicionais mistos",
+      "prompt": "If I had studied medicine, I ___ a doctor now.",
+      "options": [
+        "would be",
+        "would have been",
+        "am being",
+        "was"
+      ],
+      "answer": "would be",
+      "explanation_pt": "Condicional misto: passado hipotético (had studied) com resultado presente (would be now)."
+    },
+    {
+      "id": "en-c1-g3",
+      "lang": "en",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "perfect-continuous",
+      "topic_label_pt": "Perfect Continuous",
+      "prompt": "By next June, Mark ___ at the company for ten years.",
+      "options": [
+        "works",
+        "will work",
+        "is working since",
+        "will have been working"
+      ],
+      "answer": "will have been working",
+      "explanation_pt": "Duração até um ponto futuro pede futuro perfeito contínuo."
+    },
+    {
+      "id": "en-c1-g4",
+      "lang": "en",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "subjunctive",
+      "topic_label_pt": "Subjuntivo formal",
+      "prompt": "The board insists that every manager ___ present at the meeting.",
+      "options": [
+        "is",
+        "be",
+        "will be",
+        "being"
+      ],
+      "answer": "be",
+      "explanation_pt": "Após verbos de exigência (insist), o subjuntivo formal usa a forma base: be."
+    },
+    {
+      "id": "en-c1-v1",
+      "lang": "en",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "collocations-threat",
+      "topic_label_pt": "Colocações avançadas",
+      "prompt": "Pollution ___ a serious threat to coastal towns.",
+      "options": [
+        "makes",
+        "does",
+        "poses",
+        "gives"
+      ],
+      "answer": "poses",
+      "explanation_pt": "A colocação idiomática é 'pose a threat'."
+    },
+    {
+      "id": "en-c1-v2",
+      "lang": "en",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "advanced-adjectives",
+      "topic_label_pt": "Adjetivos avançados",
+      "prompt": "A 'meticulous' researcher is someone who is ___.",
+      "options": [
+        "very fast",
+        "extremely careful about details",
+        "always late",
+        "afraid of people"
+      ],
+      "answer": "extremely careful about details",
+      "explanation_pt": "'Meticulous' descreve quem é extremamente cuidadoso com detalhes."
+    },
+    {
+      "id": "en-c1-v3",
+      "lang": "en",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "in-spite-of",
+      "topic_label_pt": "In spite of",
+      "prompt": "In spite ___ the rain, the match continued.",
+      "options": [
+        "of",
+        "despite",
+        "for",
+        "to"
+      ],
+      "answer": "of",
+      "explanation_pt": "A construção é 'in spite of' + substantivo."
+    },
+    {
+      "id": "en-c1-v4",
+      "lang": "en",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "formal-register",
+      "topic_label_pt": "Registro formal",
+      "prompt": "In formal writing, 'commence' means ___.",
+      "options": [
+        "begin",
+        "end",
+        "postpone",
+        "avoid"
+      ],
+      "answer": "begin",
+      "explanation_pt": "'Commence' é 'begin' em registro formal (começar)."
+    },
+    {
+      "id": "en-c1-r1",
+      "lang": "en",
+      "level": "C1",
+      "skill": "reading",
+      "topic_key": "reading-editorial",
+      "topic_label_pt": "Leitura de editorial",
+      "passage": "Regulating AI-generated art is tempting, yet heavy-handed rules could punish small creators while barely touching large platforms. A lighter approach — transparency labels and clear ownership — might protect both audiences and artists without freezing a young field in place.",
+      "prompt": "What is the author's stance on regulation?",
+      "options": [
+        "Art should be banned entirely",
+        "Only large companies need rules",
+        "Heavy regulation would help small creators most",
+        "Light, transparency-based rules are preferable"
+      ],
+      "answer": "Light, transparency-based rules are preferable",
+      "explanation_pt": "O autor defende regras leves, com transparência, em vez de regulação pesada."
+    },
+    {
+      "id": "en-c1-r2",
+      "lang": "en",
+      "level": "C1",
+      "skill": "reading",
+      "topic_key": "reading-study",
+      "topic_label_pt": "Leitura de estudo",
+      "passage": "In a study of 120 adults, participants who slept at least seven hours consolidated new vocabulary significantly better than those who slept five. The effect was strongest when sleep followed study within three hours.",
+      "prompt": "According to the study, when was the effect strongest?",
+      "options": [
+        "When participants studied in the morning",
+        "When sleep followed study within three hours",
+        "When participants drank coffee",
+        "When there were more than 120 adults"
+      ],
+      "answer": "When sleep followed study within three hours",
+      "explanation_pt": "O efeito foi maior quando o sono veio até 3h após o estudo."
+    },
+    {
+      "id": "en-c1-l1",
+      "lang": "en",
+      "level": "C1",
+      "skill": "listening",
+      "topic_key": "listening-lecture",
+      "topic_label_pt": "Escuta: palestra",
+      "audio_text": "These results show a correlation between ice-cream sales and sunburn. But correlation is not causation: both rise simply because summer brings more people outdoors.",
+      "prompt": "What is the speaker warning about?",
+      "options": [
+        "Ice cream causes sunburn",
+        "Summer should be avoided",
+        "Correlation does not prove causation",
+        "More research is impossible"
+      ],
+      "answer": "Correlation does not prove causation",
+      "explanation_pt": "O palestrante alerta: correlação não é causalidade."
+    },
+    {
+      "id": "en-c1-l2",
+      "lang": "en",
+      "level": "C1",
+      "skill": "listening",
+      "topic_key": "listening-interview-nuance",
+      "topic_label_pt": "Escuta: entrevista com nuance",
+      "audio_text": "Interviewer: Do time-saving apps really save time? Guest: Ironically, the better the apps get, the more tasks we voluntarily take on — so we end up feeling busier than before.",
+      "prompt": "What is the irony mentioned by the guest?",
+      "options": [
+        "Apps are getting worse",
+        "People take on more tasks, so they feel busier",
+        "Interviewers never save time",
+        "Technology has stopped improving"
+      ],
+      "answer": "People take on more tasks, so they feel busier",
+      "explanation_pt": "A ironia: apps que economizam tempo geram mais tarefas — e mais sensação de ocupação."
+    },
+    {
+      "id": "es-a1-g1",
+      "lang": "es",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "verbo-ser",
+      "topic_label_pt": "Verbo ser",
+      "prompt": "Yo ___ estudiante de informática.",
+      "options": [
+        "soy",
+        "es",
+        "eres",
+        "somos"
+      ],
+      "answer": "soy",
+      "explanation_pt": "Com 'yo' usamos 'soy': Yo soy estudiante."
+    },
+    {
+      "id": "es-a1-g2",
+      "lang": "es",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "estar-lugar",
+      "topic_label_pt": "Estar + lugar",
+      "prompt": "Ella ___ en casa ahora.",
+      "options": [
+        "está",
+        "están",
+        "estoy",
+        "estar"
+      ],
+      "answer": "está",
+      "explanation_pt": "Com 'ella' usamos 'está': Ella está en casa."
+    },
+    {
+      "id": "es-a1-g3",
+      "lang": "es",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "ser-plural",
+      "topic_label_pt": "Presente de ser",
+      "prompt": "Nosotros ___ amigos de la escuela.",
+      "options": [
+        "somos",
+        "son",
+        "soy",
+        "eres"
+      ],
+      "answer": "somos",
+      "explanation_pt": "Com 'nosotros' usamos 'somos'."
+    },
+    {
+      "id": "es-a1-g4",
+      "lang": "es",
+      "level": "A1",
+      "skill": "grammar",
+      "topic_key": "articulo-indefinido",
+      "topic_label_pt": "Artículo indefinido",
+      "prompt": "Tengo ___ perro y una gata.",
+      "options": [
+        "un",
+        "una",
+        "unos",
+        "unas"
+      ],
+      "answer": "un",
+      "explanation_pt": "'Perro' é masculino singular: un perro."
+    },
+    {
+      "id": "es-a1-v1",
+      "lang": "es",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "restaurante",
+      "topic_label_pt": "Vocabulário de restaurante",
+      "prompt": "En un restaurante, cuando quieres pagar, pides la ___.",
+      "options": [
+        "cuenta",
+        "mesa",
+        "silla",
+        "carta"
+      ],
+      "answer": "cuenta",
+      "explanation_pt": "No restaurante, 'la cuenta' é a conta que você pede para pagar."
+    },
+    {
+      "id": "es-a1-v2",
+      "lang": "es",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "familia",
+      "topic_label_pt": "Família",
+      "prompt": "La hermana de mi madre es mi ___.",
+      "options": [
+        "tía",
+        "prima",
+        "abuela",
+        "sobrina"
+      ],
+      "answer": "tía",
+      "explanation_pt": "A irmã da mãe é a 'tía' (tia)."
+    },
+    {
+      "id": "es-a1-v3",
+      "lang": "es",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "dias-semana",
+      "topic_label_pt": "Dias da semana",
+      "prompt": "Si hoy es lunes, mañana es ___.",
+      "options": [
+        "martes",
+        "domingo",
+        "viernes",
+        "jueves"
+      ],
+      "answer": "martes",
+      "explanation_pt": "Depois de segunda-feira ('lunes') vem 'martes'."
+    },
+    {
+      "id": "es-a1-v4",
+      "lang": "es",
+      "level": "A1",
+      "skill": "vocab",
+      "topic_key": "antonimos",
+      "topic_label_pt": "Antônimos básicos",
+      "prompt": "El opuesto de 'alto' es ___.",
+      "options": [
+        "bajo",
+        "grande",
+        "nuevo",
+        "rápido"
+      ],
+      "answer": "bajo",
+      "explanation_pt": "'Alto' (alto) tem como oposto 'bajo' (baixo)."
+    },
+    {
+      "id": "es-a1-r1",
+      "lang": "es",
+      "level": "A1",
+      "skill": "reading",
+      "topic_key": "lectura-presentacion",
+      "topic_label_pt": "Leitura de apresentação",
+      "prompt": "¿Dónde vive Lucía?",
+      "options": [
+        "En Sevilla",
+        "En Madrid",
+        "En Barcelona",
+        "En Valencia"
+      ],
+      "answer": "En Sevilla",
+      "explanation_pt": "O texto diz: 'Vivo en Sevilla'.",
+      "passage": "Hola, soy Lucía. Vivo en Sevilla con mi familia. Estudio inglés por la mañana y trabajo en una cafetería por la tarde. Los domingos voy al parque con mi perro."
+    },
+    {
+      "id": "es-a1-r2",
+      "lang": "es",
+      "level": "A1",
+      "skill": "reading",
+      "topic_key": "lectura-aviso",
+      "topic_label_pt": "Leitura de avisos",
+      "prompt": "¿Cuándo hay que devolver los libros el viernes?",
+      "options": [
+        "Antes de las 6 de la tarde",
+        "A las 8 de la noche",
+        "El lunes por la mañana",
+        "A las 7 de la tarde"
+      ],
+      "answer": "Antes de las 6 de la tarde",
+      "explanation_pt": "O aviso manda devolver antes do fechamento às 18h.",
+      "passage": "AVISO: La biblioteca cierra a las 6 de la tarde los viernes. Los libros deben devolverse antes de la hora de cierre."
+    },
+    {
+      "id": "es-a1-l1",
+      "lang": "es",
+      "level": "A1",
+      "skill": "listening",
+      "topic_key": "escucha-hora",
+      "topic_label_pt": "Escuta: horas",
+      "prompt": "¿A qué hora debes llamar a Ana?",
+      "options": [
+        "A las seis",
+        "A las ocho",
+        "A las cinco",
+        "A las siete"
+      ],
+      "answer": "A las cinco",
+      "explanation_pt": "Ana pede para ligar às cinco ('a las cinco').",
+      "audio_text": "Hola, soy Ana. Por favor, llámame a las cinco de la tarde."
+    },
+    {
+      "id": "es-a1-l2",
+      "lang": "es",
+      "level": "A1",
+      "skill": "listening",
+      "topic_key": "escucha-tren",
+      "topic_label_pt": "Escuta: viagem de trem",
+      "prompt": "¿A qué hora sale el tren?",
+      "options": [
+        "A las nueve de la mañana",
+        "A las doce",
+        "A las tres",
+        "A las ocho"
+      ],
+      "answer": "A las nueve de la mañana",
+      "explanation_pt": "O anúncio diz que o trem sai às nove da manhã.",
+      "audio_text": "El tren para Madrid sale a las nueve de la mañana y llega a las doce."
+    },
+    {
+      "id": "es-a2-g1",
+      "lang": "es",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "preterito-indefinido",
+      "topic_label_pt": "Pretérito indefinido",
+      "prompt": "Ayer ___ al museo con mis amigos.",
+      "options": [
+        "fui",
+        "voy",
+        "ir",
+        "iba"
+      ],
+      "answer": "fui",
+      "explanation_pt": "Com 'ayer' usamos o pretérito indefinido: fui."
+    },
+    {
+      "id": "es-a2-g2",
+      "lang": "es",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "comparativos",
+      "topic_label_pt": "Comparativos",
+      "prompt": "Este libro es ___ interesante que el otro.",
+      "options": [
+        "más",
+        "muy",
+        "mucho",
+        "tan"
+      ],
+      "answer": "más",
+      "explanation_pt": "Comparativo de superioridade: más interesante que."
+    },
+    {
+      "id": "es-a2-g3",
+      "lang": "es",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "cuantificadores",
+      "topic_label_pt": "Cuantificadores",
+      "prompt": "No tengo ___ dinero para el autobús.",
+      "options": [
+        "ningún",
+        "ninguna",
+        "ningunos",
+        "algunas"
+      ],
+      "answer": "ningún",
+      "explanation_pt": "Dinero é masculino singular: ningún dinero."
+    },
+    {
+      "id": "es-a2-g4",
+      "lang": "es",
+      "level": "A2",
+      "skill": "grammar",
+      "topic_key": "perifrasis-gerundio",
+      "topic_label_pt": "Estar + gerundio",
+      "prompt": "Mira, ___ lloviendo ahora mismo.",
+      "options": [
+        "está",
+        "es",
+        "hay",
+        "hace"
+      ],
+      "answer": "está",
+      "explanation_pt": "Ação em andamento: está lloviendo."
+    },
+    {
+      "id": "es-a2-v1",
+      "lang": "es",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "aeropuerto",
+      "topic_label_pt": "Documentos de viagem",
+      "prompt": "En el aeropuerto, antes de viajar a otro país, muestras el ___.",
+      "options": [
+        "pasaporte",
+        "paraguas",
+        "bolso",
+        "billete de tren"
+      ],
+      "answer": "pasaporte",
+      "explanation_pt": "Para viajar ao exterior mostramos o passaporte."
+    },
+    {
+      "id": "es-a2-v2",
+      "lang": "es",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "prestar",
+      "topic_label_pt": "Significado de verbos",
+      "prompt": "El verbo 'prestar' significa ___.",
+      "options": [
+        "dar algo a alguien y esperar que lo devuelva",
+        "comprar algo nuevo",
+        "vender una casa",
+        "romper algo"
+      ],
+      "answer": "dar algo a alguien y esperar que lo devuelva",
+      "explanation_pt": "'Prestar' é emprestar algo esperando que seja devolvido."
+    },
+    {
+      "id": "es-a2-v3",
+      "lang": "es",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "vuelo",
+      "topic_label_pt": "Vocabulário de viagem",
+      "prompt": "La salida de un avión es el momento en que ___.",
+      "options": [
+        "despega",
+        "aterriza",
+        "espera",
+        "vende"
+      ],
+      "answer": "despega",
+      "explanation_pt": "A saída do avião é quando ele 'despega' (decola)."
+    },
+    {
+      "id": "es-a2-v4",
+      "lang": "es",
+      "level": "A2",
+      "skill": "vocab",
+      "topic_key": "mesa",
+      "topic_label_pt": "Pedidos à mesa",
+      "prompt": "En la mesa, para pedir la sal, dices: '¿Me ___ la sal, por favor?'",
+      "options": [
+        "pasas",
+        "empujas",
+        "tiras",
+        "quitas"
+      ],
+      "answer": "pasas",
+      "explanation_pt": "'¿Me pasas la sal?' é o pedido natural à mesa."
+    },
+    {
+      "id": "es-a2-r1",
+      "lang": "es",
+      "level": "A2",
+      "skill": "reading",
+      "topic_key": "lectura-email",
+      "topic_label_pt": "Leitura de e-mail",
+      "prompt": "¿Por qué compró Marta una bicicleta nueva?",
+      "options": [
+        "Porque su bicicleta vieja se rompió",
+        "Porque perdió el autobús",
+        "Porque era un regalo",
+        "Porque quería correr una carrera"
+      ],
+      "answer": "Porque su bicicleta vieja se rompió",
+      "explanation_pt": "O texto diz: 'la vieja se rompió'.",
+      "passage": "Hola, Marta: Ayer compré una bicicleta nueva porque la vieja se rompió. Hoy fui al trabajo en bici y llegué más rápido que en autobús."
+    },
+    {
+      "id": "es-a2-r2",
+      "lang": "es",
+      "level": "A2",
+      "skill": "reading",
+      "topic_key": "lectura-museo",
+      "topic_label_pt": "Leitura de horários",
+      "prompt": "¿Cuándo está cerrado el museo?",
+      "options": [
+        "Los lunes",
+        "Los martes",
+        "Los domingos",
+        "Todos los días"
+      ],
+      "answer": "Los lunes",
+      "explanation_pt": "O aviso diz que às segundas ('los lunes') permanece fechado.",
+      "passage": "AVISO: El museo abre de martes a domingo de 10 a 18 horas. Los lunes permanece cerrado."
+    },
+    {
+      "id": "es-a2-l1",
+      "lang": "es",
+      "level": "A2",
+      "skill": "listening",
+      "topic_key": "escucha-vuelo",
+      "topic_label_pt": "Escuta: aeroporto",
+      "prompt": "¿A qué puerta deben ir los pasajeros?",
+      "options": [
+        "Puerta 12",
+        "Puerta 20",
+        "Puerta 21",
+        "Puerta 2"
+      ],
+      "answer": "Puerta 12",
+      "explanation_pt": "O anúncio indica a porta 12 ('puerta 12').",
+      "audio_text": "Pasajeros del vuelo BA204 con destino a Nueva York, diríjanse a la puerta 12. El embarque comienza en diez minutos."
+    },
+    {
+      "id": "es-a2-l2",
+      "lang": "es",
+      "level": "A2",
+      "skill": "listening",
+      "topic_key": "escucha-cena",
+      "topic_label_pt": "Escuta: recado de voz",
+      "prompt": "¿Por qué no puede ir Marcos a cenar?",
+      "options": [
+        "Porque tiene que trabajar hasta tarde",
+        "Porque está enfermo",
+        "Porque hay mucho tráfico",
+        "Porque perdió el dinero"
+      ],
+      "answer": "Porque tiene que trabajar hasta tarde",
+      "explanation_pt": "Marcos diz: 'tengo que trabajar hasta tarde'.",
+      "audio_text": "Hola, soy Marcos. No puedo ir a cenar esta noche porque tengo que trabajar hasta tarde. Llámame mañana."
+    },
+    {
+      "id": "es-b1-g1",
+      "lang": "es",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "desde-hace",
+      "topic_label_pt": "Desde + punto en el tiempo",
+      "prompt": "Vivo en esta ciudad ___ 2019.",
+      "options": [
+        "desde",
+        "por",
+        "hace",
+        "durante"
+      ],
+      "answer": "desde",
+      "explanation_pt": "Com um ponto no tempo usamos 'desde': desde 2019."
+    },
+    {
+      "id": "es-b1-g2",
+      "lang": "es",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "preterito-perfecto",
+      "topic_label_pt": "Pretérito perfecto + duración",
+      "prompt": "Ella ha trabajado allí ___ cinco años.",
+      "options": [
+        "durante",
+        "desde",
+        "por",
+        "hace"
+      ],
+      "answer": "durante",
+      "explanation_pt": "Com duração usamos 'durante': durante cinco años."
+    },
+    {
+      "id": "es-b1-g3",
+      "lang": "es",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "perifrasis-futuro",
+      "topic_label_pt": "Ir a + infinitivo",
+      "prompt": "¡Cuidado! El vaso ___ caer.",
+      "options": [
+        "va a",
+        "va",
+        "va a se",
+        "se va"
+      ],
+      "answer": "va a",
+      "explanation_pt": "Ação iminente: va a caer."
+    },
+    {
+      "id": "es-b1-g4",
+      "lang": "es",
+      "level": "B1",
+      "skill": "grammar",
+      "topic_key": "condicional-futuro",
+      "topic_label_pt": "Condicional real",
+      "prompt": "Si mañana llueve, ___ en casa.",
+      "options": [
+        "nos quedamos",
+        "nos quedábamos",
+        "nos quedaríamos",
+        "quedarnos"
+      ],
+      "answer": "nos quedamos",
+      "explanation_pt": "Condicional real de futuro: Si + presente, presente."
+    },
+    {
+      "id": "es-b1-v1",
+      "lang": "es",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "phrasal-reunion",
+      "topic_label_pt": "Vocabulário de reuniões",
+      "prompt": "Tenemos que ___ la reunión. Significa posponerla.",
+      "options": [
+        "aplazar",
+        "cancelar para siempre",
+        "asistir a",
+        "olvidar"
+      ],
+      "answer": "aplazar",
+      "explanation_pt": "'Aplazar' significa adiar, pospor."
+    },
+    {
+      "id": "es-b1-v2",
+      "lang": "es",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "cuidar",
+      "topic_label_pt": "Cuidar de alguém",
+      "prompt": "¿Puedes ___ de los niños esta tarde?",
+      "options": [
+        "encargarte",
+        "olvidarte",
+        "acordarte",
+        "quejarte"
+      ],
+      "answer": "encargarte",
+      "explanation_pt": "'Encargarse de' significa cuidar de, assumir a responsabilidade."
+    },
+    {
+      "id": "es-b1-v3",
+      "lang": "es",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "averiarse",
+      "topic_label_pt": "Vocabulário de problemas",
+      "prompt": "Mi coche se averió en la carretera. 'Averiarse' significa ___.",
+      "options": [
+        "dejar de funcionar",
+        "ir más rápido",
+        "llenarse de gasolina",
+        "volverse nuevo"
+      ],
+      "answer": "dejar de funcionar",
+      "explanation_pt": "'Averiarse' é avariar, deixar de funcionar."
+    },
+    {
+      "id": "es-b1-v4",
+      "lang": "es",
+      "level": "B1",
+      "skill": "vocab",
+      "topic_key": "conectores",
+      "topic_label_pt": "Conectores",
+      "prompt": "Estudié mucho, ___ aprobé el examen.",
+      "options": [
+        "por eso",
+        "aunque",
+        "sin embargo",
+        "ni"
+      ],
+      "answer": "por eso",
+      "explanation_pt": "'Por eso' expressa consequência."
+    },
+    {
+      "id": "es-b1-r1",
+      "lang": "es",
+      "level": "B1",
+      "skill": "reading",
+      "topic_key": "lectura-historia",
+      "topic_label_pt": "Leitura de narrativa",
+      "prompt": "¿Qué hizo Daniel después de perder su trabajo?",
+      "options": [
+        "Estudió programación",
+        "Viajó al extranjero",
+        "Vendió su casa",
+        "Compró una empresa"
+      ],
+      "answer": "Estudió programación",
+      "explanation_pt": "Daniel estudou programação à noite e criou aplicativos.",
+      "passage": "El año pasado, Daniel perdió su trabajo. Estudió programación por las noches y creó pequeñas aplicaciones los fines de semana. Después de seis meses, una empresa de tecnología le ofreció un empleo."
+    },
+    {
+      "id": "es-b1-r2",
+      "lang": "es",
+      "level": "B1",
+      "skill": "reading",
+      "topic_key": "lectura-invitacion",
+      "topic_label_pt": "Leitura de convites",
+      "prompt": "¿Por qué hay una cena el sábado?",
+      "options": [
+        "Para celebrar una graduación",
+        "Por un cumpleaños",
+        "Por una boda",
+        "Por un nuevo trabajo"
+      ],
+      "answer": "Para celebrar una graduación",
+      "explanation_pt": "O jantar celebra a formatura ('graduación') da irmã.",
+      "passage": "Querida Paula: ¿Te gustaría cenar con nosotros el sábado? Celebramos la graduación de mi hermana. Por favor, confírmame antes del jueves."
+    },
+    {
+      "id": "es-b1-l1",
+      "lang": "es",
+      "level": "B1",
+      "skill": "listening",
+      "topic_key": "escucha-estacion",
+      "topic_label_pt": "Escuta: estação",
+      "prompt": "¿Por qué lleva retraso el tren?",
+      "options": [
+        "Por la nieve",
+        "Por el tráfico",
+        "Por la lluvia",
+        "Por un problema técnico"
+      ],
+      "answer": "Por la nieve",
+      "explanation_pt": "O atraso é 'debido a la nieve' (por causa da neve).",
+      "audio_text": "Atención, pasajeros. El tren a Chicago lleva veinte minutos de retraso debido a la nieve. Disculpen las molestias."
+    },
+    {
+      "id": "es-b1-l2",
+      "lang": "es",
+      "level": "B1",
+      "skill": "listening",
+      "topic_key": "escucha-entrevista",
+      "topic_label_pt": "Escuta: entrevista",
+      "prompt": "¿Por qué empezó la mujer a correr?",
+      "options": [
+        "Para tener más energía",
+        "Para ganar un premio",
+        "Para hacer nuevos amigos",
+        "Para perder el estrés del trabajo"
+      ],
+      "answer": "Para tener más energía",
+      "explanation_pt": "Ella empezó porque quería tener más energía durante el día.",
+      "audio_text": "Entrevistador: ¿Por qué empezaste a correr el año pasado? Mujer: Empecé porque quería tener más energía durante el día, y realmente funcionó."
+    },
+    {
+      "id": "es-b2-g1",
+      "lang": "es",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "voz-pasiva",
+      "topic_label_pt": "Voz pasiva",
+      "prompt": "El informe ___ mañana por la mañana.",
+      "options": [
+        "será publicado",
+        "publicará",
+        "se publica",
+        "va publicar"
+      ],
+      "answer": "será publicado",
+      "explanation_pt": "Futuro na voz passiva: será + participio."
+    },
+    {
+      "id": "es-b2-g2",
+      "lang": "es",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "segundo-condicional",
+      "topic_label_pt": "Segundo condicional",
+      "prompt": "Si yo ___ rico, viajaría por todo el mundo.",
+      "options": [
+        "fuera",
+        "era",
+        "seré",
+        "fui"
+      ],
+      "answer": "fuera",
+      "explanation_pt": "Segundo condicional: Si + imperfecto de subjuntivo."
+    },
+    {
+      "id": "es-b2-g3",
+      "lang": "es",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "estilo-indirecto",
+      "topic_label_pt": "Estilo indirecto",
+      "prompt": "El hombre dijo que ___ cansado.",
+      "options": [
+        "estaba",
+        "está",
+        "estará",
+        "esté"
+      ],
+      "answer": "estaba",
+      "explanation_pt": "No discurso indireto, o presente vira pretérito imperfeito."
+    },
+    {
+      "id": "es-b2-g4",
+      "lang": "es",
+      "level": "B2",
+      "skill": "grammar",
+      "topic_key": "pluscuamperfecto",
+      "topic_label_pt": "Pluscuamperfecto",
+      "prompt": "Cuando llegué a casa, mis padres ___ la cena.",
+      "options": [
+        "ya habían preparado",
+        "ya preparan",
+        "ya prepararon",
+        "ya habían preparando"
+      ],
+      "answer": "ya habían preparado",
+      "explanation_pt": "Ação anterior a outra no passado: ya habían preparado."
+    },
+    {
+      "id": "es-b2-v1",
+      "lang": "es",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "en-marcha",
+      "topic_label_pt": "Expresiones de trabajo",
+      "prompt": "El nuevo proyecto está en marcha. 'En marcha' significa que ___.",
+      "options": [
+        "ya ha empezado y funciona",
+        "ha sido cancelado",
+        "aún no tiene fecha",
+        "es demasiado caro"
+      ],
+      "answer": "ya ha empezado y funciona",
+      "explanation_pt": "'En marcha' indica que já começou e está em funcionamento."
+    },
+    {
+      "id": "es-b2-v2",
+      "lang": "es",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "inconveniente",
+      "topic_label_pt": "Opinião e argumentos",
+      "prompt": "No estoy de acuerdo; desde mi punto de vista, la propuesta tiene un ___ importante: cuesta demasiado.",
+      "options": [
+        "inconveniente",
+        "beneficio",
+        "acierto",
+        "éxito"
+      ],
+      "answer": "inconveniente",
+      "explanation_pt": "Custo alto é um 'inconveniente' (inconveniente, desvantagem)."
+    },
+    {
+      "id": "es-b2-v3",
+      "lang": "es",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "acuerdo",
+      "topic_label_pt": "Chegar a um acordo",
+      "prompt": "Después de discutirlo, llegaron a un acuerdo. Es decir, ___.",
+      "options": [
+        "alcanzaron un consenso",
+        "rompieron la negociación",
+        "aplazaron la decisión",
+        "se olvidaron del tema"
+      ],
+      "answer": "alcanzaron un consenso",
+      "explanation_pt": "'Llegar a un acuerdo' é chegar a um consenso."
+    },
+    {
+      "id": "es-b2-v4",
+      "lang": "es",
+      "level": "B2",
+      "skill": "vocab",
+      "topic_key": "afrontar",
+      "topic_label_pt": "Vocabulário de entrevistas",
+      "prompt": "Aunque era su primera entrevista, supo ___ la situación con calma.",
+      "options": [
+        "afrontar",
+        "evitar",
+        "negar",
+        "olvidar"
+      ],
+      "answer": "afrontar",
+      "explanation_pt": "'Afrontar' é enfrentar, lidar com a situação."
+    },
+    {
+      "id": "es-b2-r1",
+      "lang": "es",
+      "level": "B2",
+      "skill": "reading",
+      "topic_key": "lectura-empresa",
+      "topic_label_pt": "Leitura de notícia",
+      "prompt": "¿Qué lograron los empleados después de negociar?",
+      "options": [
+        "Mantener la mayoría de los puestos de trabajo",
+        "Aumentar todos los salarios",
+        "Evitar cualquier cambio en las condiciones",
+        "Cerrar la empresa"
+      ],
+      "answer": "Mantener la mayoría de los puestos de trabajo",
+      "explanation_pt": "O texto diz que conseguiram manter a maioria dos postos.",
+      "passage": "A pesar de que la empresa había anunciado recortes, los empleados decidieron negociar con la dirección. Tras varias semanas de reuniones, consiguieron mantener la mayoría de los puestos de trabajo, aunque algunas condiciones cambiaron."
+    },
+    {
+      "id": "es-b2-r2",
+      "lang": "es",
+      "level": "B2",
+      "skill": "reading",
+      "topic_key": "lectura-estudio",
+      "topic_label_pt": "Leitura de estudo",
+      "prompt": "¿Qué advierten los investigadores?",
+      "options": [
+        "Que caminar no sustituye una dieta equilibrada",
+        "Que dormir menos mejora la memoria",
+        "Que treinta minutos es demasiado poco",
+        "Que la dieta importa más que caminar"
+      ],
+      "answer": "Que caminar no sustituye una dieta equilibrada",
+      "explanation_pt": "Os pesquisadores advertem que caminhar não substitui uma dieta equilibrada.",
+      "passage": "El estudio reveló que las personas que caminan al menos treinta minutos al día suelen dormir mejor. Sin embargo, los investigadores advierten de que caminar no sustituye una dieta equilibrada."
+    },
+    {
+      "id": "es-b2-l1",
+      "lang": "es",
+      "level": "B2",
+      "skill": "listening",
+      "topic_key": "escucha-reunion",
+      "topic_label_pt": "Escuta: aviso de reunião",
+      "prompt": "¿A qué hora será la reunión?",
+      "options": [
+        "A las diez y media",
+        "A las diez",
+        "A las once y media",
+        "A las nueve"
+      ],
+      "answer": "A las diez y media",
+      "explanation_pt": "A reunião foi transferida para 'las diez y media' (10h30).",
+      "audio_text": "Buenas tardes. Les recuerdo que la reunión de mañana se traslada a las diez y media porque la sala principal está ocupada. Gracias."
+    },
+    {
+      "id": "es-b2-l2",
+      "lang": "es",
+      "level": "B2",
+      "skill": "listening",
+      "topic_key": "escucha-tienda",
+      "topic_label_pt": "Escuta: atendimento ao cliente",
+      "prompt": "¿Qué hará la dependienta?",
+      "options": [
+        "Devolver el importe del envío",
+        "Cambiar el pedido por otro",
+        "Cancelar la tienda",
+        "Subir el precio"
+      ],
+      "answer": "Devolver el importe del envío",
+      "explanation_pt": "A atendente diz que devolverá o valor do frete.",
+      "audio_text": "Clienta: Llevo esperando más de una hora y nadie me ha explicado por qué el pedido no ha llegado. Dependienta: Lo siento mucho, el sistema estuvo caído esta mañana; le devolveremos el importe del envío."
+    },
+    {
+      "id": "es-c1-g1",
+      "lang": "es",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "subjuntivo",
+      "topic_label_pt": "Presente de subjuntivo",
+      "prompt": "No creo que ___ tiempo para terminar el informe antes del viernes.",
+      "options": [
+        "haya",
+        "hay",
+        "había",
+        "habrá"
+      ],
+      "answer": "haya",
+      "explanation_pt": "Após 'no creo que' usamos subjuntivo: haya."
+    },
+    {
+      "id": "es-c1-g2",
+      "lang": "es",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "condicional-irreal",
+      "topic_label_pt": "Condicional irreal pasado",
+      "prompt": "Si lo ___ sabido antes, habría tomado otra decisión.",
+      "options": [
+        "hubiera",
+        "había",
+        "habría",
+        "habré"
+      ],
+      "answer": "hubiera",
+      "explanation_pt": "Terceiro condicional: Si + pluscuamperfecto de subjuntivo, habría + participio."
+    },
+    {
+      "id": "es-c1-g3",
+      "lang": "es",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "relativos",
+      "topic_label_pt": "Relativos posesivos",
+      "prompt": "El proyecto, ___ resultados fueron excelentes, se presentó ayer.",
+      "options": [
+        "cuyos",
+        "que",
+        "cuales",
+        "cuya"
+      ],
+      "answer": "cuyos",
+      "explanation_pt": "'Resultados' é masculino plural: cuyos resultados."
+    },
+    {
+      "id": "es-c1-g4",
+      "lang": "es",
+      "level": "C1",
+      "skill": "grammar",
+      "topic_key": "apenas",
+      "topic_label_pt": "Apenas + pasado",
+      "prompt": "Apenas ___ terminado la presentación cuando empezaron las preguntas.",
+      "options": [
+        "hubo",
+        "había",
+        "ha",
+        "fue"
+      ],
+      "answer": "hubo",
+      "explanation_pt": "Estrutura 'apenas hubo terminado... cuando...'."
+    },
+    {
+      "id": "es-c1-v1",
+      "lang": "es",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "acalorado",
+      "topic_label_pt": "Debate acalorado",
+      "prompt": "La propuesta suscitó un debate acalorado. 'Acalorado' significa ___.",
+      "options": [
+        "intenso y lleno de discusión",
+        "breve y aburrido",
+        "tranquilo y formal",
+        "secreto y confidencial"
+      ],
+      "answer": "intenso y lleno de discusión",
+      "explanation_pt": "Um debate 'acalorado' é intenso e cheio de discussão."
+    },
+    {
+      "id": "es-c1-v2",
+      "lang": "es",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "elocuente",
+      "topic_label_pt": "Discurso elocuente",
+      "prompt": "Su discurso fue muy elocuente: ___.",
+      "options": [
+        "convincente y bien expresado",
+        "confuso y desordenado",
+        "breve y monótono",
+        "agresivo y ofensivo"
+      ],
+      "answer": "convincente y bien expresado",
+      "explanation_pt": "'Elocuente' significa convincente e bem expresso."
+    },
+    {
+      "id": "es-c1-v3",
+      "lang": "es",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "prescindir",
+      "topic_label_pt": "Prescindir de",
+      "prompt": "La empresa decidió prescindir de los servicios externos. Es decir, ___.",
+      "options": [
+        "dejó de contratarlos",
+        "amplió los servicios",
+        "mejoró los contratos",
+        "conservó a todos los proveedores"
+      ],
+      "answer": "dejó de contratarlos",
+      "explanation_pt": "'Prescindir de' é deixar de usar ou contratar."
+    },
+    {
+      "id": "es-c1-v4",
+      "lang": "es",
+      "level": "C1",
+      "skill": "vocab",
+      "topic_key": "matizar",
+      "topic_label_pt": "Matizar una afirmación",
+      "prompt": "El autor matiza sus afirmaciones para no parecer categórico. 'Matizar' significa ___.",
+      "options": [
+        "introducir precisiones o límites",
+        "repetir exactamente lo mismo",
+        "exagerar las ideas",
+        "eliminar toda duda"
+      ],
+      "answer": "introducir precisiones o límites",
+      "explanation_pt": "'Matizar' é introduzir precisões ou limites."
+    },
+    {
+      "id": "es-c1-r1",
+      "lang": "es",
+      "level": "C1",
+      "skill": "reading",
+      "topic_key": "lectura-medios",
+      "topic_label_pt": "Leitura de artigo",
+      "prompt": "¿Qué proponen los expertos?",
+      "options": [
+        "Enseñar alfabetización mediática desde la escuela",
+        "Prohibir las noticias en redes sociales",
+        "Reducir el acceso a la información",
+        "Sustituir la escuela por plataformas digitales"
+      ],
+      "answer": "Enseñar alfabetización mediática desde la escuela",
+      "explanation_pt": "Os especialistas defendem ensinar alfabetização midiática desde a escola.",
+      "passage": "Aunque la digitalización ha facilitado el acceso a la información, también ha contribuido a que muchas personas consuman noticias sin contrastarlas. Diversos expertos sostienen que la alfabetización mediática debería enseñarse desde la escuela para formar ciudadanos más críticos."
+    },
+    {
+      "id": "es-c1-r2",
+      "lang": "es",
+      "level": "C1",
+      "skill": "reading",
+      "topic_key": "lectura-novela",
+      "topic_label_pt": "Leitura literária",
+      "prompt": "¿Qué descubre la periodista?",
+      "options": [
+        "Que sus recuerdos de infancia no son tan fiables como creía",
+        "Que su familia nunca vivió en el pueblo",
+        "Que quiere abandonar el periodismo",
+        "Que la novela está basada en hechos reales"
+      ],
+      "answer": "Que sus recuerdos de infancia no son tan fiables como creía",
+      "explanation_pt": "Ela descobre que suas lembranças de infância não são tão confiáveis como pensava.",
+      "passage": "La novela narra el regreso de una periodista a su pueblo natal tras veinte años ausente. A medida que reconstruye la historia de su familia, descubre que sus recuerdos de infancia no son tan fiables como creía. La autora evita el juicio moral y deja que el lector saque sus propias conclusiones."
+    },
+    {
+      "id": "es-c1-l1",
+      "lang": "es",
+      "level": "C1",
+      "skill": "listening",
+      "topic_key": "escucha-solicitud",
+      "topic_label_pt": "Escuta: atendimento telefônico",
+      "prompt": "¿Qué debe hacer el cliente si no recibe respuesta en diez días hábiles?",
+      "options": [
+        "Contactar con la entidad citando el número de expediente",
+        "Enviar de nuevo toda la solicitud",
+        "Llamar inmediatamente por teléfono",
+        "Presentarse en la oficina sin cita"
+      ],
+      "answer": "Contactar con la entidad citando el número de expediente",
+      "explanation_pt": "A mensagem pede para contatar citando o número do processo ('número de expediente').",
+      "audio_text": "Le informamos de que su solicitud ha sido recibida correctamente. El plazo de revisión es de diez días hábiles; si no recibe respuesta en ese periodo, póngase en contacto con nosotros citando el número de expediente."
+    },
+    {
+      "id": "es-c1-l2",
+      "lang": "es",
+      "level": "C1",
+      "skill": "listening",
+      "topic_key": "escucha-investigacion",
+      "topic_label_pt": "Escuta: pesquisa",
+      "prompt": "¿Qué no encontró el estudio?",
+      "options": [
+        "Pruebas de que el ruido afecte a la creatividad",
+        "Evidencia de que el ruido reduzca la concentración",
+        "Diferencias entre tareas de precisión",
+        "Relación entre oficinas abiertas y ruido"
+      ],
+      "answer": "Pruebas de que el ruido afecte a la creatividad",
+      "explanation_pt": "A pesquisadora diz que não encontraram provas de que o ruído afete a criatividade.",
+      "audio_text": "Investigadora: Nuestros resultados sugieren que el ruido constante en las oficinas abiertas reduce la concentración, sobre todo en tareas que exigen precisión. Sin embargo, no encontramos pruebas de que afecte a la creatividad."
+    }
   ],
   "writing_prompts": [
     {
       "id": "write-trip",
       "prompt_pt": "Descreva uma viagem memorável (ou uma que você gostaria de fazer). Conte o que aconteceu, quem estava com você e como você se sentiu.",
-      "prompt_en": "Describe a memorable trip (or one you would like to take). Say what happened, who was with you, and how you felt."
+      "prompt_en": "Describe a memorable trip (or one you would like to take). Say what happened, who was with you, and how you felt.",
+      "lang": "en"
     },
     {
       "id": "write-change",
       "prompt_pt": "Descreva uma mudança importante na sua rotina ou no seu trabalho nos últimos anos. O que mudou, por quê, e o que você planeja para o futuro?",
-      "prompt_en": "Describe an important change in your routine or work in recent years. What changed, why, and what do you plan for the future?"
+      "prompt_en": "Describe an important change in your routine or work in recent years. What changed, why, and what do you plan for the future?",
+      "lang": "en"
     },
     {
       "id": "write-opinion-tech",
       "prompt_pt": "Na sua opinião: a tecnologia aproxima ou afasta as pessoas? Dê razões e exemplos.",
-      "prompt_en": "In your opinion: does technology bring people closer or push them apart? Give reasons and examples."
+      "prompt_en": "In your opinion: does technology bring people closer or push them apart? Give reasons and examples.",
+      "lang": "en"
+    },
+    {
+      "id": "write-viaje-es",
+      "lang": "es",
+      "prompt_pt": "Descreva uma viagem memorável (ou uma que você gostaria de fazer). Conte o que aconteceu, com quem estava e como você se sentiu.",
+      "prompt_es": "Describe un viaje memorable (o uno que te gustaría hacer). Cuenta qué ocurrió, con quién estabas y cómo te sentiste."
+    },
+    {
+      "id": "write-cambio-es",
+      "lang": "es",
+      "prompt_pt": "Descreva uma mudança importante na sua rotina ou no seu trabalho nos últimos anos. O que mudou, por quê, e o que você planeja para o futuro?",
+      "prompt_es": "Describe un cambio importante en tu rutina o en tu trabajo en los últimos años. ¿Qué cambió, por qué y qué planes tienes para el futuro?"
+    },
+    {
+      "id": "write-tecnologia-es",
+      "lang": "es",
+      "prompt_pt": "Na sua opinião: a tecnologia aproxima ou afasta as pessoas? Dê razões e exemplos.",
+      "prompt_es": "En tu opinión: ¿la tecnología acerca o aleja a las personas? Da razones y ejemplos."
     }
   ]
 }

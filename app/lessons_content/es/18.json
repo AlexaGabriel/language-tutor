@@ -1,0 +1,144 @@
+{
+  "title": "Trabajo, Tecnología y Colaboración",
+  "explanation_pt": "Objetivo: usar blocos naturais de trabalho, tecnologia, reuniões e comunicação profissional.\nRegra: 'llevar a cabo', 'estar a cargo de', 'hacer seguimiento', 'enviar un correo' e 'plazo de entrega' funcionam como unidades prontas.\nErro comum: dizer 'llevar cabo' sem 'a' ou traduzir 'acompanhamento' literalmente.",
+  "examples": [
+    {
+      "target_sentence": "Vamos a llevar a cabo una reunión con el equipo de diseño.",
+      "portuguese_translation": "Vamos realizar uma reunião com a equipe de design.",
+      "usage_note": "Llevar a cabo = realizar."
+    },
+    {
+      "target_sentence": "Estoy a cargo de la actualización de la plataforma.",
+      "portuguese_translation": "Estou encarregado da atualização da plataforma.",
+      "usage_note": "A cargo de = responsável por."
+    },
+    {
+      "target_sentence": "Envíame el informe y hacemos seguimiento mañana.",
+      "portuguese_translation": "Me envie o relatório e fazemos o acompanhamento amanhã.",
+      "usage_note": "Seguimiento = acompanhamento."
+    }
+  ],
+  "common_pitfall_pt": "Cortar o bloco 'llevar a cabo' e usar possessivos ou preposições erradas.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Vamos realizar uma reunião com a equipe de design.”?",
+      "options": [
+        "Vamos a llevar a cabo una reunión con el equipo de diseño.",
+        "Estoy a cargo de la actualización de la plataforma.",
+        "Envíame el informe y hacemos seguimiento mañana."
+      ],
+      "answer": "Vamos a llevar a cabo una reunión con el equipo de diseño.",
+      "acceptable_answers": [],
+      "hint_pt": "Llevar a cabo = realizar.",
+      "explanation_pt": "Vamos a llevar a cabo una reunión con el equipo de diseño. = Vamos realizar uma reunião com a equipe de design.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o bloco de realizar.",
+      "prompt": "___ a cabo la propuesta con el equipo.",
+      "options": [],
+      "answer": "llevar",
+      "acceptable_answers": [
+        "llevar"
+      ],
+      "hint_pt": "Llevar a cabo = realizar.",
+      "explanation_pt": "Llevar a cabo la propuesta con el equipo.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase para dizer que está encarregado do projeto.",
+      "prompt": "Você é responsável pelo projeto. O que diz?",
+      "options": [
+        "Estoy a cargo del proyecto.",
+        "Estoy en el cargo del proyecto.",
+        "Tengo el cargo del proyecto.",
+        "Estoy por cargo del proyecto."
+      ],
+      "answer": "Estoy a cargo del proyecto.",
+      "acceptable_answers": [],
+      "hint_pt": "A expressão fixa é 'estar a cargo de'.",
+      "explanation_pt": "Estoy a cargo = Estou encarregado.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "a",
+        "cargo",
+        "Estoy",
+        "de",
+        "de",
+        "la",
+        "actualización",
+        "la",
+        "plataforma."
+      ],
+      "answer": "Estoy a cargo de la actualización de la plataforma.",
+      "acceptable_answers": [],
+      "hint_pt": "A cargo de = responsável por.",
+      "explanation_pt": "Estoy a cargo de la actualización de la plataforma. = Estou encarregado da atualização da plataforma.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Me envie o relatório e fazemos o acompanhamento amanhã.",
+      "options": [],
+      "answer": "Envíame el informe y hacemos seguimiento mañana.",
+      "acceptable_answers": [
+        "Envíame el informe y hacemos seguimiento mañana."
+      ],
+      "hint_pt": "Seguimiento = acompanhamento.",
+      "explanation_pt": "Envíame el informe y hacemos seguimiento mañana. = Me envie o relatório e fazemos o acompanhamento amanhã.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Vamos a llevar a cabo una reunión con el equipo de diseño.",
+      "acceptable_answers": [
+        "Vamos a llevar a cabo una reunión con el equipo de diseño."
+      ],
+      "hint_pt": "Llevar a cabo = realizar.",
+      "explanation_pt": "Vamos a llevar a cabo una reunión con el equipo de diseño. = Vamos realizar uma reunião com a equipe de design.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Vamos a llevar a cabo una reunión con el equipo de diseño."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o acompanhamento.",
+      "prompt": "Vamos a hacer ___ mañana.",
+      "options": [],
+      "answer": "seguimiento",
+      "acceptable_answers": [
+        "seguimiento"
+      ],
+      "hint_pt": "Acompanhamento em espanhol é 'seguimiento'.",
+      "explanation_pt": "Vamos a hacer seguimiento mañana.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

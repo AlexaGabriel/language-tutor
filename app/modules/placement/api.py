@@ -17,18 +17,8 @@ def get_placement_service() -> PlacementService:
     return PlacementService()
 
 
-def _require_bank_lang(lang: str) -> str:
-    if lang != "en":
-        raise HTTPException(
-            status_code=400,
-            detail="O teste de nível está disponível para inglês; o banco de espanhol ainda não existe.",
-        )
-    return lang
-
-
 @router.post("/start")
 def start_test(req: PlacementStartRequest, service: PlacementService = Depends(get_placement_service)):
-    _require_bank_lang(req.lang)
     try:
         return service.start_test(req.lang)
     except ValidationAppError as error:
@@ -37,7 +27,6 @@ def start_test(req: PlacementStartRequest, service: PlacementService = Depends(g
 
 @router.post("/audio")
 def placement_audio(req: PlacementAudioRequest, service: PlacementService = Depends(get_placement_service)):
-    _require_bank_lang(req.lang)
     try:
         return service.question_audio(req.lang, req.attempt_id, req.question_id)
     except NotFoundError as error:
@@ -48,7 +37,6 @@ def placement_audio(req: PlacementAudioRequest, service: PlacementService = Depe
 
 @router.post("/submit")
 def submit_test(req: PlacementSubmitRequest, service: PlacementService = Depends(get_placement_service)):
-    _require_bank_lang(req.lang)
     try:
         return service.submit_test(req)
     except NotFoundError as error:
@@ -59,7 +47,6 @@ def submit_test(req: PlacementSubmitRequest, service: PlacementService = Depends
 
 @router.get("/history/{lang}")
 def placement_history(lang: str, service: PlacementService = Depends(get_placement_service)):
-    _require_bank_lang(lang)
     try:
         return {"attempts": service.history(lang)}
     except ValidationAppError as error:

@@ -1,0 +1,143 @@
+{
+  "title": "Comparativos, Superlativos y Conectores",
+  "explanation_pt": "Objetivo: comparar pessoas, lugares e experiências e conectar ideias.\nRegra: 'más/menos ... que', 'tan ... como', superlativo 'el/la más ...'; conectores 'y', 'pero', 'porque' e 'así que'. 'Bueno' faz 'mejor', não 'más bueno'.\nErro comum: omitir 'que' no comparativo e usar 'más bueno' em vez de 'mejor'.",
+  "examples": [
+    {
+      "target_sentence": "Este hotel es más barato que el otro.",
+      "portuguese_translation": "Este hotel é mais barato que o outro.",
+      "usage_note": "Comparativo com más... que."
+    },
+    {
+      "target_sentence": "Es la ciudad más bonita que he visitado.",
+      "portuguese_translation": "É a cidade mais bonita que eu já visitei.",
+      "usage_note": "Superlativo com relativa."
+    },
+    {
+      "target_sentence": "Quería ir a la playa, pero llovió, así que nos quedamos.",
+      "portuguese_translation": "Eu queria ir à praia, mas choveu, então ficamos.",
+      "usage_note": "Contraste com pero e consequência com así que."
+    }
+  ],
+  "common_pitfall_pt": "Esquecer 'que' em comparações e dizer 'más bueno' em vez de 'mejor'.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Este hotel é mais barato que o outro.”?",
+      "options": [
+        "Este hotel es más barato que el otro.",
+        "Es la ciudad más bonita que he visitado.",
+        "Quería ir a la playa, pero llovió, así que nos quedamos."
+      ],
+      "answer": "Este hotel es más barato que el otro.",
+      "acceptable_answers": [],
+      "hint_pt": "Comparativo com más... que.",
+      "explanation_pt": "Este hotel es más barato que el otro. = Este hotel é mais barato que o outro.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o comparativo de inferioridade.",
+      "prompt": "Este restaurante es ___ caro que el anterior.",
+      "options": [],
+      "answer": "menos",
+      "acceptable_answers": [
+        "menos"
+      ],
+      "hint_pt": "O oposto de 'más' é 'menos'.",
+      "explanation_pt": "Este restaurante es menos caro que el anterior.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o comparativo correto de 'bueno'.",
+      "prompt": "Qual é a forma correta?",
+      "options": [
+        "mejor que",
+        "más bueno que",
+        "más bien que",
+        "muy bueno que"
+      ],
+      "answer": "mejor que",
+      "acceptable_answers": [],
+      "hint_pt": "'Bueno' tem comparativo irregular 'mejor'.",
+      "explanation_pt": "mejor que = melhor que.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "bonita",
+        "Es",
+        "ciudad",
+        "la",
+        "visitado.",
+        "más",
+        "que",
+        "he"
+      ],
+      "answer": "Es la ciudad más bonita que he visitado.",
+      "acceptable_answers": [],
+      "hint_pt": "Superlativo com relativa.",
+      "explanation_pt": "Es la ciudad más bonita que he visitado. = É a cidade mais bonita que eu já visitei.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Eu queria ir à praia, mas choveu, então ficamos.",
+      "options": [],
+      "answer": "Quería ir a la playa, pero llovió, así que nos quedamos.",
+      "acceptable_answers": [
+        "Quería ir a la playa, pero llovió, así que nos quedamos."
+      ],
+      "hint_pt": "Contraste com pero e consequência com así que.",
+      "explanation_pt": "Quería ir a la playa, pero llovió, así que nos quedamos. = Eu queria ir à praia, mas choveu, então ficamos.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Este hotel es más barato que el otro.",
+      "acceptable_answers": [
+        "Este hotel es más barato que el otro."
+      ],
+      "hint_pt": "Comparativo com más... que.",
+      "explanation_pt": "Este hotel es más barato que el otro. = Este hotel é mais barato que o outro.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Este hotel es más barato que el otro."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete com o conector de contraste.",
+      "prompt": "Quería salir, ___ estaba cansado.",
+      "options": [],
+      "answer": "pero",
+      "acceptable_answers": [
+        "pero"
+      ],
+      "hint_pt": "Contraste em espanhol é 'pero'.",
+      "explanation_pt": "Quería salir, pero estaba cansado.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

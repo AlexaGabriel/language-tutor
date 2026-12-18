@@ -1,7 +1,7 @@
 // Fatiado de static/app.js na migração para TypeScript.
 // Editar aqui e rodar `npm run build` em front/ (saída em static/js/).
 export async function api(path, options = {}) {
-    const { timeoutMs = 180000, ...fetchOptions } = options;
+    const { timeoutMs = 300000, ...fetchOptions } = options;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     let response;

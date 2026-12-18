@@ -1,0 +1,144 @@
+{
+  "title": "Check-in en el Hotel y Problemas de Viaje",
+  "explanation_pt": "Objetivo: fazer o check-in, relatar problemas de viagem e pedir ajuda com clareza.\nRegra: 'Tengo una reserva a nombre de...', '¿Me puede dar la llave?', 'No funciona...' e '¿Podría cambiarme de habitación?' resolvem o atendimento.\nErro comum: usar frases incompletas ou traduzir 'trocar de quarto' com 'cambiar cuarto'.",
+  "examples": [
+    {
+      "target_sentence": "Tengo una reserva a nombre de García.",
+      "portuguese_translation": "Tenho uma reserva no nome de García.",
+      "usage_note": "Check-in com reserva."
+    },
+    {
+      "target_sentence": "No funciona el aire acondicionado de la habitación.",
+      "portuguese_translation": "O ar-condicionado do quarto não está funcionando.",
+      "usage_note": "Relatar problema na acomodação."
+    },
+    {
+      "target_sentence": "¿Podría cambiarme de habitación, por favor?",
+      "portuguese_translation": "Você poderia me trocar de quarto, por favor?",
+      "usage_note": "Pedido educado com condicional."
+    }
+  ],
+  "common_pitfall_pt": "Relatar o problema sem dizer o que não funciona e sem usar pedido educado.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Tenho uma reserva no nome de García.”?",
+      "options": [
+        "Tengo una reserva a nombre de García.",
+        "No funciona el aire acondicionado de la habitación.",
+        "¿Podría cambiarme de habitación, por favor?"
+      ],
+      "answer": "Tengo una reserva a nombre de García.",
+      "acceptable_answers": [],
+      "hint_pt": "Check-in com reserva.",
+      "explanation_pt": "Tengo una reserva a nombre de García. = Tenho uma reserva no nome de García.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o check-in.",
+      "prompt": "___ una reserva a nombre de López.",
+      "options": [],
+      "answer": "Tengo",
+      "acceptable_answers": [
+        "Tengo"
+      ],
+      "hint_pt": "Primeira pessoa de 'tener'.",
+      "explanation_pt": "Tengo una reserva a nombre de López.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase para avisar a recepção sobre o ar-condicionado.",
+      "prompt": "O ar-condicionado do quarto não está funcionando. Como você avisa?",
+      "options": [
+        "No funciona el aire acondicionado.",
+        "No hay aire acondicionado.",
+        "El aire acondicionado es nuevo.",
+        "Me gusta el aire acondicionado."
+      ],
+      "answer": "No funciona el aire acondicionado.",
+      "acceptable_answers": [],
+      "hint_pt": "Para equipamento quebrado use 'no funciona'.",
+      "explanation_pt": "No funciona = não funciona.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "funciona",
+        "No",
+        "aire",
+        "la",
+        "habitación.",
+        "acondicionado",
+        "el",
+        "de"
+      ],
+      "answer": "No funciona el aire acondicionado de la habitación.",
+      "acceptable_answers": [],
+      "hint_pt": "Relatar problema na acomodação.",
+      "explanation_pt": "No funciona el aire acondicionado de la habitación. = O ar-condicionado do quarto não está funcionando.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Você poderia me trocar de quarto, por favor?",
+      "options": [],
+      "answer": "¿Podría cambiarme de habitación, por favor?",
+      "acceptable_answers": [
+        "¿Podría cambiarme de habitación, por favor?"
+      ],
+      "hint_pt": "Pedido educado com condicional.",
+      "explanation_pt": "¿Podría cambiarme de habitación, por favor? = Você poderia me trocar de quarto, por favor?",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Tengo una reserva a nombre de García.",
+      "acceptable_answers": [
+        "Tengo una reserva a nombre de García."
+      ],
+      "hint_pt": "Check-in com reserva.",
+      "explanation_pt": "Tengo una reserva a nombre de García. = Tenho uma reserva no nome de García.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Tengo una reserva a nombre de García."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o pedido de troca de quarto.",
+      "prompt": "¿___ cambiarme de habitación, por favor?",
+      "options": [],
+      "answer": "Podría",
+      "acceptable_answers": [
+        "Podría",
+        "Podria"
+      ],
+      "hint_pt": "Condicional de cortesia de 'poder'.",
+      "explanation_pt": "¿Podría cambiarme de habitación?",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

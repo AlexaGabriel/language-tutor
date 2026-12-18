@@ -1,0 +1,147 @@
+{
+  "title": "Modalidad Avanzada y Diplomacia",
+  "explanation_pt": "Objetivo: expressar graus de certeza, diplomacia e matizes de registro.\nRegra: 'podría ser que + subjuntivo', 'es posible que + subjuntivo', 'no creo que + subjuntivo' e 'convendría + infinitivo' suavizam afirmações; 'no cabe duda de que + indicativo' reforça certeza.\nErro comum: usar indicativo depois de 'es posible que' e ordens diretas em vez de sugestões.",
+  "examples": [
+    {
+      "target_sentence": "Podría ser que la propuesta necesite algunos ajustes.",
+      "portuguese_translation": "Pode ser que a proposta precise de alguns ajustes.",
+      "usage_note": "Atenuação com podría ser que + subjuntivo."
+    },
+    {
+      "target_sentence": "No creo que esa medida resuelva el problema por sí sola.",
+      "portuguese_translation": "Não acredito que essa medida resolva o problema sozinha.",
+      "usage_note": "Negação de crença + subjuntivo."
+    },
+    {
+      "target_sentence": "Convendría revisar el calendario antes de confirmar la fecha.",
+      "portuguese_translation": "Convém revisar o calendário antes de confirmar a data.",
+      "usage_note": "Sugestão diplomática com convendría."
+    }
+  ],
+  "common_pitfall_pt": "Esquecer o subjuntivo em 'es posible que' e soar autoritário com imperativos.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Pode ser que a proposta precise de alguns ajustes.”?",
+      "options": [
+        "Podría ser que la propuesta necesite algunos ajustes.",
+        "No creo que esa medida resuelva el problema por sí sola.",
+        "Convendría revisar el calendario antes de confirmar la fecha."
+      ],
+      "answer": "Podría ser que la propuesta necesite algunos ajustes.",
+      "acceptable_answers": [],
+      "hint_pt": "Atenuação com podría ser que + subjuntivo.",
+      "explanation_pt": "Podría ser que la propuesta necesite algunos ajustes. = Pode ser que a proposta precise de alguns ajustes.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete com o subjuntivo de 'haber'.",
+      "prompt": "Es posible que ___ un retraso.",
+      "options": [],
+      "answer": "haya",
+      "acceptable_answers": [
+        "haya"
+      ],
+      "hint_pt": "'Haber' no subjuntivo é 'haya'.",
+      "explanation_pt": "Es posible que haya un retraso.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a pergunta mais diplomática.",
+      "prompt": "Qual opção propõe uma mudança sem imposição?",
+      "options": [
+        "¿Sería posible revisar la fecha?",
+        "Revise la fecha.",
+        "Tiene que revisar la fecha.",
+        "La fecha está mal."
+      ],
+      "answer": "¿Sería posible revisar la fecha?",
+      "acceptable_answers": [],
+      "hint_pt": "A pergunta no condicional reduz a imposição.",
+      "explanation_pt": "¿Sería posible...? = Seria possível...?",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "el",
+        "medida",
+        "creo",
+        "resuelva",
+        "No",
+        "sí",
+        "que",
+        "por",
+        "esa",
+        "problema",
+        "sola."
+      ],
+      "answer": "No creo que esa medida resuelva el problema por sí sola.",
+      "acceptable_answers": [],
+      "hint_pt": "Negação de crença + subjuntivo.",
+      "explanation_pt": "No creo que esa medida resuelva el problema por sí sola. = Não acredito que essa medida resolva o problema sozinha.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Convém revisar o calendário antes de confirmar a data.",
+      "options": [],
+      "answer": "Convendría revisar el calendario antes de confirmar la fecha.",
+      "acceptable_answers": [
+        "Convendría revisar el calendario antes de confirmar la fecha."
+      ],
+      "hint_pt": "Sugestão diplomática com convendría.",
+      "explanation_pt": "Convendría revisar el calendario antes de confirmar la fecha. = Convém revisar o calendário antes de confirmar a data.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Podría ser que la propuesta necesite algunos ajustes.",
+      "acceptable_answers": [
+        "Podría ser que la propuesta necesite algunos ajustes."
+      ],
+      "hint_pt": "Atenuação com podría ser que + subjuntivo.",
+      "explanation_pt": "Podría ser que la propuesta necesite algunos ajustes. = Pode ser que a proposta precise de alguns ajustes.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Podría ser que la propuesta necesite algunos ajustes."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a sugestão formal.",
+      "prompt": "___ revisar el calendario antes de decidir.",
+      "options": [],
+      "answer": "Convendría",
+      "acceptable_answers": [
+        "Convendría",
+        "Convendria"
+      ],
+      "hint_pt": "Seria conveniente = convendría.",
+      "explanation_pt": "Convendría revisar el calendario antes de decidir.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

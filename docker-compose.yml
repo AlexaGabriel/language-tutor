@@ -1,0 +1,34 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "8010:8010"
+    environment:
+      STUDY_DB_PATH: /app/data/study_logs.db
+      DICTIONARY_DB: /app/data/dictionary.db
+      VOICES_DIR: /app/voices
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_TIMEOUT_S: ${OLLAMA_TIMEOUT_S:-300}
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      TUTOR_USER_PROFILE: ${TUTOR_USER_PROFILE:-student}
+      TUTOR_USER_PROFILE_ES: ${TUTOR_USER_PROFILE_ES:-estudiante}
+    volumes:
+      - tutor-data:/app/data
+      - tutor-voices:/app/voices
+
+volumes:
+  ollama-data:
+  tutor-data:
+  tutor-voices:

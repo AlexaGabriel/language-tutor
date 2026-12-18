@@ -5,6 +5,9 @@ contexto de cada módulo do currículo e reutiliza os bancos de exemplos por
 nível, gerando as 7 atividades no formato validado pelo motor. Serve como
 seed v1 imediato. Para conteúdo revisado gerado por IA, use
 scripts/pregenerate_lessons.py (uma vez, offline) sobre este mesmo arquivo.
+
+Por padrão preserva aulas autorais (authored-v1) e pré-geradas (ai-pregenerated-v1)
+já presentes no arquivo de saída; use --force-static para sobrescrever tudo.
 """
 
 import argparse
@@ -171,16 +174,53 @@ def build_seed(curriculum_path: Path) -> dict:
     return seed
 
 
+PROTECTED_SOURCES = {"authored-v1", "ai-pregenerated-v1"}
+
+
+def load_protected(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    protected: dict = {}
+    for lang, entries in data.items():
+        if not isinstance(entries, dict):
+            continue
+        kept = {
+            str(idx): board
+            for idx, board in entries.items()
+            if isinstance(board, dict) and board.get("source") in PROTECTED_SOURCES
+        }
+        if kept:
+            protected[lang] = kept
+    return protected
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Gera o seed determinístico de aulas prontas.")
     parser.add_argument("--curriculum", default=str(ROOT / "app" / "curriculum_seed.json"))
     parser.add_argument("--out", default=str(ROOT / "app" / "lessons_seed.json"))
+    parser.add_argument(
+        "--force-static",
+        action="store_true",
+        help="Sobrescreve também aulas autorais e pré-geradas por IA.",
+    )
     args = parser.parse_args()
-    seed = build_seed(Path(args.curriculum))
     out = Path(args.out)
+    seed = build_seed(Path(args.curriculum))
+    preserved = 0
+    if not args.force_static:
+        for lang, entries in load_protected(out).items():
+            for idx, board in entries.items():
+                seed.setdefault(lang, {})[idx] = board
+                preserved += 1
     out.write_text(json.dumps(seed, ensure_ascii=False, indent=1), encoding="utf-8")
     total = sum(len(v) for v in seed.values())
-    print(f"OK: {total} aulas escritas em {out}")
+    print(f"OK: {total} aulas escritas em {out} ({preserved} preservadas)")
     return 0
 
 

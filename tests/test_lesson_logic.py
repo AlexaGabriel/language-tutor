@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 import tempfile
@@ -400,13 +401,34 @@ class LessonDatabaseTests(unittest.TestCase):
         seed = database.load_lessons_seed()
         self.assertEqual(len(seed.get("en", {})), 40)
         self.assertEqual(len(seed.get("es", {})), 40)
+        expected_keys = {str(index) for index in range(1, 41)}
         for lang in ("en", "es"):
+            self.assertEqual(set(seed[lang]), expected_keys)
             for board in seed[lang].values():
+                self.assertEqual(board.get("source"), "authored-v1")
                 self.assertEqual(engine.validate_board(board, lang), [])
         module = self._first_module()
         snapshot = database.get_lesson_snapshot(module["id"])
         self.assertIsNotNone(snapshot["board"])
         self.assertIn(snapshot["board"].get("source"), ("static-v1", "authored-v1"))
+
+    def test_build_lessons_seed_protects_authored_and_pregenerated_entries(self):
+        from scripts import build_lessons_seed
+
+        path = os.path.join(self._tmp.name, "seed.json")
+        payload = {
+            "en": {
+                "1": {"source": "authored-v1", "title": "Authored"},
+                "2": {"source": "static-v1", "title": "Static"},
+                "3": {"source": "ai-pregenerated-v1", "title": "AI"},
+            },
+            "es": {},
+        }
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle)
+        protected = build_lessons_seed.load_protected(build_lessons_seed.Path(path))
+        self.assertEqual(set(protected["en"]), {"1", "3"})
+        self.assertEqual(protected["en"]["1"]["title"], "Authored")
 
     def _flashcard_id(self, term):
         connection = database.get_connection()
@@ -491,6 +513,21 @@ class LessonDatabaseTests(unittest.TestCase):
 
         database.save_flashcard("en", "A1", "run", "correr (meu card)")
         self.assertEqual(dictionary.lookup_personal("en", "run"), "correr (meu card)")
+
+    def test_build_dictionary_is_atomic_and_preserves_previous_db_on_error(self):
+        db_path = os.path.join(self._tmp.name, "atomic-dictionary.db")
+        with open(db_path, "wb") as handle:
+            handle.write(b"previous-version")
+        missing = os.path.join(self._tmp.name, "missing.jsonl")
+        with self.assertRaises(FileNotFoundError):
+            dictionary.build_dictionary_db([missing], db_path)
+        with open(db_path, "rb") as handle:
+            self.assertEqual(handle.read(), b"previous-version")
+        leftovers = [
+            name for name in os.listdir(self._tmp.name)
+            if name.startswith(".atomic-dictionary.db.") and name.endswith(".tmp")
+        ]
+        self.assertEqual(leftovers, [])
 
     def test_seed_expands_to_40_and_migration_preserves_progress(self):
         module = self._first_module()

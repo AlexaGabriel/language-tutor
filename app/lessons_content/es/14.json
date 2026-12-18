@@ -1,0 +1,143 @@
+{
+  "title": "Salud y Partes del Cuerpo",
+  "explanation_pt": "Objetivo: falar de sintomas, partes do corpo, hábitos saudáveis e consultas simples.\nRegra: 'me duele + parte do corpo' (singular) e 'me duelen' (plural); 'tengo fiebre', 'tengo tos', 'estoy mareado' e 'deberías + infinitivo' para conselhos.\nErro comum: dizer 'me duele mi cabeza' com possessivo, quando o espanhol usa 'la cabeza'.",
+  "examples": [
+    {
+      "target_sentence": "Me duele la cabeza desde esta mañana.",
+      "portuguese_translation": "Minha cabeça dói desde esta manhã.",
+      "usage_note": "Me duele + parte do corpo."
+    },
+    {
+      "target_sentence": "Tengo fiebre y me duele la garganta.",
+      "portuguese_translation": "Estou com febre e minha garganta dói.",
+      "usage_note": "Sintomas com tener."
+    },
+    {
+      "target_sentence": "Deberías descansar y beber mucha agua.",
+      "portuguese_translation": "Você deveria descansar e beber muita água.",
+      "usage_note": "Conselho com deberías."
+    }
+  ],
+  "common_pitfall_pt": "Usar possessivo em 'me duele mi cabeza' ou conjugar 'doler' errado no plural.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Minha cabeça dói desde esta manhã.”?",
+      "options": [
+        "Me duele la cabeza desde esta mañana.",
+        "Tengo fiebre y me duele la garganta.",
+        "Deberías descansar y beber mucha agua."
+      ],
+      "answer": "Me duele la cabeza desde esta mañana.",
+      "acceptable_answers": [],
+      "hint_pt": "Me duele + parte do corpo.",
+      "explanation_pt": "Me duele la cabeza desde esta mañana. = Minha cabeça dói desde esta manhã.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o sintoma.",
+      "prompt": "Me ___ la garganta.",
+      "options": [],
+      "answer": "duele",
+      "acceptable_answers": [
+        "duele"
+      ],
+      "hint_pt": "Com parte do corpo no singular, use 'duele'.",
+      "explanation_pt": "Me duele la garganta.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase para dizer que está com febre.",
+      "prompt": "Você está com febre. Como diz ao médico?",
+      "options": [
+        "Tengo fiebre.",
+        "Tengo hambre.",
+        "Me duele el pie.",
+        "Estoy cansado de ti."
+      ],
+      "answer": "Tengo fiebre.",
+      "acceptable_answers": [],
+      "hint_pt": "Febre em espanhol é 'fiebre' e usa 'tener'.",
+      "explanation_pt": "Tengo fiebre = Estou com febre.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "Tengo",
+        "garganta.",
+        "la",
+        "duele",
+        "fiebre",
+        "me",
+        "y"
+      ],
+      "answer": "Tengo fiebre y me duele la garganta.",
+      "acceptable_answers": [],
+      "hint_pt": "Sintomas com tener.",
+      "explanation_pt": "Tengo fiebre y me duele la garganta. = Estou com febre e minha garganta dói.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Você deveria descansar e beber muita água.",
+      "options": [],
+      "answer": "Deberías descansar y beber mucha agua.",
+      "acceptable_answers": [
+        "Deberías descansar y beber mucha agua."
+      ],
+      "hint_pt": "Conselho com deberías.",
+      "explanation_pt": "Deberías descansar y beber mucha agua. = Você deveria descansar e beber muita água.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Me duele la cabeza desde esta mañana.",
+      "acceptable_answers": [
+        "Me duele la cabeza desde esta mañana."
+      ],
+      "hint_pt": "Me duele + parte do corpo.",
+      "explanation_pt": "Me duele la cabeza desde esta mañana. = Minha cabeça dói desde esta manhã.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Me duele la cabeza desde esta mañana."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o conselho de saúde.",
+      "prompt": "___ descansar y beber agua.",
+      "options": [],
+      "answer": "Deberías",
+      "acceptable_answers": [
+        "Deberías",
+        "Deberias"
+      ],
+      "hint_pt": "Você deveria = 'deberías'.",
+      "explanation_pt": "Deberías descansar y beber agua.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

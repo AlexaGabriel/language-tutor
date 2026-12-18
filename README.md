@@ -42,9 +42,9 @@ bordas sólidas e sombras deslocadas. Sem gradientes neon, sem glassmorphism, se
 | Recurso | O que faz |
 | --- | --- |
 | **Hoje** | Tela inicial com streak, meta diária de ações, XP e um plano do dia (continuar aula, cards vencidos, erros recentes e sugestões de leitura/tradução/conversa). |
-| **Teste de nível** | 30 questões objetivas (gramática, vocabulário, leitura e escuta do A1 ao C1, sorteadas de um banco validado) + uma escrita curta avaliada por juiz; estima o CEFR atual com subscores, pontos fortes/fracos e botão para aplicar o nível à trilha. |
+| **Teste de nível** | 30 questões objetivas por idioma (inglês e espanhol; gramática, vocabulário, leitura e escuta do A1 ao C1, sorteadas de um banco validado de 60 questões por idioma) + uma escrita curta avaliada por juiz; estima o CEFR atual com subscores, pontos fortes/fracos e botão para aplicar o nível à trilha. |
 | **Conversa com correção** | O tutor responde no idioma alvo, adapta o vocabulário ao seu nível CEFR e corrige erros com explicação em português. |
-| **Modo Professor** | Trilha adaptativa A1–C1 com 40 aulas prontas por idioma (seed local, sem esperar o modelo ao abrir), correção determinística nas atividades objetivas e juiz de IA apenas nas respostas abertas de tradução. |
+| **Modo Professor** | Trilha adaptativa A1–C1 com 40 aulas autorais prontas por idioma (80 no total, seed local validado sem esperar o modelo ao abrir), correção determinística nas atividades objetivas e juiz de IA apenas nas respostas abertas de tradução. |
 | **Voz de ida e volta** | Fale pelo microfone (Whisper/faster-whisper) e ouça as respostas (Piper TTS), com velocidade ajustável. |
 | **Leitura guiada** | Gera textos no seu nível sobre qualquer tema, com vocabulário-chave e pergunta de compreensão. |
 | **Tradução guiada** | O app envia um texto no seu nível e você traduz — do idioma alvo para o português ou o contrário — com correção semântica, versão natural e explicação. |
@@ -83,11 +83,13 @@ O front-end chama a API, que monta o prompt com nível, cenário, erros recorren
 contexto da trilha. A resposta do modelo é validada com Pydantic antes de ser salva e devolvida à
 interface. O currículo, as aulas, a memória estruturada e o XP ficam no mesmo SQLite local.
 
-As 80 aulas base são um seed estático (`app/lessons_seed.json`) inserido no banco na inicialização;
-o Ollama só é chamado ao abrir uma aula se ela ainda não tiver board e não existir no seed (aulas de
-reforço pessoais). "Refazer aula" reutiliza o mesmo board e só limpa o progresso. Para regerar o seed
-com conteúdo revisado pela IA local, rode uma vez `scripts/pregenerate_lessons.py` com o servidor
-parado.
+As 80 aulas base são conteúdo autoral versionado em `app/lessons_content/` e mesclado no seed
+(`app/lessons_seed.json`), inserido no banco na inicialização. O Ollama só é chamado ao abrir uma aula
+se ela ainda não tiver board e não existir no seed (aulas de reforço pessoais). "Refazer aula"
+reutiliza o mesmo board e só limpa o progresso. Para alterar o conteúdo, edite os JSONs autorais e
+rode `scripts/build_content_seed.py --lang en` / `--lang es`; o builder
+(`scripts/build_lessons_seed.py`) preserva aulas `authored-v1` por padrão, e o exportador
+(`scripts/export_lessons_content.py`) não sobrescreve aulas autorais sem `--force`.
 
 ## Demonstração
 
@@ -132,6 +134,13 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+`requirements.txt` instala a base multiplataforma para CPU. Em máquinas com GPU NVIDIA e CUDA 12,
+instale também os pacotes opcionais:
+
+```powershell
+pip install -r requirements-cuda.txt
 ```
 
 No Linux/macOS, ative o ambiente com:
@@ -197,7 +206,7 @@ funcionando em modo texto (o áudio do tutor fica indisponível).
 .\run.ps1
 ```
 
-Ou manualmente:
+No Linux/macOS, use `bash run.sh`. Ou manualmente:
 
 ```powershell
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
@@ -222,12 +231,33 @@ Defina no shell antes de iniciar o servidor (o app não carrega `.env` automatic
 | `WHISPER_MODEL` | `small` | Modelo do faster-whisper para transcrição. |
 | `VOICES_DIR` | `voices` | Pasta das vozes Piper. |
 | `DICTIONARY_DB` | `data/dictionary.db` | Banco do dicionário offline. |
-| `PORT` | `8010` | Porta usada por `run.ps1`/`run.bat`. |
+| `TUTOR_USER_PROFILE` | `student` | Perfil do aluno nos prompts em inglês. |
+| `TUTOR_USER_PROFILE_ES` | `estudiante` | Perfil do aluno nos prompts em espanhol. |
+| `PORT` | `8010` | Porta usada por `run.ps1`/`run.bat`/`run.sh`. |
+
+Veja `.env.example` para todos os valores. O arquivo serve de referência: exporte as variáveis no
+shell ou no `docker-compose.yml`.
+
+### Docker (opcional)
+
+O `docker-compose.yml` sobe o servidor e o Ollama em containers separados, com volumes para dados,
+vozes e modelos. O modelo padrão é `qwen2.5:3b` (puxado no serviço Ollama); para usar o modelo
+customizado, ajuste `OLLAMA_MODEL` e crie-o no container ou aponte `OLLAMA_HOST` para um Ollama já
+existente.
+
+```powershell
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen2.5:3b
+```
+
+Abra [http://127.0.0.1:8010](http://127.0.0.1:8010). O áudio só funciona se as vozes Piper forem
+baixadas no volume `tutor-voices` (`VOICES_DIR=/app/voices`); sem elas o app roda em modo texto.
 
 ### GPU ou CPU?
 
 O motor detecta CUDA automaticamente via `ctranslate2`. Com GPU, usa `float16`; sem GPU, usa `int8` em CPU.
-As dependências `nvidia-*` do `requirements.txt` são opcionais — remova-as se quiser uma instalação apenas de CPU.
+`requirements.txt` já funciona sem GPU; `requirements-cuda.txt` contém apenas os pacotes `nvidia-*`
+opcionais. Em CPU a geração é mais lenta; uma GPU NVIDIA com CUDA 12 acelera bastante.
 
 ## Dicionário offline (opcional)
 
@@ -261,40 +291,54 @@ O passo a passo completo, com dicas e solução de problemas, está em
 ```text
 language-tutor/
 ├─ app/
-│  ├─ main.py            # rotas da API e montagem do front
-│  ├─ tutor_engine.py    # Ollama, Whisper, Piper e prompts
-│  ├─ database.py        # SQLite: currículo, aulas, memória, erros e progresso
-│  ├─ dictionary.py      # dicionário offline em camadas (pessoal/cache/SQLite/Argos)
+│  ├─ main.py            # montagem da API/rotas e do front
+│  ├─ modules/           # módulos por domínio (chat, lessons, placement, review, memory, hoje…)
+│  ├─ platform/          # banco, config e integrações locais (Ollama, Whisper, Piper)
+│  ├─ shared/            # utilitários compartilhados
+│  ├─ dictionary.py      # dicionário offline em camadas + construção atômica
 │  ├─ curriculum_seed.json # 40 módulos base por idioma (A1–C1)
-│  ├─ lessons_seed.json  # 80 aulas prontas validadas (40 por idioma)
+│  ├─ placement_seed.json  # 120 questões (60 EN + 60 ES) e 6 prompts de escrita
+│  ├─ lessons_content/   # aulas autorais (en/ e es/, 40 JSONs por idioma)
+│  ├─ lessons_seed.json  # 80 aulas validadas (40 por idioma)
 │  ├─ videos_seed.json   # catálogo curado de canais e vídeos por nível/tema
 │  └─ __init__.py
 ├─ scripts/
 │  ├─ setup.py                 # valida Ollama/modelo e baixa GGUF/vozes
-│  ├─ build_lessons_seed.py    # regenera lessons_seed.json (determinístico)
-│  ├─ pregenerate_lessons.py   # pré-geração única com IA local para o seed
-│  └─ build_dictionary.py      # constrói data/dictionary.db do Wiktionary
+│  ├─ build_content_seed.py    # mescla aulas autorais no lessons_seed.json
+│  ├─ build_lessons_seed.py    # regenera lessons_seed.json preservando autoria/IA
+│  ├─ export_lessons_content.py # exporta seed para conteúdo (protege authored-v1)
+│  ├─ build_dictionary.py      # constrói data/dictionary.db do Wiktionary
+│  └─ pregenerate_lessons.py   # pré-geração única com IA local para o seed
 ├─ front/
 │  ├─ src/                # TypeScript por feature/componente (core/, components/, features/, main.ts)
 │  ├─ package.json        # build do front: npm run build -> static/js/
 │  └─ tsconfig.json
 ├─ static/
-│  ├─ index.html         # estrutura da interface
-│  ├─ css/               # folhas fatiadas por base/layout/componentes/features
-│  ├─ js/                # saída compilada de front/src (versionada)
+│  ├─ index.html          # estrutura da interface
+│  ├─ css/                # folhas fatiadas por base/layout/componentes/features
+│  ├─ js/                 # saída compilada de front/src (versionada)
 │  ├─ favicon.svg
-│  └─ fonts/             # Fraunces, Plus Jakarta Sans, JetBrains Mono
+│  └─ fonts/              # Fraunces, Plus Jakarta Sans, JetBrains Mono
 ├─ docs/
 │  ├─ banner.svg
 │  ├─ GUIA_DE_USO.md
 │  ├─ USAGE_GUIDE.md
 │  └─ screenshots/
-├─ voices/               # modelos Piper (não versionados)
+├─ tests/                  # unittest da API, placement, aulas, pipeline e dicionário
+├─ .github/workflows/ci.yml # CI: testes Python e build do front
+├─ voices/                 # modelos Piper (não versionados)
+├─ data/                   # dicionário/cache local (não versionado)
 ├─ Modelfile
-├─ requirements.txt
-├─ run.ps1
-├─ study_logs.db         # gerado em runtime (não versionado)
-└─ Qwen3.5-4B.Q4_K_M.gguf # não versionado
+├─ requirements.txt        # base CPU (+ requirements-cuda.txt opcional)
+├─ requirements-cpu.txt
+├─ requirements-cuda.txt
+├─ requirements-dictionary.txt
+├─ .env.example
+├─ run.ps1 / run.bat / run.sh
+├─ Dockerfile / docker-compose.yml / .dockerignore
+├─ CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md
+├─ study_logs.db           # gerado em runtime (não versionado)
+└─ Qwen3.5-4B.Q4_K_M.gguf  # não versionado
 ```
 
 ## API
@@ -322,14 +366,14 @@ language-tutor/
 | `POST` | `/api/tts` | Gera áudio para um texto qualquer. |
 | `GET` | `/api/review/{lang}` | Lista os erros para revisão. |
 | `POST` | `/api/review/{id}/done` | Marca um erro como revisado. |
-| `POST` | `/api/flashcards` | Salva um flashcard. |
+| `POST` | `/api/flashcards` | Salva um flashcard de forma idempotente: `200 {"ok": true, "created": true/false}`. |
 | `PUT` | `/api/flashcards/{id}` | Edita termo/tradução/contexto/nível (404 se não existe; 409 se o termo colide no idioma). |
 | `GET` | `/api/flashcards/{lang}` | Lista os flashcards do idioma. |
 | `POST` | `/api/flashcards/{id}/grade` | Avalia um card: `again`, `hard` ou `good`. |
 | `POST` | `/api/flashcards/{id}/master` | Incrementa o domínio do card (compatibilidade). |
 | `DELETE` | `/api/flashcards/{id}` | Remove um flashcard. |
 | `GET` | `/api/stats` | XP, módulos, erros, revisões e tópicos por idioma. |
-| `POST` | `/api/placement/start` | Sorteia o teste de nível (inglês) de um banco validado, sem expor o gabarito. |
+| `POST` | `/api/placement/start` | Sorteia o teste de nível (inglês ou espanhol) de um banco validado, sem expor o gabarito. |
 | `POST` | `/api/placement/submit` | Corrige as objetivas, avalia a escrita e devolve o CEFR estimado com subscores. |
 | `GET` | `/api/placement/history/{lang}` | Histórico de testes de nível concluídos. |
 | `GET` | `/api/memory/{lang}` | Lista o resumo e os fatos estruturados da memória. |
@@ -348,14 +392,32 @@ language-tutor/
 ## Roadmap
 
 - [ ] Mais idiomas além de inglês e espanhol
-- [x] Aulas base prontas em seed local (sem gerar com IA ao abrir)
+- [x] Teste de nível completo em inglês e espanhol (120 questões no banco + escrita)
+- [x] Aulas autorais prontas em seed local (40 EN + 40 ES, sem gerar com IA ao abrir)
+- [x] Pipeline protegido para editar/autorar aulas e validar os seeds
 - [x] Dicionário offline em camadas para tradução por seleção
 - [x] Editar e criar flashcards manualmente na interface
 - [ ] Exportar/importar flashcards (CSV/Anki)
 - [x] Metas diárias e sequência de estudos (tela Hoje, sobre a trilha de eventos `study_events`)
 - [x] Modo noturno (toggle na topbar; preferência salva no navegador)
-- [ ] Testes automatizados da API
-- [ ] Empacotamento com Docker
+- [x] Testes automatizados da API (unittest)
+- [x] Empacotamento com Docker e CI no GitHub Actions
+
+## Desenvolvimento e contribuição
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests
+cd front; npm run typecheck; npm run build; cd ..
+git diff --check
+```
+
+O CI (`.github/workflows/ci.yml`) roda os testes Python em 3.12 e o `typecheck`/build do front em
+Node 20. Para testar os containers localmente: `docker compose config` e
+`docker compose up -d --build`, seguido de `docker compose exec ollama ollama pull qwen2.5:3b`.
+
+Leia [`CONTRIBUTING.md`](CONTRIBUTING.md) antes de abrir contribuições; vulnerabilidades devem ser
+reportadas conforme [`SECURITY.md`](SECURITY.md) e a convivência segue o
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## Licença
 

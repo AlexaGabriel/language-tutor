@@ -35,8 +35,8 @@ class Flashcard:
         )
         if changed:
             updated = replace(
-                updated, mastered_count=0, interval_days=0.0, reps=0,
-                next_review_at=now_iso,
+                updated, mastered_count=0, interval_days=0.0, ease=2.5, reps=0,
+                lapses=0, next_review_at=now_iso,
             )
         return updated
 

@@ -1,0 +1,144 @@
+{
+  "title": "Mini repaso: Viajes y Planes",
+  "explanation_pt": "Objetivo: revisar viagens, saúde e planos numa missão integrada.\nRegra: use passado para experiências concluídas, 'ir a + infinitivo' para planos, 'tengo una reserva' em hotéis, 'me duele' na saúde e '¿Te apetece?' em convites.\nErro comum: misturar marcadores de passado e futuro ou esquecer 'a' em 'ir a viajar'.",
+  "examples": [
+    {
+      "target_sentence": "El próximo verano vamos a viajar a México.",
+      "portuguese_translation": "No próximo verão nós vamos viajar para o México.",
+      "usage_note": "Plano futuro com ir a."
+    },
+    {
+      "target_sentence": "Ayer fui al médico porque me dolía la espalda.",
+      "portuguese_translation": "Ontem eu fui ao médico porque minhas costas doíam.",
+      "usage_note": "Passado combinado com saúde."
+    },
+    {
+      "target_sentence": "¿Te apetece venir a la playa después del desayuno?",
+      "portuguese_translation": "Você gostaria de vir à praia depois do café da manhã?",
+      "usage_note": "Convite com apetecer."
+    }
+  ],
+  "common_pitfall_pt": "Usar presente em planos futuros e passado sem marcador temporal coerente.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “No próximo verão nós vamos viajar para o México.”?",
+      "options": [
+        "El próximo verano vamos a viajar a México.",
+        "Ayer fui al médico porque me dolía la espalda.",
+        "¿Te apetece venir a la playa después del desayuno?"
+      ],
+      "answer": "El próximo verano vamos a viajar a México.",
+      "acceptable_answers": [],
+      "hint_pt": "Plano futuro com ir a.",
+      "explanation_pt": "El próximo verano vamos a viajar a México. = No próximo verão nós vamos viajar para o México.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o plano futuro.",
+      "prompt": "El próximo año ___ a aprender portugués.",
+      "options": [],
+      "answer": "voy",
+      "acceptable_answers": [
+        "voy"
+      ],
+      "hint_pt": "Primeira pessoa de 'ir' para plano.",
+      "explanation_pt": "El próximo año voy a aprender portugués.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase que relata um problema de saúde no passado.",
+      "prompt": "Qual opção conta o que aconteceu ontem?",
+      "options": [
+        "Ayer me dolió la espalda.",
+        "Mañana me dolerá la espalda.",
+        "Me duele la espalda ahora.",
+        "Siempre me duele la espalda."
+      ],
+      "answer": "Ayer me dolió la espalda.",
+      "acceptable_answers": [],
+      "hint_pt": "Marcador 'ayer' pede passado.",
+      "explanation_pt": "Ayer me dolió = Ontem minhas costas doeram.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "fui",
+        "dolía",
+        "porque",
+        "al",
+        "la",
+        "médico",
+        "me",
+        "Ayer",
+        "espalda."
+      ],
+      "answer": "Ayer fui al médico porque me dolía la espalda.",
+      "acceptable_answers": [],
+      "hint_pt": "Passado combinado com saúde.",
+      "explanation_pt": "Ayer fui al médico porque me dolía la espalda. = Ontem eu fui ao médico porque minhas costas doíam.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Você gostaria de vir à praia depois do café da manhã?",
+      "options": [],
+      "answer": "¿Te apetece venir a la playa después del desayuno?",
+      "acceptable_answers": [
+        "¿Te apetece venir a la playa después del desayuno?"
+      ],
+      "hint_pt": "Convite com apetecer.",
+      "explanation_pt": "¿Te apetece venir a la playa después del desayuno? = Você gostaria de vir à praia depois do café da manhã?",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "El próximo verano vamos a viajar a México.",
+      "acceptable_answers": [
+        "El próximo verano vamos a viajar a México."
+      ],
+      "hint_pt": "Plano futuro com ir a.",
+      "explanation_pt": "El próximo verano vamos a viajar a México. = No próximo verão nós vamos viajar para o México.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "El próximo verano vamos a viajar a México."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o convite.",
+      "prompt": "¿Te ___ venir con nosotros?",
+      "options": [],
+      "answer": "apetece",
+      "acceptable_answers": [
+        "apetece"
+      ],
+      "hint_pt": "Você gostaria? = ¿Te apetece?",
+      "explanation_pt": "¿Te apetece venir con nosotros?",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

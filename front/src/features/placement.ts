@@ -48,6 +48,12 @@ export async function loadPlacement(): Promise<void> {
   try {
     const tag = document.getElementById('placementLevelTag');
     if (tag) tag.textContent = `NÍVEL ATUAL ${state.level || '—'}`;
+    const subtitle = document.getElementById('placementSubtitle');
+    if (subtitle) {
+      subtitle.textContent = state.lang === 'es'
+        ? 'Descubra seu CEFR atual em espanhol com gramática, vocabulário, leitura, escuta e escrita.'
+        : 'Descubra seu CEFR atual em inglês com gramática, vocabulário, leitura, escuta e escrita.';
+    }
 
     if (testData && !lastResult) {
       if (onWritingStep) renderWritingStep();
@@ -56,11 +62,6 @@ export async function loadPlacement(): Promise<void> {
     }
     if (lastResult) {
       renderResult();
-      return;
-    }
-
-    if (state.lang !== 'en') {
-      renderSpanishNotice();
       return;
     }
 
@@ -93,22 +94,6 @@ function renderLoadError(message: string, onRetry: () => void): void {
       <button type="button" id="btnPlacementRetry" class="btn btn-primary">Tentar de novo</button>
     </div>`;
   $<HTMLButtonElement>('btnPlacementRetry').addEventListener('click', onRetry);
-}
-
-function renderSpanishNotice(): void {
-  host().innerHTML = `
-    <div class="empty-state empty-wide">
-      <strong>Teste de nível disponível para inglês</strong>
-      <span>O banco de itens em espanhol ainda não existe. Mude o idioma no topo para Inglês e faça o teste.</span>
-    </div>
-    <div class="placement-actions">
-      <button type="button" id="btnPlacementEnglish" class="btn btn-primary">Mudar para inglês</button>
-    </div>`;
-  $<HTMLButtonElement>('btnPlacementEnglish').addEventListener('click', () => {
-    const select = $<HTMLSelectElement>('langSelect');
-    select.value = 'en';
-    select.dispatchEvent(new Event('change'));
-  });
 }
 
 function historyMarkup(attempts: any[]): string {
@@ -297,15 +282,17 @@ function renderWritingStep(): void {
   if (!testData) return;
   onWritingStep = true;
   const prompt = testData.writing_prompt || {};
+  const isSpanish = (testData.lang || state.lang) === 'es';
+  const targetPrompt = prompt.prompt_target || prompt.prompt_en || prompt.prompt_es || '';
   host().innerHTML = `
     ${progressMarkup(totalSteps())}
     <div class="placement-question-head">
       <span class="mono-tag">Escrita</span>
       <span class="placement-word-count" style="margin:0">Última etapa</span>
     </div>
-    <p class="placement-prompt">${escapeHtml(prompt.prompt_pt || prompt.prompt_en || '')}</p>
-    ${prompt.prompt_en ? `<p class="placement-word-count">${escapeHtml(prompt.prompt_en)}</p>` : ''}
-    <textarea id="placementWriting" class="placement-writing" placeholder="Write in English here..."></textarea>
+    <p class="placement-prompt">${escapeHtml(prompt.prompt_pt || targetPrompt || '')}</p>
+    ${targetPrompt ? `<p class="placement-word-count">${escapeHtml(targetPrompt)}</p>` : ''}
+    <textarea id="placementWriting" class="placement-writing" placeholder="${isSpanish ? 'Escribe en español aquí...' : 'Write in English here...'}"></textarea>
     <div id="placementWordCount" class="placement-word-count">0 palavras — mire entre 80 e 120, mas escreva o que conseguir.</div>
     <div class="placement-actions">
       <button type="button" id="btnPlacementBackToQuestions" class="btn btn-ghost">Voltar às questões</button>
@@ -467,7 +454,7 @@ function renderResult(): void {
     <div class="placement-result-head">
       <div class="placement-level-badge">${escapeHtml(result.estimated_level)}</div>
       <div>
-        <h3 style="margin:4px 0 0">Seu inglês estimado</h3>
+        <h3 style="margin:4px 0 0">Seu ${result.lang === 'es' ? 'espanhol' : 'inglês'} estimado</h3>
         <div class="placement-level-note">confiança ${escapeHtml(result.confidence || '—')}</div>
         ${notes.map((note) => `<div class="placement-level-note">${escapeHtml(note)}</div>`).join('')}
       </div>

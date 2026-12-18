@@ -1,0 +1,146 @@
+{
+  "title": "Mini repaso: Matices e Impacto",
+  "explanation_pt": "Objetivo: revisar matizes, cultura e comunicação profissional numa missão final.\nRegra: combine inversão ('nunca había...'), modalidade diplomática ('podría ser que...'), estrutura de apresentação ('en síntesis') e ênfase escindida ('lo que importa...').\nErro comum: não variar o registro e encerrar sem retomar a tese com precisão.",
+  "examples": [
+    {
+      "target_sentence": "Nunca había sido tan evidente la necesidad de un acuerdo internacional.",
+      "portuguese_translation": "Nunca tinha sido tão evidente a necessidade de um acordo internacional.",
+      "usage_note": "Inversão enfática após 'nunca'."
+    },
+    {
+      "target_sentence": "Podría ser que algunos sectores necesiten más tiempo para adaptarse.",
+      "portuguese_translation": "Pode ser que alguns setores precisem de mais tempo para se adaptar.",
+      "usage_note": "Modalidade diplomática com subjuntivo."
+    },
+    {
+      "target_sentence": "En síntesis, lo que importa no es solo la economía, sino también la confianza.",
+      "portuguese_translation": "Em síntese, o que importa não é só a economia, mas também a confiança.",
+      "usage_note": "Encerramento escindido e correlativo."
+    }
+  ],
+  "common_pitfall_pt": "Misturar registro informal com estruturas formais e perder a tese no fechamento.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Nunca tinha sido tão evidente a necessidade de um acordo internacional.”?",
+      "options": [
+        "Nunca había sido tan evidente la necesidad de un acuerdo internacional.",
+        "Podría ser que algunos sectores necesiten más tiempo para adaptarse.",
+        "En síntesis, lo que importa no es solo la economía, sino también la confianza."
+      ],
+      "answer": "Nunca había sido tan evidente la necesidad de un acuerdo internacional.",
+      "acceptable_answers": [],
+      "hint_pt": "Inversão enfática após 'nunca'.",
+      "explanation_pt": "Nunca había sido tan evidente la necesidad de un acuerdo internacional. = Nunca tinha sido tão evidente a necessidade de um acordo internacional.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a inversão enfática.",
+      "prompt": "___ he visto un panorama tan complejo.",
+      "options": [],
+      "answer": "Nunca",
+      "acceptable_answers": [
+        "Nunca"
+      ],
+      "hint_pt": "Advérbio negativo no início pede inversão.",
+      "explanation_pt": "Nunca he visto un panorama tan complejo.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a fórmula que introduz uma proposta diplomática.",
+      "prompt": "Qual pergunta propõe um ajuste sem pressionar?",
+      "options": [
+        "¿Sería posible ampliar el plazo?",
+        "Amplíe el plazo.",
+        "Tiene que ampliar el plazo.",
+        "El plazo es ridículo."
+      ],
+      "answer": "¿Sería posible ampliar el plazo?",
+      "acceptable_answers": [],
+      "hint_pt": "O condicional de 'ser' suaviza o pedido.",
+      "explanation_pt": "¿Sería posible...? = Seria possível...?",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "para",
+        "necesiten",
+        "ser",
+        "tiempo",
+        "sectores",
+        "más",
+        "Podría",
+        "que",
+        "adaptarse.",
+        "algunos"
+      ],
+      "answer": "Podría ser que algunos sectores necesiten más tiempo para adaptarse.",
+      "acceptable_answers": [],
+      "hint_pt": "Modalidade diplomática com subjuntivo.",
+      "explanation_pt": "Podría ser que algunos sectores necesiten más tiempo para adaptarse. = Pode ser que alguns setores precisem de mais tempo para se adaptar.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Em síntese, o que importa não é só a economia, mas também a confiança.",
+      "options": [],
+      "answer": "En síntesis, lo que importa no es solo la economía, sino también la confianza.",
+      "acceptable_answers": [
+        "En síntesis, lo que importa no es solo la economía, sino también la confianza."
+      ],
+      "hint_pt": "Encerramento escindido e correlativo.",
+      "explanation_pt": "En síntesis, lo que importa no es solo la economía, sino también la confianza. = Em síntese, o que importa não é só a economia, mas também a confiança.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Nunca había sido tan evidente la necesidad de un acuerdo internacional.",
+      "acceptable_answers": [
+        "Nunca había sido tan evidente la necesidad de un acuerdo internacional."
+      ],
+      "hint_pt": "Inversão enfática após 'nunca'.",
+      "explanation_pt": "Nunca había sido tan evidente la necesidad de un acuerdo internacional. = Nunca tinha sido tão evidente a necessidade de um acordo internacional.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Nunca había sido tan evidente la necesidad de un acuerdo internacional."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o encerramento da apresentação.",
+      "prompt": "En ___, el impacto será duradero.",
+      "options": [],
+      "answer": "síntesis",
+      "acceptable_answers": [
+        "síntesis",
+        "sintesis"
+      ],
+      "hint_pt": "Em síntese = en síntesis.",
+      "explanation_pt": "En síntesis, el impacto será duradero.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

@@ -20,11 +20,18 @@ veja o [README](../README.md).
 A interface tem três áreas:
 
 - **Topo:** marca, seletores de idioma, nível e cenário, além do botão **Novo papo**.
-- **Abas:** Conversa, Aula, Leitura, Flashcards, Revisão e Progresso.
+- **Abas:** Hoje, Teste de nível, Conversa, Aula, Leitura, Tradução, Flashcards, Revisão e Progresso.
 - **Rodapé:** indicador de que tudo roda localmente.
 
 O botão **Novo papo** salva um resumo da conversa atual na memória de longo prazo e começa uma nova
 conversa com a mensagem inicial do cenário escolhido.
+
+### Hoje
+
+A aba **Hoje** (tela inicial) mostra a sequência de dias estudados, a meta diária de ações, o XP e um
+plano do dia: continuar a aula atual, revisar cards vencidos, revisar erros recentes e sugestões de
+leitura, tradução ou conversa. Marque os itens concluídos conforme avança; o app encaminha cada ação
+para a aba correspondente.
 
 ## 3. Configuração
 
@@ -58,6 +65,24 @@ partida da trilha adaptativa.
 
 Trocar o cenário atualiza o comportamento do tutor para as próximas mensagens. Para começar do zero
 com a abertura típica daquele cenário, use **Novo papo**.
+
+## 3.1 Teste de nível
+
+A aba **Teste de nível** estima seu CEFR atual em **inglês ou espanhol** (conforme o idioma
+selecionado no topo):
+
+1. Abra a aba **Teste de nível** e clique em **Começar o teste**.
+2. Responda **30 questões objetivas** de gramática, vocabulário, leitura e escuta (do A1 ao C1),
+   sorteadas e embaralhadas a partir de um banco validado de 60 questões por idioma. Nas questões de
+   escuta, você pode ouvir o áudio até duas vezes.
+3. Na última etapa, escreva um texto curto em resposta ao prompt (a meta é 80–120 palavras).
+4. Clique em **Enviar teste**. As objetivas são corrigidas de forma determinística no servidor e a
+   escrita é avaliada por um juiz de IA local.
+5. Veja o CEFR estimado, os subscores por habilidade, pontos fortes/fracos e o histórico de
+   tentativas. Aplicar o nível à trilha é opcional.
+
+O teste leva cerca de 12–18 minutos sem consulta; a fala não é avaliada e o resultado é uma
+estimativa, não um certificado oficial.
 
 ## 4. Aba Conversa
 
@@ -114,9 +139,9 @@ A memória também guarda fatos estruturados, separados por categoria. Veja e ed
 
 ## 5. Aba Aula
 
-O **Modo Professor** organiza o estudo em uma trilha A1–C1 com **40 módulos base por idioma**,
-divididos em duas unidades por nível. Cada unidade combina gramática, chunks de vocabulário,
-diálogos, prática aplicada e uma missão de checkpoint, sempre com contextos gerais.
+O **Modo Professor** organiza o estudo em uma trilha A1–C1 com **40 aulas autorais por idioma**
+(inglês e espanhol), divididas em duas unidades por nível. Cada unidade combina gramática, chunks de
+vocabulário, diálogos, prática aplicada e uma missão de checkpoint, sempre com contextos gerais.
 
 As aulas base são **prontas** (seed local validado): abrir um módulo não espera o modelo local gerar
 nada. A IA entra na hora apenas na conversa, na leitura e, nas aulas, para julgar respostas abertas
@@ -137,12 +162,12 @@ geradas sob demanda.
 1. Abra a aba **Aula**.
 2. Clique em **Começar** ou **Continuar** no módulo atual.
 3. Leia o quadro: explicação em português, 3 exemplos progressivos, armadilha comum e primeiro exercício.
-4. Responda por texto ou clique em **Falar**.
+4. Responda às **7 atividades** por texto ou clique em **Falar**; você pode revelar a resposta antes de avançar.
 5. O tutor avalia, corrige e propõe o próximo passo.
-6. A aula é concluída com **3 acertos**.
+6. A aula é concluída quando todas as atividades foram respondidas.
 
-Cada acerto vale **20 XP** e a conclusão adiciona **40 XP**, até **100 XP por módulo**. O servidor
-calcula o XP e a precisão, não o modelo.
+O XP do módulo é proporcional ao acerto (até **80 XP**) e a conclusão adiciona **20 XP**, até
+**100 XP por módulo**. O servidor calcula o XP e a precisão, não o modelo.
 
 ### Progresso e revisão
 
@@ -191,9 +216,20 @@ Expressões repetidas não são duplicadas no mesmo idioma.
 
 O feedback também tem áudio e, se houver erro, um bloco de correção.
 
+## 6.1 Aba Tradução
+
+A aba **Tradução** treina tradução guiada entre o idioma alvo e o português:
+
+1. Escolha a direção: **idioma alvo → português** ou **português → idioma alvo**.
+2. (Opcional) Digite um tema e clique em **Gerar texto**.
+3. Digite sua tradução no campo de resposta e clique em **Corrigir**.
+4. O juiz de IA avalia o significado, mostra a versão natural, uma explicação em português e o
+   tópico gramatical relevante. Você pode tentar novamente ou gerar outro texto.
+
 ## 7. Aba Flashcards
 
-Os flashcards são criados a partir do vocabulário das leituras. Cada card guarda:
+Os flashcards podem ser criados a partir do vocabulário das leituras, de trechos selecionados na
+conversa/aula com a tradução por seleção ou manualmente na própria aba. Cada card guarda:
 
 - termo no idioma alvo;
 - tradução em português;
@@ -344,7 +380,7 @@ Navegadores bloqueiam autoplay antes de uma interação do usuário. Clique em *
 
 ### GPU não está sendo usada
 
-- Confirme que os pacotes `nvidia-*` do `requirements.txt` estão instalados.
+- Confirme que os pacotes `nvidia-*` de `requirements-cuda.txt` estão instalados.
 - Verifique se o driver NVIDIA e o CUDA 12 estão disponíveis.
 - O motor cai automaticamente para CPU se não encontrar CUDA.
 
@@ -369,7 +405,7 @@ Não há login. Apague `study_logs.db` com o servidor parado.
   por seleção, e podem ser editados ou criados manualmente na aba Flashcards.
 - O áudio é gerado por vozes locais do Piper; a qualidade varia por idioma.
 - A memória combina um resumo curto e fatos estruturados; não é um histórico completo.
-- A trilha tem 40 módulos base por idioma, além de reforços criados automaticamente.
+- A trilha tem 40 aulas autorais por idioma, além de reforços criados automaticamente.
 - O app é single-user e roda localmente, sem autenticação.
 
 ## 15. Onde pedir ajuda

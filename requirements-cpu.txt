@@ -1,0 +1,19 @@
+# --- Seta e setup ---
+huggingface_hub==2.5.0
+
+# --- Web ---
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+
+# --- LLM local (Ollama) ---
+ollama==0.6.4
+pydantic==2.14.4
+
+# --- Fala: transcrição (Whisper) ---
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+
+# --- Fala: síntese (Piper) ---
+piper-tts==1.8.0
+numpy==2.5.5

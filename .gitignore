@@ -15,6 +15,7 @@ node_modules/
 # Segredos e configuração local
 .env
 .env.*
+!.env.example
 
 # Banco de dados local (dados pessoais de estudo)
 study_logs.db

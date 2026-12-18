@@ -1,0 +1,140 @@
+{
+  "title": "Viajes, Comida y Compras",
+  "explanation_pt": "Objetivo: usar blocos naturais para viagens, restaurantes e compras sem tradução literal.\nRegra: 'sacar el billete', 'hacer una reserva', 'está incluido', 'me lo llevo', 'pedir la cuenta' e '¿me lo puede probar?' funcionam como blocos prontos.\nErro comum: traduzir palavra por palavra, como dizer 'pegar el billete' em vez de 'sacar el billete'.",
+  "examples": [
+    {
+      "target_sentence": "Saqué el billete de tren por internet.",
+      "portuguese_translation": "Peguei a passagem de trem pela internet.",
+      "usage_note": "Sacar el billete = comprar/emitir a passagem."
+    },
+    {
+      "target_sentence": "¿Está incluido el desayuno?",
+      "portuguese_translation": "O café da manhã está incluído?",
+      "usage_note": "Pergunta comum em hotéis."
+    },
+    {
+      "target_sentence": "Me lo llevo, ¿dónde pago?",
+      "portuguese_translation": "Vou levar, onde eu pago?",
+      "usage_note": "Decisão de compra com 'me lo llevo'."
+    }
+  ],
+  "common_pitfall_pt": "Traduzir expressões do português literalmente em vez de usar o bloco em espanhol.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Peguei a passagem de trem pela internet.”?",
+      "options": [
+        "Saqué el billete de tren por internet.",
+        "¿Está incluido el desayuno?",
+        "Me lo llevo, ¿dónde pago?"
+      ],
+      "answer": "Saqué el billete de tren por internet.",
+      "acceptable_answers": [],
+      "hint_pt": "Sacar el billete = comprar/emitir a passagem.",
+      "explanation_pt": "Saqué el billete de tren por internet. = Peguei a passagem de trem pela internet.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete com o bloco para comprar a passagem.",
+      "prompt": "___ el billete de avión en la agencia.",
+      "options": [],
+      "answer": "Saqué",
+      "acceptable_answers": [
+        "Saqué",
+        "Saque"
+      ],
+      "hint_pt": "Passado de 'sacar' na primeira pessoa.",
+      "explanation_pt": "Saqué el billete de avión en la agencia.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a pergunta sobre o café da manhã incluído.",
+      "prompt": "No hotel, você quer saber se o café da manhã está incluído. O que pergunta?",
+      "options": [
+        "¿Está incluido el desayuno?",
+        "¿Cuánto cuesta el desayuno?",
+        "¿Dónde está el desayuno?",
+        "¿Quién prepara el desayuno?"
+      ],
+      "answer": "¿Está incluido el desayuno?",
+      "acceptable_answers": [],
+      "hint_pt": "Incluído = 'incluido'.",
+      "explanation_pt": "¿Está incluido? = Está incluído?",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "incluido",
+        "el",
+        "desayuno?",
+        "¿Está"
+      ],
+      "answer": "¿Está incluido el desayuno?",
+      "acceptable_answers": [],
+      "hint_pt": "Pergunta comum em hotéis.",
+      "explanation_pt": "¿Está incluido el desayuno? = O café da manhã está incluído?",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Vou levar, onde eu pago?",
+      "options": [],
+      "answer": "Me lo llevo, ¿dónde pago?",
+      "acceptable_answers": [
+        "Me lo llevo, ¿dónde pago?"
+      ],
+      "hint_pt": "Decisão de compra com 'me lo llevo'.",
+      "explanation_pt": "Me lo llevo, ¿dónde pago? = Vou levar, onde eu pago?",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Saqué el billete de tren por internet.",
+      "acceptable_answers": [
+        "Saqué el billete de tren por internet."
+      ],
+      "hint_pt": "Sacar el billete = comprar/emitir a passagem.",
+      "explanation_pt": "Saqué el billete de tren por internet. = Peguei a passagem de trem pela internet.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Saqué el billete de tren por internet."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o bloco no restaurante.",
+      "prompt": "Pedimos la ___ después de cenar.",
+      "options": [],
+      "answer": "cuenta",
+      "acceptable_answers": [
+        "cuenta"
+      ],
+      "hint_pt": "A conta em espanhol é 'la cuenta'.",
+      "explanation_pt": "Pedimos la cuenta después de cenar.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

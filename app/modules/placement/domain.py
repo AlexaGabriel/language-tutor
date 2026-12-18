@@ -30,12 +30,21 @@ def validate_seed(data) -> list[str]:
     errors = []
     if not isinstance(data, dict):
         return ["seed deve ser um objeto JSON"]
+    languages = data.get("languages")
+    if not isinstance(languages, list) or not languages or any(
+        not isinstance(lang, str) or not lang.strip() for lang in languages
+    ):
+        return ["seed.languages deve ser uma lista não vazia de códigos"]
+    languages = [lang.strip() for lang in languages]
+    if len(set(languages)) != len(languages):
+        errors.append("seed.languages com códigos duplicados")
+
     questions = data.get("questions")
     if not isinstance(questions, list) or not questions:
         return ["seed.questions deve ser uma lista não vazia"]
 
     seen_ids = set()
-    counts: dict[tuple[str, str], int] = {}
+    counts: dict[tuple[str, str, str], int] = {}
     for index, item in enumerate(questions):
         where = f"pergunta {index + 1}"
         if not isinstance(item, dict):
@@ -48,15 +57,16 @@ def validate_seed(data) -> list[str]:
         elif qid in seen_ids:
             errors.append(f"{where}: id duplicado")
         seen_ids.add(qid)
+        lang = str(item.get("lang", "")).strip()
         level = str(item.get("level", "")).strip()
         skill = str(item.get("skill", "")).strip()
+        if lang not in languages:
+            errors.append(f"{where}: lang inválido ({lang!r})")
         if level not in LEVEL_ORDER:
             errors.append(f"{where}: level inválido ({level!r})")
         if skill not in SKILLS:
             errors.append(f"{where}: skill inválida ({skill!r})")
-        counts[(level, skill)] = counts.get((level, skill), 0) + 1
-        if str(item.get("lang", "")).strip() != "en":
-            errors.append(f"{where}: lang deve ser 'en' nesta versão")
+        counts[(lang, level, skill)] = counts.get((lang, level, skill), 0) + 1
         if not str(item.get("prompt", "")).strip():
             errors.append(f"{where}: prompt vazio")
         if not str(item.get("explanation_pt", "")).strip():
@@ -78,28 +88,47 @@ def validate_seed(data) -> list[str]:
         if skill == "listening" and not str(item.get("audio_text", "")).strip():
             errors.append(f"{where}: escuta sem audio_text")
 
-    for level in LEVEL_ORDER:
-        for skill, minimum in MIN_BANK_PER_LEVEL_SKILL.items():
-            if counts.get((level, skill), 0) < minimum:
-                errors.append(
-                    f"banco insuficiente: {level}/{skill} tem "
-                    f"{counts.get((level, skill), 0)} (mínimo {minimum})"
-                )
+    for lang in languages:
+        for level in LEVEL_ORDER:
+            for skill, minimum in MIN_BANK_PER_LEVEL_SKILL.items():
+                if counts.get((lang, level, skill), 0) < minimum:
+                    errors.append(
+                        f"banco insuficiente: {lang}/{level}/{skill} tem "
+                        f"{counts.get((lang, level, skill), 0)} (mínimo {minimum})"
+                    )
 
     prompts = data.get("writing_prompts")
-    if not isinstance(prompts, list) or len(prompts) < 3:
-        errors.append("seed precisa de ao menos 3 writing_prompts")
-    else:
-        ids = [str(p.get("id", "")).strip() for p in prompts if isinstance(p, dict)]
-        if len(ids) != len(prompts) or len(set(ids)) != len(ids) or any(not i for i in ids):
-            errors.append("writing_prompts com ids inválidos/duplicados")
-        for prompt in prompts:
-            if isinstance(prompt, dict) and not str(prompt.get("prompt_en", "")).strip():
-                errors.append(f"writing_prompt {prompt.get('id')}: prompt_en vazio")
+    if not isinstance(prompts, list) or not prompts:
+        errors.append("seed precisa de writing_prompts")
+        return errors
+    ids = [str(p.get("id", "")).strip() for p in prompts if isinstance(p, dict)]
+    if len(ids) != len(prompts) or len(set(ids)) != len(ids) or any(not i for i in ids):
+        errors.append("writing_prompts com ids inválidos/duplicados")
+    per_lang: dict[str, int] = {}
+    for prompt in prompts:
+        if not isinstance(prompt, dict):
+            errors.append("writing_prompt inválido")
+            continue
+        lang = str(prompt.get("lang", "en")).strip()
+        if lang not in languages:
+            errors.append(f"writing_prompt {prompt.get('id')}: lang inválido ({lang!r})")
+            continue
+        per_lang[lang] = per_lang.get(lang, 0) + 1
+        if not str(prompt.get("prompt_pt", "")).strip():
+            errors.append(f"writing_prompt {prompt.get('id')}: prompt_pt vazio")
+        if not str(prompt.get(f"prompt_{lang}", "")).strip():
+            errors.append(f"writing_prompt {prompt.get('id')}: prompt_{lang} vazio")
+    for lang in languages:
+        if per_lang.get(lang, 0) < 3:
+            errors.append(f"seed precisa de ao menos 3 writing_prompts para {lang}")
     return errors
 
 
-def plan_test(questions: list[dict], rng: random.Random | None = None) -> list[dict]:
+def plan_test(
+    questions: list[dict],
+    lang: str = "en",
+    rng: random.Random | None = None,
+) -> list[dict]:
     """Sorteia a forma do teste: TEST_BLUEPRINT itens por nível, embaralhados."""
     rng = rng or random.Random()
     drawn: list[dict] = []
@@ -108,7 +137,9 @@ def plan_test(questions: list[dict], rng: random.Random | None = None) -> list[d
             pool = [
                 dict(item)
                 for item in questions
-                if item.get("level") == level and item.get("skill") == skill
+                if str(item.get("lang", "en")) == lang
+                and item.get("level") == level
+                and item.get("skill") == skill
             ]
             if len(pool) < amount:
                 raise ValueError(f"Banco insuficiente para {level}/{skill}.")

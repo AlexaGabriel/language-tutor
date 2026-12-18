@@ -1,0 +1,142 @@
+{
+  "title": "Planes e Invitaciones",
+  "explanation_pt": "Objetivo: fazer planos, convidar pessoas e responder a convites com naturalidade.\nRegra: futuro próximo com 'ir a + infinitivo'; convide com '¿Te apetece...?' ou '¿Quieres venir...?'; aceite com 'Me encantaría' e recuse com 'pero tengo que...'.\nErro comum: colocar preposição antes do infinitivo, como '¿Quieres a venir?'.",
+  "examples": [
+    {
+      "target_sentence": "Este sábado vamos a cenar en un restaurante italiano.",
+      "portuguese_translation": "Neste sábado vamos jantar em um restaurante italiano.",
+      "usage_note": "Plano com ir a + infinitivo."
+    },
+    {
+      "target_sentence": "¿Te apetece venir al cine con nosotros?",
+      "portuguese_translation": "Você gostaria de vir ao cinema com a gente?",
+      "usage_note": "Convite com apetecer."
+    },
+    {
+      "target_sentence": "Me encantaría, pero tengo que estudiar para el examen.",
+      "portuguese_translation": "Eu adoraria, mas tenho que estudar para a prova.",
+      "usage_note": "Aceitar com uma ressalva."
+    }
+  ],
+  "common_pitfall_pt": "Meter 'a' antes do infinitivo em 'querer venir' e esquecer 'ir a' nos planos.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Neste sábado vamos jantar em um restaurante italiano.”?",
+      "options": [
+        "Este sábado vamos a cenar en un restaurante italiano.",
+        "¿Te apetece venir al cine con nosotros?",
+        "Me encantaría, pero tengo que estudiar para el examen."
+      ],
+      "answer": "Este sábado vamos a cenar en un restaurante italiano.",
+      "acceptable_answers": [],
+      "hint_pt": "Plano com ir a + infinitivo.",
+      "explanation_pt": "Este sábado vamos a cenar en un restaurante italiano. = Neste sábado vamos jantar em um restaurante italiano.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o plano com 'ir a + infinitivo'.",
+      "prompt": "Este fin de semana ___ a visitar a mis abuelos.",
+      "options": [],
+      "answer": "voy",
+      "acceptable_answers": [
+        "voy"
+      ],
+      "hint_pt": "Primeira pessoa de 'ir'.",
+      "explanation_pt": "Este fin de semana voy a visitar a mis abuelos.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o convite natural.",
+      "prompt": "Qual frase convida alguém para o cinema?",
+      "options": [
+        "¿Te apetece venir al cine?",
+        "¿Tú apeteces el cine?",
+        "¿Vas cine conmigo?",
+        "¿Quieres a venir al cine?"
+      ],
+      "answer": "¿Te apetece venir al cine?",
+      "acceptable_answers": [],
+      "hint_pt": "O convite usa 'te apetece + infinitivo'.",
+      "explanation_pt": "¿Te apetece venir? = Você gostaria de vir?",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "nosotros?",
+        "venir",
+        "cine",
+        "¿Te",
+        "con",
+        "apetece",
+        "al"
+      ],
+      "answer": "¿Te apetece venir al cine con nosotros?",
+      "acceptable_answers": [],
+      "hint_pt": "Convite com apetecer.",
+      "explanation_pt": "¿Te apetece venir al cine con nosotros? = Você gostaria de vir ao cinema com a gente?",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Eu adoraria, mas tenho que estudar para a prova.",
+      "options": [],
+      "answer": "Me encantaría, pero tengo que estudiar para el examen.",
+      "acceptable_answers": [
+        "Me encantaría, pero tengo que estudiar para el examen."
+      ],
+      "hint_pt": "Aceitar com uma ressalva.",
+      "explanation_pt": "Me encantaría, pero tengo que estudiar para el examen. = Eu adoraria, mas tenho que estudar para a prova.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Este sábado vamos a cenar en un restaurante italiano.",
+      "acceptable_answers": [
+        "Este sábado vamos a cenar en un restaurante italiano."
+      ],
+      "hint_pt": "Plano com ir a + infinitivo.",
+      "explanation_pt": "Este sábado vamos a cenar en un restaurante italiano. = Neste sábado vamos jantar em um restaurante italiano.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Este sábado vamos a cenar en un restaurante italiano."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a recusa educada.",
+      "prompt": "Me encantaría, ___ tengo que trabajar.",
+      "options": [],
+      "answer": "pero",
+      "acceptable_answers": [
+        "pero"
+      ],
+      "hint_pt": "Contraste com 'pero'.",
+      "explanation_pt": "Me encantaría, pero tengo que trabajar.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

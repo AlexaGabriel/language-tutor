@@ -45,12 +45,14 @@ class SQLiteFlashcardRepository:
 
     def create_if_absent(self, lang, level, term, translation, context_title="") -> bool:
         clean_term = str(term or "").strip()
+        if not clean_term:
+            return False
+        target = loose_term(clean_term)
         with unit_of_work(self._path) as conn:
             existing = conn.execute(
-                "SELECT id FROM flashcards WHERE language = ? AND LOWER(term) = LOWER(?)",
-                (lang, clean_term),
-            ).fetchone()
-            if existing:
+                "SELECT id, term FROM flashcards WHERE language = ?", (lang,)
+            ).fetchall()
+            if any(loose_term(row["term"]) == target for row in existing):
                 return False
             stamp = now_iso()
             conn.execute(
@@ -111,11 +113,11 @@ class SQLiteFlashcardRepository:
         with unit_of_work(self._path) as conn:
             conn.execute(
                 """UPDATE flashcards SET term = ?, translation = ?, context_title = ?,
-                   level = ?, mastered_count = ?, interval_days = ?, reps = ?,
-                   next_review_at = ? WHERE id = ?""",
+                   level = ?, mastered_count = ?, interval_days = ?, ease = ?,
+                   reps = ?, lapses = ?, next_review_at = ? WHERE id = ?""",
                 (card.term, card.translation, card.context_title, card.level,
-                 card.mastered_count, card.interval_days, card.reps,
-                 card.next_review_at, card.id),
+                 card.mastered_count, card.interval_days, card.ease, card.reps,
+                 card.lapses, card.next_review_at, card.id),
             )
         updated = self.get_by_id(card.id)
         assert updated is not None

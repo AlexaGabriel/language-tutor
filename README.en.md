@@ -41,12 +41,15 @@ solid borders and hard offset shadows. No neon gradients, no glassmorphism, no c
 
 | Feature | What it does |
 | --- | --- |
+| **Today** | Home screen with streak, daily action goal, XP and a plan for the day (continue a lesson, due cards, recent mistakes and reading/translation/chat suggestions). |
+| **Placement test** | 30 objective questions per language (English and Spanish; grammar, vocabulary, reading and listening from A1 to C1, drawn from a validated bank of 60 questions per language) plus a short writing task judged by AI; estimates your current CEFR with subscores, strengths/weaknesses and a button to apply the level to the trail. |
 | **Chat with corrections** | The tutor replies in the target language, adapts vocabulary to your CEFR level and explains mistakes in Portuguese. |
-| **Teacher mode** | Adaptive A1–C1 trail with 40 base modules per language, organized into units and general themes, with guided lessons, dialogues, checkpoints, missions and automatic remedial work. |
+| **Teacher mode** | Adaptive A1–C1 trail with 40 authored lessons per language (80 total, in a validated local seed with no model call on open), deterministic grading for objective activities and an AI judge only for open translation answers. |
 | **Two-way voice** | Speak through the microphone (Whisper/faster-whisper) and listen to replies (Piper TTS) with adjustable speed. |
 | **Guided reading** | Generates level-appropriate passages on any topic, with key vocabulary and a comprehension question. |
-| **Flashcards** | Save expressions from reading, hear the pronunciation and grade your mastery with Again / Hard / Good. |
-| **Selection translator** | Select text in chat, reading or lessons to translate, listen and save it as a card. |
+| **Guided translation** | The app sends a text at your level and you translate it — target language to Portuguese or back — with semantic correction, a natural version and an explanation. |
+| **Flashcards** | Save expressions from reading, hear the pronunciation, grade your mastery with Again / Hard / Good and edit or create cards manually. |
+| **Selection translator** | Select text in chat, reading or lessons to translate through the offline/local-cached dictionary (with AI fallback), listen and save it as a card. |
 | **Contextual videos** | Each lesson suggests curated external links by level/theme plus a YouTube search for the topic. |
 | **Mistake review** | Every mistake becomes a review item with the corrected version and an explanation. |
 | **Progress** | XP, completed modules, mistakes, reviews, weak topics and the current module. |
@@ -79,6 +82,14 @@ flowchart LR
 The front-end calls the API, which builds the prompt from level, scenario, recurring mistakes, student
 memory and trail context. The model response is validated with Pydantic before being stored and
 returned. Curriculum, lessons, structured memory and XP all live in the same local SQLite database.
+
+The 80 base lessons are authored content versioned in `app/lessons_content/` and merged into the seed
+(`app/lessons_seed.json`), which is inserted into the database at startup. Ollama is only called to
+open a lesson if it has no board yet and is not in the seed (personal remedial lessons). "Refazer
+aula" (Redo lesson) reuses the same board and only clears progress. To change content, edit the
+authored JSON files and run `scripts/build_content_seed.py --lang en` / `--lang es`; the builder
+(`scripts/build_lessons_seed.py`) preserves `authored-v1` lessons by default, and the exporter
+(`scripts/export_lessons_content.py`) does not overwrite authored lessons without `--force`.
 
 ## Demo
 
@@ -123,6 +134,13 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+`requirements.txt` installs the base cross-platform CPU environment. On machines with an NVIDIA GPU
+and CUDA 12, also install the optional packages:
+
+```powershell
+pip install -r requirements-cuda.txt
 ```
 
 On Linux/macOS:
@@ -187,7 +205,7 @@ text mode (tutor audio is unavailable).
 .\run.ps1
 ```
 
-Or manually:
+On Linux/macOS, use `bash run.sh`. Or manually:
 
 ```powershell
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
@@ -212,23 +230,47 @@ Set these in your shell before starting the server (the app does not load `.env`
 | `WHISPER_MODEL` | `small` | faster-whisper model for transcription. |
 | `VOICES_DIR` | `voices` | Piper voices directory. |
 | `DICTIONARY_DB` | `data/dictionary.db` | Offline dictionary database. |
-| `PORT` | `8010` | Port used by `run.ps1`/`run.bat`. |
+| `TUTOR_USER_PROFILE` | `student` | Student profile used in English prompts. |
+| `TUTOR_USER_PROFILE_ES` | `estudiante` | Student profile used in Spanish prompts. |
+| `PORT` | `8010` | Port used by `run.ps1`/`run.bat`/`run.sh`. |
+
+See `.env.example` for all values. It is a reference file: export the variables in your shell or in
+`docker-compose.yml`.
+
+### Docker (optional)
+
+`docker-compose.yml` runs the app and Ollama in separate containers, with volumes for data, voices
+and models. The default model is `qwen2.5:3b` (pulled in the Ollama service); to use the custom
+model, change `OLLAMA_MODEL` and create it in the container or point `OLLAMA_HOST` at an existing
+Ollama instance.
+
+```powershell
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen2.5:3b
+```
+
+Open [http://127.0.0.1:8010](http://127.0.0.1:8010). Audio only works if the Piper voices are
+downloaded into the `tutor-voices` volume (`VOICES_DIR=/app/voices`); without them the app runs in
+text mode.
 
 ### GPU or CPU?
 
 The engine detects CUDA automatically through `ctranslate2`. With a GPU it uses `float16`;
-without one it uses `int8` on CPU. The `nvidia-*` packages in `requirements.txt` are optional —
-remove them for a CPU-only install.
+without one it uses `int8` on CPU. `requirements.txt` works without a GPU;
+`requirements-cuda.txt` contains only the optional `nvidia-*` packages. CPU generation is slower;
+an NVIDIA GPU with CUDA 12 speeds it up significantly.
 
 ## Quick usage
 
 1. Pick **language**, **level** and **scenario** at the top.
-2. In **Aula** (Lesson), follow the trail for your level, read the lesson board and answer the 3 steps.
-3. In **Chat**, type or click **Falar** (Speak) to record.
-4. Read the correction and listen to the tutor's reply.
-5. Go to **Leitura** (Reading), generate a passage and save vocabulary with **+ Card**.
-6. In **Flashcards**, flip cards and grade them with **Errei / Difícil / Dominei**.
-7. In **Revisão** (Review), revisit mistakes. In **Progresso**, check XP, modules and tutor memory.
+2. If you are not sure about your level, run the **Teste de nível** (Placement test) for English or Spanish.
+3. In **Hoje** (Today), see your streak, daily goal and suggested actions.
+4. In **Aula** (Lesson), follow the trail for your level, read the lesson board and answer the activities.
+5. In **Conversa** (Chat), type or click **Falar** (Speak) to record.
+6. Read the correction and listen to the tutor's reply.
+7. Go to **Leitura** (Reading), generate a passage and save vocabulary with **+ Card**.
+8. In **Flashcards**, flip cards and grade them with **Errei / Difícil / Dominei**.
+9. In **Revisão** (Review), revisit mistakes. In **Progresso**, check XP, modules and tutor memory.
 
 The full walkthrough, tips and troubleshooting are in
 [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md).
@@ -239,33 +281,53 @@ The full walkthrough, tips and troubleshooting are in
 language-tutor/
 ├─ app/
 │  ├─ main.py            # API routes and front-end mounting
-│  ├─ tutor_engine.py    # Ollama, Whisper, Piper and prompts
-│  ├─ database.py        # SQLite: curriculum, lessons, memory, mistakes and progress
+│  ├─ modules/           # domain modules (chat, lessons, placement, review, memory, today…)
+│  ├─ platform/          # database, config and local integrations (Ollama, Whisper, Piper)
+│  ├─ shared/            # shared utilities
+│  ├─ dictionary.py      # layered offline dictionary + atomic build
 │  ├─ curriculum_seed.json # 40 base modules per language (A1–C1)
+│  ├─ placement_seed.json  # 120 questions (60 EN + 60 ES) and 6 writing prompts
+│  ├─ lessons_content/   # authored lessons (en/ and es/, 40 JSON files per language)
+│  ├─ lessons_seed.json  # 80 validated lessons (40 per language)
 │  ├─ videos_seed.json   # curated channel/video catalog by level and theme
 │  └─ __init__.py
 ├─ scripts/
-│  ├─ setup.py           # validates Ollama/model and downloads GGUF/voices
-│  ├─ build_lessons_seed.py
-│  ├─ pregenerate_lessons.py
-│  └─ build_dictionary.py
+│  ├─ setup.py                 # validates Ollama/model and downloads GGUF/voices
+│  ├─ build_content_seed.py    # merges authored lessons into lessons_seed.json
+│  ├─ build_lessons_seed.py    # regenerates lessons_seed.json preserving authored/AI lessons
+│  ├─ export_lessons_content.py # exports seed to content (protects authored-v1)
+│  ├─ build_dictionary.py      # builds data/dictionary.db from Wiktionary
+│  └─ pregenerate_lessons.py   # one-off AI pregeneration for the seed
+├─ front/
+│  ├─ src/                # TypeScript by feature/component (core/, components/, features/, main.ts)
+│  ├─ package.json        # front build: npm run build -> static/js/
+│  └─ tsconfig.json
 ├─ static/
-│  ├─ index.html         # interface structure
-│  ├─ styles.css         # editorial design system
-│  ├─ app.js             # state, API calls and interactions
+│  ├─ index.html          # interface structure
+│  ├─ css/                # styles split by base/layout/components/features
+│  ├─ js/                 # compiled front/src output (committed)
 │  ├─ favicon.svg
-│  └─ fonts/             # Fraunces, Plus Jakarta Sans, JetBrains Mono
+│  └─ fonts/              # Fraunces, Plus Jakarta Sans, JetBrains Mono
 ├─ docs/
 │  ├─ banner.svg
 │  ├─ GUIA_DE_USO.md
 │  ├─ USAGE_GUIDE.md
 │  └─ screenshots/
-├─ voices/               # Piper models (not versioned)
+├─ tests/                  # unittest for API, placement, lessons, pipeline and dictionary
+├─ .github/workflows/ci.yml # CI: Python tests and front-end build
+├─ voices/                 # Piper models (not versioned)
+├─ data/                   # local dictionary/cache (not versioned)
 ├─ Modelfile
-├─ requirements.txt
-├─ run.ps1
-├─ study_logs.db         # generated at runtime (not versioned)
-└─ Qwen3.5-4B.Q4_K_M.gguf # not versioned
+├─ requirements.txt        # CPU base (+ optional requirements-cuda.txt)
+├─ requirements-cpu.txt
+├─ requirements-cuda.txt
+├─ requirements-dictionary.txt
+├─ .env.example
+├─ run.ps1 / run.bat / run.sh
+├─ Dockerfile / docker-compose.yml / .dockerignore
+├─ CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md
+├─ study_logs.db           # generated at runtime (not versioned)
+└─ Qwen3.5-4B.Q4_K_M.gguf  # not versioned
 ```
 
 ## API
@@ -281,23 +343,28 @@ language-tutor/
 | `POST` | `/api/chat/reset/{lang}` | Saves memory and starts a new conversation. |
 | `GET` | `/api/curriculum/{lang}` | Returns the adaptive trail, modules and progress. |
 | `GET` | `/api/lessons/{id}` | Loads a lesson board, history and progress. |
-| `POST` | `/api/lessons/{id}/start` | Starts or resumes a lesson and generates the board if needed. |
-| `POST` | `/api/lessons/{id}/turn` | Evaluates an answer, updates XP and advances the step. |
-| `POST` | `/api/lessons/{id}/audio` | Transcribes and evaluates a spoken lesson answer. |
-| `POST` | `/api/lessons/{id}/reset` | Restarts a lesson without removing XP already earned. |
+| `POST` | `/api/lessons/{id}/start` | Starts or resumes a lesson, using the ready seed lesson when available. |
+| `POST` | `/api/lessons/{id}/check` | Checks the current activity answer (AI judge cached only for open translation answers). |
+| `POST` | `/api/lessons/{id}/reveal` | Reveals the current activity answer. |
+| `POST` | `/api/lessons/{id}/advance` | Advances to the next activity. |
+| `POST` | `/api/lessons/{id}/reset` | Redoes the same lesson (without generating new content) while keeping XP already earned. |
 | `POST` | `/api/read` | Generates a reading passage at the current level. |
 | `POST` | `/api/read/answer` | Evaluates a comprehension answer. |
-| `POST` | `/api/translate` | Translates a term or text into Portuguese (with local cache). |
+| `POST` | `/api/translate` | Translates a term or text into Portuguese (local dictionary/cache first; returns `source` and `alternatives`). |
 | `GET` | `/api/videos/{lang}` | Returns curated external videos by level/theme and a YouTube search URL. |
 | `POST` | `/api/tts` | Generates audio for arbitrary text. |
 | `GET` | `/api/review/{lang}` | Lists mistakes for review. |
 | `POST` | `/api/review/{id}/done` | Marks a mistake as reviewed. |
-| `POST` | `/api/flashcards` | Saves a flashcard. |
+| `POST` | `/api/flashcards` | Saves a flashcard idempotently: `200 {"ok": true, "created": true/false}`. |
+| `PUT` | `/api/flashcards/{id}` | Edits term/translation/context/level (404 if missing; 409 if the term collides in that language). |
 | `GET` | `/api/flashcards/{lang}` | Lists flashcards for a language. |
 | `POST` | `/api/flashcards/{id}/grade` | Grades a card: `again`, `hard` or `good`. |
 | `POST` | `/api/flashcards/{id}/master` | Increments card mastery (legacy compatibility). |
 | `DELETE` | `/api/flashcards/{id}` | Deletes a flashcard. |
 | `GET` | `/api/stats` | XP, modules, mistakes, reviews and topics per language. |
+| `POST` | `/api/placement/start` | Draws the placement test (English or Spanish) from a validated bank without exposing the answer key. |
+| `POST` | `/api/placement/submit` | Grades objective questions, evaluates writing and returns the estimated CEFR with subscores. |
+| `GET` | `/api/placement/history/{lang}` | Completed placement test history. |
 | `GET` | `/api/memory/{lang}` | Lists the summary and structured memory items. |
 | `POST` | `/api/memory/{lang}/refresh` | Extracts new memories from recent history. |
 | `DELETE` | `/api/memory/{lang}/{id}` | Deletes a specific memory item. |
@@ -314,15 +381,32 @@ language-tutor/
 ## Roadmap
 
 - [ ] More languages beyond English and Spanish
+- [x] Full placement test in English and Spanish (120 questions in the bank + writing)
+- [x] Authored lessons in a local seed (40 EN + 40 ES, no AI generation on open)
+- [x] Protected pipeline to author/edit lessons and validate seeds
+- [x] Layered offline dictionary for selection translation
+- [x] Manual flashcard editing and creation in the UI
 - [ ] Flashcard export/import (CSV/Anki)
-- [ ] Daily goals and study streaks
-- [ ] Dark mode
-- [ ] Automated API tests
-- [ ] Docker packaging
+- [x] Daily goals and study streaks (Today screen on top of the `study_events` trail)
+- [x] Dark mode (toggle in the top bar; preference saved in the browser)
+- [x] Automated API tests (unittest)
+- [x] Docker packaging and GitHub Actions CI
 
-## License
+## Development and contributing
 
-Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests
+cd front; npm run typecheck; npm run build; cd ..
+git diff --check
+```
+
+CI (`.github/workflows/ci.yml`) runs the Python tests on 3.12 and the front-end `typecheck`/build on
+Node 20. To test the containers locally: `docker compose config` and `docker compose up -d --build`,
+then `docker compose exec ollama ollama pull qwen2.5:3b`.
+
+Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a contribution; report
+vulnerabilities according to [`SECURITY.md`](SECURITY.md), and follow
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ---
 

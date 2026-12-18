@@ -28,3 +28,7 @@ class InvalidLessonStateError(AppError):
 
 class ValidationAppError(AppError):
     pass
+
+
+class OllamaServiceError(AppError):
+    """Ollama inalcançável, modelo ausente ou resposta inválida."""

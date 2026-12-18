@@ -1,0 +1,140 @@
+{
+  "title": "En el Café: Pedir Comida",
+  "explanation_pt": "Objetivo: pedir comida y bebida, preguntar precios y resolver un pedido sencillo.\nRegra: use 'Quisiera...' ou 'Me gustaría...' para pedir com cortesia, '¿Qué me recomienda?' para pedir sugestão e 'La cuenta, por favor' ao final.\nErro comum: encurtar demais o pedido com 'Café' seco, sem verbo de cortesia.",
+  "examples": [
+    {
+      "target_sentence": "Quisiera un café con leche, por favor.",
+      "portuguese_translation": "Eu gostaria de um café com leite, por favor.",
+      "usage_note": "Pedido educado com quisiera."
+    },
+    {
+      "target_sentence": "¿Qué me recomienda para desayunar?",
+      "portuguese_translation": "O que você me recomenda para o café da manhã?",
+      "usage_note": "Pedir uma recomendação ao atendente."
+    },
+    {
+      "target_sentence": "La cuenta, por favor.",
+      "portuguese_translation": "A conta, por favor.",
+      "usage_note": "Pedir a conta ao final."
+    }
+  ],
+  "common_pitfall_pt": "Fazer o pedido só com o nome do item, sem 'quisiera' nem 'por favor'.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Eu gostaria de um café com leite, por favor.”?",
+      "options": [
+        "Quisiera un café con leche, por favor.",
+        "¿Qué me recomienda para desayunar?",
+        "La cuenta, por favor."
+      ],
+      "answer": "Quisiera un café con leche, por favor.",
+      "acceptable_answers": [],
+      "hint_pt": "Pedido educado com quisiera.",
+      "explanation_pt": "Quisiera un café con leche, por favor. = Eu gostaria de um café com leite, por favor.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o pedido com o verbo de cortesia.",
+      "prompt": "___ un té, por favor.",
+      "options": [],
+      "answer": "Quisiera",
+      "acceptable_answers": [
+        "Quisiera"
+      ],
+      "hint_pt": "Use o condicional de cortesia 'quisiera'.",
+      "explanation_pt": "Quisiera un té, por favor.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase para pedir a conta.",
+      "prompt": "Você terminou de comer e quer pagar. O que diz?",
+      "options": [
+        "La cuenta, por favor.",
+        "El menú, por favor.",
+        "Una mesa para dos.",
+        "Buen provecho."
+      ],
+      "answer": "La cuenta, por favor.",
+      "acceptable_answers": [],
+      "hint_pt": "Conta em espanhol é 'la cuenta'.",
+      "explanation_pt": "La cuenta, por favor = A conta, por favor.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "para",
+        "¿Qué",
+        "desayunar?",
+        "recomienda",
+        "me"
+      ],
+      "answer": "¿Qué me recomienda para desayunar?",
+      "acceptable_answers": [],
+      "hint_pt": "Pedir uma recomendação ao atendente.",
+      "explanation_pt": "¿Qué me recomienda para desayunar? = O que você me recomenda para o café da manhã?",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "A conta, por favor.",
+      "options": [],
+      "answer": "La cuenta, por favor.",
+      "acceptable_answers": [
+        "La cuenta, por favor."
+      ],
+      "hint_pt": "Pedir a conta ao final.",
+      "explanation_pt": "La cuenta, por favor. = A conta, por favor.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Quisiera un café con leche, por favor.",
+      "acceptable_answers": [
+        "Quisiera un café con leche, por favor."
+      ],
+      "hint_pt": "Pedido educado com quisiera.",
+      "explanation_pt": "Quisiera un café con leche, por favor. = Eu gostaria de um café com leite, por favor.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Quisiera un café con leche, por favor."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a pergunta de preço.",
+      "prompt": "¿Cuánto ___ el sándwich?",
+      "options": [],
+      "answer": "cuesta",
+      "acceptable_answers": [
+        "cuesta"
+      ],
+      "hint_pt": "Use o verbo 'costar' na terceira pessoa.",
+      "explanation_pt": "¿Cuánto cuesta el sándwich?",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

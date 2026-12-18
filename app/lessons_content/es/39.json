@@ -1,0 +1,147 @@
+{
+  "title": "Presentaciones Académicas y Profesionales",
+  "explanation_pt": "Objetivo: apresentar ideias complexas com clareza, ênfase e precisão.\nRegra: organize com 'en primer lugar', 'como se puede observar en el gráfico', 'cabe señalar que' e 'en síntesis'; use 'quisiera + infinitivo' para abrir com cortesia.\nErro comum: ler os slides palavra por palavra e formar frases longas sem pausas de estrutura.",
+  "examples": [
+    {
+      "target_sentence": "En primer lugar, quisiera contextualizar el problema que aborda este estudio.",
+      "portuguese_translation": "Em primeiro lugar, gostaria de contextualizar o problema que este estudo aborda.",
+      "usage_note": "Abertura formal com quisiera + infinitivo."
+    },
+    {
+      "target_sentence": "Como se puede observar en el gráfico, la tendencia cambió en 2024.",
+      "portuguese_translation": "Como se pode observar no gráfico, a tendência mudou em 2024.",
+      "usage_note": "Referência visual ao gráfico."
+    },
+    {
+      "target_sentence": "En síntesis, nuestros resultados respaldam muy bien la hipótesis principal.",
+      "portuguese_translation": "Em síntese, os nossos resultados respaldam muito bem a hipótese principal.",
+      "usage_note": "Fechamento com en síntesis."
+    }
+  ],
+  "common_pitfall_pt": "Não sinalizar a estrutura da apresentação e comentar gráficos com linguagem coloquial.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Em primeiro lugar, gostaria de contextualizar o problema que este estudo aborda.”?",
+      "options": [
+        "En primer lugar, quisiera contextualizar el problema que aborda este estudio.",
+        "Como se puede observar en el gráfico, la tendencia cambió en 2024.",
+        "En síntesis, nuestros resultados respaldam muy bien la hipótesis principal."
+      ],
+      "answer": "En primer lugar, quisiera contextualizar el problema que aborda este estudio.",
+      "acceptable_answers": [],
+      "hint_pt": "Abertura formal com quisiera + infinitivo.",
+      "explanation_pt": "En primer lugar, quisiera contextualizar el problema que aborda este estudio. = Em primeiro lugar, gostaria de contextualizar o problema que este estudo aborda.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a abertura formal.",
+      "prompt": "___ primer lugar, quisiera presentar el contexto.",
+      "options": [],
+      "answer": "En",
+      "acceptable_answers": [
+        "En"
+      ],
+      "hint_pt": "Em primeiro lugar = en primer lugar.",
+      "explanation_pt": "En primer lugar, quisiera presentar el contexto.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a expressão adequada para comentar um gráfico.",
+      "prompt": "Qual frase é própria de uma apresentação acadêmica?",
+      "options": [
+        "Como se puede observar en el gráfico",
+        "Mira el gráfico",
+        "En el gráfico sale esto",
+        "Oye, el gráfico"
+      ],
+      "answer": "Como se puede observar en el gráfico",
+      "acceptable_answers": [],
+      "hint_pt": "A fórmula impessoal soa formal e objetiva.",
+      "explanation_pt": "Como se puede observar = Como se pode observar.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "en",
+        "puede",
+        "se",
+        "observar",
+        "gráfico,",
+        "el",
+        "Como",
+        "cambió",
+        "la",
+        "en",
+        "tendencia",
+        "2024."
+      ],
+      "answer": "Como se puede observar en el gráfico, la tendencia cambió en 2024.",
+      "acceptable_answers": [],
+      "hint_pt": "Referência visual ao gráfico.",
+      "explanation_pt": "Como se puede observar en el gráfico, la tendencia cambió en 2024. = Como se pode observar no gráfico, a tendência mudou em 2024.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Em síntese, os nossos resultados respaldam muito bem a hipótese principal.",
+      "options": [],
+      "answer": "En síntesis, nuestros resultados respaldam muy bien la hipótesis principal.",
+      "acceptable_answers": [
+        "En síntesis, nuestros resultados respaldam muy bien la hipótesis principal."
+      ],
+      "hint_pt": "Fechamento com en síntesis.",
+      "explanation_pt": "En síntesis, nuestros resultados respaldam muy bien la hipótesis principal. = Em síntese, os nossos resultados respaldam muito bem a hipótese principal.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "En primer lugar, quisiera contextualizar el problema que aborda este estudio.",
+      "acceptable_answers": [
+        "En primer lugar, quisiera contextualizar el problema que aborda este estudio."
+      ],
+      "hint_pt": "Abertura formal com quisiera + infinitivo.",
+      "explanation_pt": "En primer lugar, quisiera contextualizar el problema que aborda este estudio. = Em primeiro lugar, gostaria de contextualizar o problema que este estudo aborda.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "En primer lugar, quisiera contextualizar el problema que aborda este estudio."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o fechamento.",
+      "prompt": "___ síntesis, los resultados son positivos.",
+      "options": [],
+      "answer": "En",
+      "acceptable_answers": [
+        "En"
+      ],
+      "hint_pt": "Em síntese = en síntesis.",
+      "explanation_pt": "En síntesis, los resultados son positivos.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

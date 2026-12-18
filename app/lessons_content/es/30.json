@@ -1,0 +1,146 @@
+{
+  "title": "Ensayos de Problema–Solución y Conectores",
+  "explanation_pt": "Objetivo: estruturar argumentos de problema e solução com coesão.\nRegra: identifique o problema com 'el problema radica en...', proponha com 'una solución consiste en...', encadeie com 'para ello', 'en primer lugar' e 'por consiguiente'.\nErro comum: listar problemas sem conectá-los a soluções e usar 'consiste de'.",
+  "examples": [
+    {
+      "target_sentence": "El problema radica en la falta de transporte público en las zonas rurales.",
+      "portuguese_translation": "O problema está na falta de transporte público nas zonas rurais.",
+      "usage_note": "Identificar o problema com radicar en."
+    },
+    {
+      "target_sentence": "Una posible solución consiste en ampliar los horarios de los autobuses.",
+      "portuguese_translation": "Uma possível solução consiste em ampliar os horários dos ônibus.",
+      "usage_note": "Propor solução com consistir en."
+    },
+    {
+      "target_sentence": "Para ello, sería necesario invertir más recursos y evaluar los resultados.",
+      "portuguese_translation": "Para isso, seria necessário investir mais recursos e avaliar os resultados.",
+      "usage_note": "Finalidade com para ello + condicional."
+    }
+  ],
+  "common_pitfall_pt": "Apresentar problemas soltos, sem propor soluções ligadas por conectores.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “O problema está na falta de transporte público nas zonas rurais.”?",
+      "options": [
+        "El problema radica en la falta de transporte público en las zonas rurales.",
+        "Una posible solución consiste en ampliar los horarios de los autobuses.",
+        "Para ello, sería necesario invertir más recursos y evaluar los resultados."
+      ],
+      "answer": "El problema radica en la falta de transporte público en las zonas rurales.",
+      "acceptable_answers": [],
+      "hint_pt": "Identificar o problema com radicar en.",
+      "explanation_pt": "El problema radica en la falta de transporte público en las zonas rurales. = O problema está na falta de transporte público nas zonas rurais.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a proposta de solução.",
+      "prompt": "Una solución ___ en ampliar los horarios.",
+      "options": [],
+      "answer": "consiste",
+      "acceptable_answers": [
+        "consiste"
+      ],
+      "hint_pt": "Consistir en = consistir em.",
+      "explanation_pt": "Una solución consiste en ampliar los horarios.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o conector que introduz uma consequência formal.",
+      "prompt": "Qual conector liga causa e consequência em registro formal?",
+      "options": [
+        "Por consiguiente",
+        "Por ejemplo",
+        "Sin embargo",
+        "En cambio"
+      ],
+      "answer": "Por consiguiente",
+      "acceptable_answers": [],
+      "hint_pt": "'Por consiguiente' introduz consequência.",
+      "explanation_pt": "Por consiguiente = Por conseguinte.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "autobuses.",
+        "los",
+        "posible",
+        "solución",
+        "ampliar",
+        "Una",
+        "los",
+        "en",
+        "consiste",
+        "horarios",
+        "de"
+      ],
+      "answer": "Una posible solución consiste en ampliar los horarios de los autobuses.",
+      "acceptable_answers": [],
+      "hint_pt": "Propor solução com consistir en.",
+      "explanation_pt": "Una posible solución consiste en ampliar los horarios de los autobuses. = Uma possível solução consiste em ampliar os horários dos ônibus.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Para isso, seria necessário investir mais recursos e avaliar os resultados.",
+      "options": [],
+      "answer": "Para ello, sería necesario invertir más recursos y evaluar los resultados.",
+      "acceptable_answers": [
+        "Para ello, sería necesario invertir más recursos y evaluar los resultados."
+      ],
+      "hint_pt": "Finalidade com para ello + condicional.",
+      "explanation_pt": "Para ello, sería necesario invertir más recursos y evaluar los resultados. = Para isso, seria necessário investir mais recursos e avaliar os resultados.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "El problema radica en la falta de transporte público en las zonas rurales.",
+      "acceptable_answers": [
+        "El problema radica en la falta de transporte público en las zonas rurales."
+      ],
+      "hint_pt": "Identificar o problema com radicar en.",
+      "explanation_pt": "El problema radica en la falta de transporte público en las zonas rurales. = O problema está na falta de transporte público nas zonas rurais.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "El problema radica en la falta de transporte público en las zonas rurales."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a identificação do problema.",
+      "prompt": "El problema ___ en la falta de fondos.",
+      "options": [],
+      "answer": "radica",
+      "acceptable_answers": [
+        "radica"
+      ],
+      "hint_pt": "Radicar en = residir em.",
+      "explanation_pt": "El problema radica en la falta de fondos.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

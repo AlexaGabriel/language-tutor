@@ -4,7 +4,7 @@
 interface ApiOptions extends RequestInit { timeoutMs?: number }
 
 export async function api<T = any>(path: string, options: ApiOptions = {}): Promise<T> {
-  const { timeoutMs = 180000, ...fetchOptions } = options;
+  const { timeoutMs = 300000, ...fetchOptions } = options;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response;

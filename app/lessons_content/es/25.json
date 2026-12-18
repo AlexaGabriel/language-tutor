@@ -1,0 +1,142 @@
+{
+  "title": "Voz Pasiva y Estilo Indirecto",
+  "explanation_pt": "Objetivo: mudar o foco da ação com voz passiva e relatar discursos com precisão.\nRegra: passiva com 'ser + participio + por'; passiva com 'se' para foco impessoal; no discurso indireto, desloque tempos e pronomes: 'Dijo que estaba...', 'Explicó que había sido...'.\nErro comum: esquecer a concordância do particípio e manter o presente no relato.",
+  "examples": [
+    {
+      "target_sentence": "El informe fue escrito por un equipo externo.",
+      "portuguese_translation": "O relatório foi escrito por uma equipe externa.",
+      "usage_note": "Passiva com ser + particípio."
+    },
+    {
+      "target_sentence": "Se publicaron nuevos datos sobre el estudio.",
+      "portuguese_translation": "Novos dados sobre o estudo foram publicados.",
+      "usage_note": "Passiva reflexa com se."
+    },
+    {
+      "target_sentence": "La directora explicó que la reunión había sido cancelada.",
+      "portuguese_translation": "A diretora explicou que a reunião tinha sido cancelada.",
+      "usage_note": "Discurso indireto com pluscuamperfecto."
+    }
+  ],
+  "common_pitfall_pt": "Não concordar o particípio na passiva e não deslocar o tempo no discurso indireto.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “O relatório foi escrito por uma equipe externa.”?",
+      "options": [
+        "El informe fue escrito por un equipo externo.",
+        "Se publicaron nuevos datos sobre el estudio.",
+        "La directora explicó que la reunión había sido cancelada."
+      ],
+      "answer": "El informe fue escrito por un equipo externo.",
+      "acceptable_answers": [],
+      "hint_pt": "Passiva com ser + particípio.",
+      "explanation_pt": "El informe fue escrito por un equipo externo. = O relatório foi escrito por uma equipe externa.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a passiva no passado.",
+      "prompt": "La propuesta ___ aprobada por el comité.",
+      "options": [],
+      "answer": "fue",
+      "acceptable_answers": [
+        "fue"
+      ],
+      "hint_pt": "Passado de ser na terceira pessoa = fue.",
+      "explanation_pt": "La propuesta fue aprobada por el comité.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o discurso indireto correto de 'Estoy cansado'.",
+      "prompt": "O falante disse: 'Estoy cansado'. Como relatar?",
+      "options": [
+        "Dijo que estaba cansado.",
+        "Dijo que estoy cansado.",
+        "Dijo que estar cansado.",
+        "Dijo que está cansado ayer."
+      ],
+      "answer": "Dijo que estaba cansado.",
+      "acceptable_answers": [],
+      "hint_pt": "No discurso indireto, o presente vira imperfecto.",
+      "explanation_pt": "Dijo que estaba cansado = Disse que estava cansado.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "el",
+        "estudio.",
+        "Se",
+        "publicaron",
+        "datos",
+        "sobre",
+        "nuevos"
+      ],
+      "answer": "Se publicaron nuevos datos sobre el estudio.",
+      "acceptable_answers": [],
+      "hint_pt": "Passiva reflexa com se.",
+      "explanation_pt": "Se publicaron nuevos datos sobre el estudio. = Novos dados sobre o estudo foram publicados.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "A diretora explicou que a reunião tinha sido cancelada.",
+      "options": [],
+      "answer": "La directora explicó que la reunión había sido cancelada.",
+      "acceptable_answers": [
+        "La directora explicó que la reunión había sido cancelada."
+      ],
+      "hint_pt": "Discurso indireto com pluscuamperfecto.",
+      "explanation_pt": "La directora explicó que la reunión había sido cancelada. = A diretora explicou que a reunião tinha sido cancelada.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "El informe fue escrito por un equipo externo.",
+      "acceptable_answers": [
+        "El informe fue escrito por un equipo externo."
+      ],
+      "hint_pt": "Passiva com ser + particípio.",
+      "explanation_pt": "El informe fue escrito por un equipo externo. = O relatório foi escrito por uma equipe externa.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "El informe fue escrito por un equipo externo."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a pergunta indireta.",
+      "prompt": "Ana preguntó ___ estábamos listos.",
+      "options": [],
+      "answer": "si",
+      "acceptable_answers": [
+        "si"
+      ],
+      "hint_pt": "Perguntas indiretas usam 'si'.",
+      "explanation_pt": "Ana preguntó si estábamos listos.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

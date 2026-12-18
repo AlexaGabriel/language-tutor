@@ -1,0 +1,144 @@
+{
+  "title": "Contar Historias en Pasado",
+  "explanation_pt": "Objetivo: contar histórias com sequência, contraste e tempos verbais adequados.\nRegra: o imperfecto descreve cenário e ações em andamento ('era', 'llovía', 'mientras volvía'); o indefinido marca ações pontuais ('vi', 'se paró'); use 'de repente', 'entonces' e 'al final'.\nErro comum: narrar todo o cenário no indefinido e perder a noção de ação em andamento.",
+  "examples": [
+    {
+      "target_sentence": "Era una noche tranquila y llovía suavemente.",
+      "portuguese_translation": "Era uma noite tranquila e chovia suavemente.",
+      "usage_note": "Cenário com imperfecto."
+    },
+    {
+      "target_sentence": "Mientras volvía a casa, vi a un viejo amigo.",
+      "portuguese_translation": "Enquanto voltava para casa, vi um velho amigo.",
+      "usage_note": "Ação pontual interrompendo o cenário."
+    },
+    {
+      "target_sentence": "De repente, el coche se paró y todos bajamos.",
+      "portuguese_translation": "De repente, o carro parou e todos descemos.",
+      "usage_note": "Sequência com indefinido."
+    }
+  ],
+  "common_pitfall_pt": "Usar só indefinido para descrições e esquecer o imperfecto nas ações de fundo.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Era uma noite tranquila e chovia suavemente.”?",
+      "options": [
+        "Era una noche tranquila y llovía suavemente.",
+        "Mientras volvía a casa, vi a un viejo amigo.",
+        "De repente, el coche se paró y todos bajamos."
+      ],
+      "answer": "Era una noche tranquila y llovía suavemente.",
+      "acceptable_answers": [],
+      "hint_pt": "Cenário com imperfecto.",
+      "explanation_pt": "Era una noche tranquila y llovía suavemente. = Era uma noite tranquila e chovia suavemente.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o cenário no imperfecto.",
+      "prompt": "Cuando ___ (ser) niño, jugaba en la calle.",
+      "options": [],
+      "answer": "era",
+      "acceptable_answers": [
+        "era"
+      ],
+      "hint_pt": "'Ser' no imperfecto em 'yo' é 'era'.",
+      "explanation_pt": "Cuando era niño, jugaba en la calle.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em que uma ação interrompe outra.",
+      "prompt": "Qual oração marca claramente a interrupção de uma ação em andamento?",
+      "options": [
+        "Mientras leía, sonó el teléfono.",
+        "Mientras leía, sonaba el teléfono.",
+        "Cuando leía, sonaba el teléfono.",
+        "Leía cuando el teléfono sonaba."
+      ],
+      "answer": "Mientras leía, sonó el teléfono.",
+      "acceptable_answers": [],
+      "hint_pt": "A ação pontual 'sonó' interrompe a ação em andamento 'leía'.",
+      "explanation_pt": "Mientras leía, sonó el teléfono = Enquanto eu lia, o telefone tocou.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "volvía",
+        "un",
+        "a",
+        "viejo",
+        "Mientras",
+        "casa,",
+        "a",
+        "vi",
+        "amigo."
+      ],
+      "answer": "Mientras volvía a casa, vi a un viejo amigo.",
+      "acceptable_answers": [],
+      "hint_pt": "Ação pontual interrompendo o cenário.",
+      "explanation_pt": "Mientras volvía a casa, vi a un viejo amigo. = Enquanto voltava para casa, vi um velho amigo.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "De repente, o carro parou e todos descemos.",
+      "options": [],
+      "answer": "De repente, el coche se paró y todos bajamos.",
+      "acceptable_answers": [
+        "De repente, el coche se paró y todos bajamos."
+      ],
+      "hint_pt": "Sequência com indefinido.",
+      "explanation_pt": "De repente, el coche se paró y todos bajamos. = De repente, o carro parou e todos descemos.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Era una noche tranquila y llovía suavemente.",
+      "acceptable_answers": [
+        "Era una noche tranquila y llovía suavemente."
+      ],
+      "hint_pt": "Cenário com imperfecto.",
+      "explanation_pt": "Era una noche tranquila y llovía suavemente. = Era uma noite tranquila e chovia suavemente.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Era una noche tranquila y llovía suavemente."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a expressão de surpresa na narrativa.",
+      "prompt": "De ___, empezó a llover.",
+      "options": [],
+      "answer": "repente",
+      "acceptable_answers": [
+        "repente"
+      ],
+      "hint_pt": "De repente = de repente/súbito.",
+      "explanation_pt": "De repente, empezó a llover.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

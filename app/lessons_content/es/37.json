@@ -1,0 +1,145 @@
+{
+  "title": "Expresiones para Emociones y Relaciones",
+  "explanation_pt": "Objetivo: usar expressões idiomáticas para emoções e relações com registro adequado.\nRegra: 'estar en las nubes' (distraído), 'ponerse de los nervios' (ficar muito nervoso), 'llevarse a las mil maravillas' (dar-se muito bem) e 'hacer buenas migas' (criar afinidade).\nErro comum: traduzir as expressões literalmente e usar registro informal em contexto formal.",
+  "examples": [
+    {
+      "target_sentence": "Últimamente estoy en las nubes y se me olvidan las cosas.",
+      "portuguese_translation": "Ultimamente ando distraído e esqueço as coisas.",
+      "usage_note": "Estar en las nubes = estar distraído."
+    },
+    {
+      "target_sentence": "Se llevan a las mil maravillas desde que estudiaban juntos.",
+      "portuguese_translation": "Eles se dão maravilhosamente bem desde que estudavam juntos.",
+      "usage_note": "Llevarse a las mil maravillas = dar-se muito bem."
+    },
+    {
+      "target_sentence": "Me puse de los nervios antes de la presentación.",
+      "portuguese_translation": "Eu fiquei muito nervoso antes da apresentação.",
+      "usage_note": "Ponerse de los nervios = ficar muito nervoso."
+    }
+  ],
+  "common_pitfall_pt": "Interpretar 'estar en las nubes' como felicidade e traduzir idioms ao pé da letra.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Ultimamente ando distraído e esqueço as coisas.”?",
+      "options": [
+        "Últimamente estoy en las nubes y se me olvidan las cosas.",
+        "Se llevan a las mil maravillas desde que estudiaban juntos.",
+        "Me puse de los nervios antes de la presentación."
+      ],
+      "answer": "Últimamente estoy en las nubes y se me olvidan las cosas.",
+      "acceptable_answers": [],
+      "hint_pt": "Estar en las nubes = estar distraído.",
+      "explanation_pt": "Últimamente estoy en las nubes y se me olvidan las cosas. = Ultimamente ando distraído e esqueço as coisas.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a expressão de nervosismo no passado.",
+      "prompt": "Me ___ de los nervios antes del examen.",
+      "options": [],
+      "answer": "puse",
+      "acceptable_answers": [
+        "puse"
+      ],
+      "hint_pt": "Passado de 'ponerse' em eu = me puse.",
+      "explanation_pt": "Me puse de los nervios antes del examen.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o significado de 'estar en las nubes'.",
+      "prompt": "O que a expressão 'estar en las nubes' quer dizer?",
+      "options": [
+        "Estar distraído",
+        "Estar muito feliz",
+        "Estar com sono",
+        "Estar viajando de avião"
+      ],
+      "answer": "Estar distraído",
+      "acceptable_answers": [],
+      "hint_pt": "'Estar en las nubes' é estar no mundo da lua.",
+      "explanation_pt": "Estar en las nubes = estar distraído.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "estudiaban",
+        "juntos.",
+        "a",
+        "mil",
+        "Se",
+        "las",
+        "que",
+        "maravillas",
+        "desde",
+        "llevan"
+      ],
+      "answer": "Se llevan a las mil maravillas desde que estudiaban juntos.",
+      "acceptable_answers": [],
+      "hint_pt": "Llevarse a las mil maravillas = dar-se muito bem.",
+      "explanation_pt": "Se llevan a las mil maravillas desde que estudiaban juntos. = Eles se dão maravilhosamente bem desde que estudavam juntos.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Eu fiquei muito nervoso antes da apresentação.",
+      "options": [],
+      "answer": "Me puse de los nervios antes de la presentación.",
+      "acceptable_answers": [
+        "Me puse de los nervios antes de la presentación."
+      ],
+      "hint_pt": "Ponerse de los nervios = ficar muito nervoso.",
+      "explanation_pt": "Me puse de los nervios antes de la presentación. = Eu fiquei muito nervoso antes da apresentação.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Últimamente estoy en las nubes y se me olvidan las cosas.",
+      "acceptable_answers": [
+        "Últimamente estoy en las nubes y se me olvidan las cosas."
+      ],
+      "hint_pt": "Estar en las nubes = estar distraído.",
+      "explanation_pt": "Últimamente estoy en las nubes y se me olvidan las cosas. = Ultimamente ando distraído e esqueço as coisas.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Últimamente estoy en las nubes y se me olvidan las cosas."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a expressão de boa convivência.",
+      "prompt": "Los hermanos se llevan a las mil ___.",
+      "options": [],
+      "answer": "maravillas",
+      "acceptable_answers": [
+        "maravillas"
+      ],
+      "hint_pt": "Llevarse a las mil maravillas = dar-se muito bem.",
+      "explanation_pt": "Los hermanos se llevan a las mil maravillas.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

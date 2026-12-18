@@ -1,0 +1,142 @@
+{
+  "title": "Condicionales y Conectores",
+  "explanation_pt": "Objetivo: expressar hipóteses, consequências e opiniões com condicionais e conectores frequentes.\nRegra: 'si + presente, futuro/presente'; 'si + imperfecto de subjuntivo, condicional'; conectores 'sin embargo', 'por lo tanto', 'además' e 'aunque'.\nErro comum: usar futuro depois de 'si' ('si tendré') e misturar 'pero' com 'sin embargo'.",
+  "examples": [
+    {
+      "target_sentence": "Si tengo tiempo, terminaré el informe esta noche.",
+      "portuguese_translation": "Se eu tiver tempo, terminarei o relatório esta noite.",
+      "usage_note": "Condicional real com si + presente."
+    },
+    {
+      "target_sentence": "Si fuera tú, hablaría con el gerente.",
+      "portuguese_translation": "Se eu fosse você, falaria com o gerente.",
+      "usage_note": "Hipótese com imperfecto de subjuntivo e condicional."
+    },
+    {
+      "target_sentence": "El proyecto es útil; sin embargo, necesita más pruebas.",
+      "portuguese_translation": "O projeto é útil; no entanto, precisa de mais testes.",
+      "usage_note": "Contraste formal."
+    }
+  ],
+  "common_pitfall_pt": "Colocar futuro na oração com 'si' e somar conectores redundantes.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Se eu tiver tempo, terminarei o relatório esta noite.”?",
+      "options": [
+        "Si tengo tiempo, terminaré el informe esta noche.",
+        "Si fuera tú, hablaría con el gerente.",
+        "El proyecto es útil; sin embargo, necesita más pruebas."
+      ],
+      "answer": "Si tengo tiempo, terminaré el informe esta noche.",
+      "acceptable_answers": [],
+      "hint_pt": "Condicional real com si + presente.",
+      "explanation_pt": "Si tengo tiempo, terminaré el informe esta noche. = Se eu tiver tempo, terminarei o relatório esta noite.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a condicional real.",
+      "prompt": "Si ___ (tener) tiempo, iré contigo.",
+      "options": [],
+      "answer": "tengo",
+      "acceptable_answers": [
+        "tengo"
+      ],
+      "hint_pt": "Depois de 'si' use presente do indicativo.",
+      "explanation_pt": "Si tengo tiempo, iré contigo.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a forma correta da condicional.",
+      "prompt": "Qual oração está gramaticalmente correta?",
+      "options": [
+        "Si llueve, nos quedamos en casa.",
+        "Si lloverá, nos quedamos en casa.",
+        "Si llueva, nos quedamos en casa.",
+        "Si llovía, nos quedamos en casa."
+      ],
+      "answer": "Si llueve, nos quedamos en casa.",
+      "acceptable_answers": [],
+      "hint_pt": "Com 'si' real, use presente do indicativo.",
+      "explanation_pt": "Si llueve = Se chover.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "con",
+        "hablaría",
+        "Si",
+        "tú,",
+        "fuera",
+        "gerente.",
+        "el"
+      ],
+      "answer": "Si fuera tú, hablaría con el gerente.",
+      "acceptable_answers": [],
+      "hint_pt": "Hipótese com imperfecto de subjuntivo e condicional.",
+      "explanation_pt": "Si fuera tú, hablaría con el gerente. = Se eu fosse você, falaria com o gerente.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "O projeto é útil; no entanto, precisa de mais testes.",
+      "options": [],
+      "answer": "El proyecto es útil; sin embargo, necesita más pruebas.",
+      "acceptable_answers": [
+        "El proyecto es útil; sin embargo, necesita más pruebas."
+      ],
+      "hint_pt": "Contraste formal.",
+      "explanation_pt": "El proyecto es útil; sin embargo, necesita más pruebas. = O projeto é útil; no entanto, precisa de mais testes.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Si tengo tiempo, terminaré el informe esta noche.",
+      "acceptable_answers": [
+        "Si tengo tiempo, terminaré el informe esta noche."
+      ],
+      "hint_pt": "Condicional real com si + presente.",
+      "explanation_pt": "Si tengo tiempo, terminaré el informe esta noche. = Se eu tiver tempo, terminarei o relatório esta noite.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Si tengo tiempo, terminaré el informe esta noche."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o conector formal de contraste.",
+      "prompt": "El plan es bueno; ___, es caro.",
+      "options": [],
+      "answer": "sin embargo",
+      "acceptable_answers": [
+        "sin embargo"
+      ],
+      "hint_pt": "Conector de duas palavras para contraste formal.",
+      "explanation_pt": "El plan es bueno; sin embargo, es caro.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

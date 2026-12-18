@@ -1,0 +1,147 @@
+{
+  "title": "Negociar y Persuadir",
+  "explanation_pt": "Objetivo: negociar, persuadir e defender uma posição em contexto profissional.\nRegra: reconheça a outra parte com 'entiendo tu posición'; proponha com '¿Qué te parece si...?', '¿Habría margen para...?' e 'podríamos llegar a un acuerdo si...'.\nErro comum: usar ordens diretas ('tienes que') em vez de propostas condicionais.",
+  "examples": [
+    {
+      "target_sentence": "Entiendo tu posición, pero necesitamos reducir los costes.",
+      "portuguese_translation": "Entendo sua posição, mas precisamos reduzir os custos.",
+      "usage_note": "Empatia + contraponto."
+    },
+    {
+      "target_sentence": "¿Qué te parece si ampliamos el plazo a cambio de un descuento?",
+      "portuguese_translation": "O que você acha se ampliarmos o prazo em troca de um desconto?",
+      "usage_note": "Proposta com contrapartida."
+    },
+    {
+      "target_sentence": "Podríamos llegar a un acuerdo si ambas partes ceden un poco.",
+      "portuguese_translation": "Poderíamos chegar a um acordo se ambos os lados cederem um pouco.",
+      "usage_note": "Acordo condicional."
+    }
+  ],
+  "common_pitfall_pt": "Exigir mudanças com ordens diretas e não oferecer contrapartidas.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Entendo sua posição, mas precisamos reduzir os custos.”?",
+      "options": [
+        "Entiendo tu posición, pero necesitamos reducir los costes.",
+        "¿Qué te parece si ampliamos el plazo a cambio de un descuento?",
+        "Podríamos llegar a un acuerdo si ambas partes ceden un poco."
+      ],
+      "answer": "Entiendo tu posición, pero necesitamos reducir los costes.",
+      "acceptable_answers": [],
+      "hint_pt": "Empatia + contraponto.",
+      "explanation_pt": "Entiendo tu posición, pero necesitamos reducir los costes. = Entendo sua posição, mas precisamos reduzir os custos.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a proposta condicional.",
+      "prompt": "¿Qué te ___ si ampliamos el plazo?",
+      "options": [],
+      "answer": "parece",
+      "acceptable_answers": [
+        "parece"
+      ],
+      "hint_pt": "¿Qué te parece si...? = O que você acha se...?",
+      "explanation_pt": "¿Qué te parece si ampliamos el plazo?",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase mais diplomática em uma negociação.",
+      "prompt": "Qual opção mantém a porta aberta para o acordo?",
+      "options": [
+        "¿Habría margen para revisar el precio?",
+        "Tienes que bajar el precio.",
+        "Baja el precio ahora.",
+        "El precio es inaceptable."
+      ],
+      "answer": "¿Habría margen para revisar el precio?",
+      "acceptable_answers": [],
+      "hint_pt": "Pergunta condicional soa diplomática.",
+      "explanation_pt": "¿Habría margen? = Haveria margem?",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "de",
+        "a",
+        "descuento?",
+        "un",
+        "si",
+        "ampliamos",
+        "parece",
+        "te",
+        "cambio",
+        "¿Qué",
+        "el",
+        "plazo"
+      ],
+      "answer": "¿Qué te parece si ampliamos el plazo a cambio de un descuento?",
+      "acceptable_answers": [],
+      "hint_pt": "Proposta com contrapartida.",
+      "explanation_pt": "¿Qué te parece si ampliamos el plazo a cambio de un descuento? = O que você acha se ampliarmos o prazo em troca de um desconto?",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Poderíamos chegar a um acordo se ambos os lados cederem um pouco.",
+      "options": [],
+      "answer": "Podríamos llegar a un acuerdo si ambas partes ceden un poco.",
+      "acceptable_answers": [
+        "Podríamos llegar a un acuerdo si ambas partes ceden un poco."
+      ],
+      "hint_pt": "Acordo condicional.",
+      "explanation_pt": "Podríamos llegar a un acuerdo si ambas partes ceden un poco. = Poderíamos chegar a um acordo se ambos os lados cederem um pouco.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Entiendo tu posición, pero necesitamos reducir los costes.",
+      "acceptable_answers": [
+        "Entiendo tu posición, pero necesitamos reducir los costes."
+      ],
+      "hint_pt": "Empatia + contraponto.",
+      "explanation_pt": "Entiendo tu posición, pero necesitamos reducir los costes. = Entendo sua posição, mas precisamos reduzir os custos.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Entiendo tu posición, pero necesitamos reducir los costes."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o bloco de acordo.",
+      "prompt": "Podríamos ___ a un acuerdo.",
+      "options": [],
+      "answer": "llegar",
+      "acceptable_answers": [
+        "llegar"
+      ],
+      "hint_pt": "Chegar a um acordo = llegar a un acuerdo.",
+      "explanation_pt": "Podríamos llegar a un acuerdo.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

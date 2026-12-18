@@ -1,0 +1,149 @@
+{
+  "title": "Misión: Ponencia y Debate Matizado",
+  "explanation_pt": "Objetivo: apresentar uma ponencia ou debate matizado usando ênfase, colocações e coesão avançada.\nRegra: abra com 'lo que pretendo demostrar es que...', encadeie com 'no solo... sino que también', e feche com 'a fin de cuentas' e uma concessão ('hasta cierto punto').\nErro comum: defender a tese em termos absolutos, sem reconhecer limites nem riscos.",
+  "examples": [
+    {
+      "target_sentence": "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable.",
+      "portuguese_translation": "O que pretendo demonstrar é que a regulação pode fomentar a inovação responsável.",
+      "usage_note": "Oração escindida para apresentar a tese."
+    },
+    {
+      "target_sentence": "No solo conviene evaluar los riesgos, sino que también es preciso medir sus beneficios.",
+      "portuguese_translation": "Não só convém avaliar os riscos, mas também é preciso medir seus benefícios.",
+      "usage_note": "Correlação enfática."
+    },
+    {
+      "target_sentence": "A fin de cuentas, toda decisión política implica un delicado equilibrio de intereses.",
+      "portuguese_translation": "No fim das contas, toda decisão política implica um delicado equilíbrio de interesses.",
+      "usage_note": "Fechamento com colocação."
+    }
+  ],
+  "common_pitfall_pt": "Apresentar a tese como verdade absoluta e ignorar contra-argumentos.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “O que pretendo demonstrar é que a regulação pode fomentar a inovação responsável.”?",
+      "options": [
+        "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable.",
+        "No solo conviene evaluar los riesgos, sino que también es preciso medir sus beneficios.",
+        "A fin de cuentas, toda decisión política implica un delicado equilibrio de intereses."
+      ],
+      "answer": "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable.",
+      "acceptable_answers": [],
+      "hint_pt": "Oração escindida para apresentar a tese.",
+      "explanation_pt": "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable. = O que pretendo demonstrar é que a regulação pode fomentar a inovação responsável.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a abertura enfática.",
+      "prompt": "___ que pretendo demostrar es que la ley es viable.",
+      "options": [],
+      "answer": "Lo",
+      "acceptable_answers": [
+        "Lo"
+      ],
+      "hint_pt": "A estrutura é 'lo que pretendo demostrar es que...'.",
+      "explanation_pt": "Lo que pretendo demostrar es que la ley es viable.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase que matiza melhor uma posição em um debate.",
+      "prompt": "Qual afirmação soa acadêmica e equilibrada?",
+      "options": [
+        "Hasta cierto punto, la propuesta es viable.",
+        "La propuesta es perfecta.",
+        "La propuesta no sirve para nada.",
+        "La propuesta siempre funciona."
+      ],
+      "answer": "Hasta cierto punto, la propuesta es viable.",
+      "acceptable_answers": [],
+      "hint_pt": "'Hasta cierto punto' reconhece limites.",
+      "explanation_pt": "Hasta cierto punto = Até certo ponto.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "sino",
+        "sus",
+        "que",
+        "solo",
+        "riesgos,",
+        "también",
+        "es",
+        "preciso",
+        "evaluar",
+        "No",
+        "los",
+        "beneficios.",
+        "medir",
+        "conviene"
+      ],
+      "answer": "No solo conviene evaluar los riesgos, sino que también es preciso medir sus beneficios.",
+      "acceptable_answers": [],
+      "hint_pt": "Correlação enfática.",
+      "explanation_pt": "No solo conviene evaluar los riesgos, sino que también es preciso medir sus beneficios. = Não só convém avaliar os riscos, mas também é preciso medir seus benefícios.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "No fim das contas, toda decisão política implica um delicado equilíbrio de interesses.",
+      "options": [],
+      "answer": "A fin de cuentas, toda decisión política implica un delicado equilibrio de intereses.",
+      "acceptable_answers": [
+        "A fin de cuentas, toda decisión política implica un delicado equilibrio de intereses."
+      ],
+      "hint_pt": "Fechamento com colocação.",
+      "explanation_pt": "A fin de cuentas, toda decisión política implica un delicado equilibrio de intereses. = No fim das contas, toda decisão política implica um delicado equilíbrio de interesses.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable.",
+      "acceptable_answers": [
+        "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable."
+      ],
+      "hint_pt": "Oração escindida para apresentar a tese.",
+      "explanation_pt": "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable. = O que pretendo demonstrar é que a regulação pode fomentar a inovação responsável.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Lo que pretendo demostrar es que la regulación puede fomentar la innovación responsable."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a correlação enfática.",
+      "prompt": "No solo es urgente, ___ que también es posible.",
+      "options": [],
+      "answer": "sino",
+      "acceptable_answers": [
+        "sino"
+      ],
+      "hint_pt": "Use 'no solo... sino que también...'.",
+      "explanation_pt": "No solo es urgente, sino que también es posible.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

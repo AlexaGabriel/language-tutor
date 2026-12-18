@@ -1,0 +1,145 @@
+{
+  "title": "Noticias, Medios y Desinformación",
+  "explanation_pt": "Objetivo: discutir notícias, mídia e desinformação com vocabulário preciso.\nRegra: atribua informação com 'según la fuente'; use 'verificar la información', 'difundir noticias falsas', 'titular engañoso' e 'fuera de contexto'.\nErro comum: compartilhar sem checar a fonte e repetir manchetes sem contextualizar.",
+  "examples": [
+    {
+      "target_sentence": "Según fuentes oficiales, el acuerdo se firmará mañana.",
+      "portuguese_translation": "Segundo fontes oficiais, o acordo será assinado amanhã.",
+      "usage_note": "Atribuir informação com según."
+    },
+    {
+      "target_sentence": "Antes de compartir la noticia, conviene verificar la información.",
+      "portuguese_translation": "Antes de compartilhar a notícia, convém verificar a informação.",
+      "usage_note": "Verificação antes de compartilhar."
+    },
+    {
+      "target_sentence": "El titular era engañoso y difundía datos fuera de contexto.",
+      "portuguese_translation": "A manchete era enganosa e divulgava dados fora de contexto.",
+      "usage_note": "Descrição de desinformação."
+    }
+  ],
+  "common_pitfall_pt": "Repetir uma manchete como fato sem atribuir a fonte nem verificar os dados.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Segundo fontes oficiais, o acordo será assinado amanhã.”?",
+      "options": [
+        "Según fuentes oficiales, el acuerdo se firmará mañana.",
+        "Antes de compartir la noticia, conviene verificar la información.",
+        "El titular era engañoso y difundía datos fuera de contexto."
+      ],
+      "answer": "Según fuentes oficiales, el acuerdo se firmará mañana.",
+      "acceptable_answers": [],
+      "hint_pt": "Atribuir informação com según.",
+      "explanation_pt": "Según fuentes oficiales, el acuerdo se firmará mañana. = Segundo fontes oficiais, o acordo será assinado amanhã.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a atribuição da fonte.",
+      "prompt": "___ la fuente, la noticia es cierta.",
+      "options": [],
+      "answer": "Según",
+      "acceptable_answers": [
+        "Según",
+        "Segun"
+      ],
+      "hint_pt": "Segundo = 'según'.",
+      "explanation_pt": "Según la fuente, la noticia es cierta.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a expressão que significa verificar a informação.",
+      "prompt": "Qual bloco usar antes de compartilhar uma notícia?",
+      "options": [
+        "verificar la información",
+        "difundir la información",
+        "ocultar la información",
+        "inventar la información"
+      ],
+      "answer": "verificar la información",
+      "acceptable_answers": [],
+      "hint_pt": "Verificar = checar/confirmar.",
+      "explanation_pt": "verificar la información = verificar a informação.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "noticia,",
+        "la",
+        "información.",
+        "verificar",
+        "la",
+        "conviene",
+        "compartir",
+        "Antes",
+        "de"
+      ],
+      "answer": "Antes de compartir la noticia, conviene verificar la información.",
+      "acceptable_answers": [],
+      "hint_pt": "Verificação antes de compartilhar.",
+      "explanation_pt": "Antes de compartir la noticia, conviene verificar la información. = Antes de compartilhar a notícia, convém verificar a informação.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "A manchete era enganosa e divulgava dados fora de contexto.",
+      "options": [],
+      "answer": "El titular era engañoso y difundía datos fuera de contexto.",
+      "acceptable_answers": [
+        "El titular era engañoso y difundía datos fuera de contexto."
+      ],
+      "hint_pt": "Descrição de desinformação.",
+      "explanation_pt": "El titular era engañoso y difundía datos fuera de contexto. = A manchete era enganosa e divulgava dados fora de contexto.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Según fuentes oficiales, el acuerdo se firmará mañana.",
+      "acceptable_answers": [
+        "Según fuentes oficiales, el acuerdo se firmará mañana."
+      ],
+      "hint_pt": "Atribuir informação com según.",
+      "explanation_pt": "Según fuentes oficiales, el acuerdo se firmará mañana. = Segundo fontes oficiais, o acordo será assinado amanhã.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Según fuentes oficiales, el acuerdo se firmará mañana."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o bloco sobre notícias falsas.",
+      "prompt": "No hay que ___ noticias falsas.",
+      "options": [],
+      "answer": "difundir",
+      "acceptable_answers": [
+        "difundir"
+      ],
+      "hint_pt": "Divulgar = 'difundir'.",
+      "explanation_pt": "No hay que difundir noticias falsas.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

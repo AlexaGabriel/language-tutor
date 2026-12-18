@@ -1,0 +1,145 @@
+{
+  "title": "Misión: Historia de un Viaje",
+  "explanation_pt": "Objetivo: narrar uma viagem de fim de semana combinando passado, blocos de viagem e conectores.\nRegra: abra com 'El fin de semana pasado...', ordene com 'primero', 'luego', 'después' e feche com 'al final' e 'porque'.\nErro comum: saltar entre presente e passado ou contar ações sem ordem.",
+  "examples": [
+    {
+      "target_sentence": "El fin de semana pasado viajé a la costa con mis amigos.",
+      "portuguese_translation": "No fim de semana passado eu viajei para o litoral com meus amigos.",
+      "usage_note": "Abertura com marcador temporal."
+    },
+    {
+      "target_sentence": "Primero visitamos el pueblo, luego comimos en un restaurante.",
+      "portuguese_translation": "Primeiro visitamos a cidade, depois almoçamos em um restaurante.",
+      "usage_note": "Sequência com primeiro e luego."
+    },
+    {
+      "target_sentence": "Al final volvimos tarde porque perdimos el autobús.",
+      "portuguese_translation": "No final voltamos tarde porque perdemos o ônibus.",
+      "usage_note": "Conclusão com causa."
+    }
+  ],
+  "common_pitfall_pt": "Misturar tempos verbais e narrar os fatos sem marcadores de sequência.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “No fim de semana passado eu viajei para o litoral com meus amigos.”?",
+      "options": [
+        "El fin de semana pasado viajé a la costa con mis amigos.",
+        "Primero visitamos el pueblo, luego comimos en un restaurante.",
+        "Al final volvimos tarde porque perdimos el autobús."
+      ],
+      "answer": "El fin de semana pasado viajé a la costa con mis amigos.",
+      "acceptable_answers": [],
+      "hint_pt": "Abertura com marcador temporal.",
+      "explanation_pt": "El fin de semana pasado viajé a la costa con mis amigos. = No fim de semana passado eu viajei para o litoral com meus amigos.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a ordem da narrativa.",
+      "prompt": "___ visitamos el museo, luego fuimos al parque.",
+      "options": [],
+      "answer": "Primero",
+      "acceptable_answers": [
+        "Primero",
+        "primero"
+      ],
+      "hint_pt": "Para iniciar a sequência use 'primero'.",
+      "explanation_pt": "Primero visitamos el museo, luego fuimos al parque.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o conector que indica causa.",
+      "prompt": "Qual palavra introduz uma causa?",
+      "options": [
+        "porque",
+        "pero",
+        "luego",
+        "al final"
+      ],
+      "answer": "porque",
+      "acceptable_answers": [],
+      "hint_pt": "'Porque' responde 'por quê'.",
+      "explanation_pt": "porque = porque/pois.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "Primero",
+        "restaurante.",
+        "en",
+        "luego",
+        "el",
+        "un",
+        "visitamos",
+        "comimos",
+        "pueblo,"
+      ],
+      "answer": "Primero visitamos el pueblo, luego comimos en un restaurante.",
+      "acceptable_answers": [],
+      "hint_pt": "Sequência com primeiro e luego.",
+      "explanation_pt": "Primero visitamos el pueblo, luego comimos en un restaurante. = Primeiro visitamos a cidade, depois almoçamos em um restaurante.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "No final voltamos tarde porque perdemos o ônibus.",
+      "options": [],
+      "answer": "Al final volvimos tarde porque perdimos el autobús.",
+      "acceptable_answers": [
+        "Al final volvimos tarde porque perdimos el autobús."
+      ],
+      "hint_pt": "Conclusão com causa.",
+      "explanation_pt": "Al final volvimos tarde porque perdimos el autobús. = No final voltamos tarde porque perdemos o ônibus.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "El fin de semana pasado viajé a la costa con mis amigos.",
+      "acceptable_answers": [
+        "El fin de semana pasado viajé a la costa con mis amigos."
+      ],
+      "hint_pt": "Abertura com marcador temporal.",
+      "explanation_pt": "El fin de semana pasado viajé a la costa con mis amigos. = No fim de semana passado eu viajei para o litoral com meus amigos.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "El fin de semana pasado viajé a la costa con mis amigos."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Conjugue no passado simples.",
+      "prompt": "El fin de semana pasado ___ (ir) a la montaña.",
+      "options": [],
+      "answer": "fui",
+      "acceptable_answers": [
+        "fui"
+      ],
+      "hint_pt": "Passado irregular de 'ir' em 'yo'.",
+      "explanation_pt": "El fin de semana pasado fui a la montaña.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

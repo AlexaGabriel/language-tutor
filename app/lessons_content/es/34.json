@@ -1,0 +1,147 @@
+{
+  "title": "Colocaciones Idiomáticas y Registro",
+  "explanation_pt": "Objetivo: empregar colocações idiomáticas e ajustar registro formal/informal com naturalidade.\nRegra: decore combinações como 'tomar una decisión', 'prestar atención', 'hacer hincapié', 'poner en marcha' e 'a fin de cuentas'.\nErro comum: traduzir literalmente, como 'hacer una decisión' em vez de 'tomar una decisión'.",
+  "examples": [
+    {
+      "target_sentence": "El comité tomó una decisión difícil tras escuchar a todas las partes.",
+      "portuguese_translation": "O comitê tomou uma decisão difícil depois de ouvir todas as partes.",
+      "usage_note": "Colocação tomar una decisión."
+    },
+    {
+      "target_sentence": "La ponente hizo hincapié en la importancia de la transparencia.",
+      "portuguese_translation": "A palestrante enfatizou a importância da transparência.",
+      "usage_note": "Hacer hincapié = enfatizar."
+    },
+    {
+      "target_sentence": "A fin de cuentas, la confianza es muy importante en cualquier relación.",
+      "portuguese_translation": "No fim das contas, a confiança é muito importante em qualquer relação.",
+      "usage_note": "Expressão de fechamento."
+    }
+  ],
+  "common_pitfall_pt": "Traduzir colocações do português palavra por palavra e quebrar a combinação natural.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “O comitê tomou uma decisão difícil depois de ouvir todas as partes.”?",
+      "options": [
+        "El comité tomó una decisión difícil tras escuchar a todas las partes.",
+        "La ponente hizo hincapié en la importancia de la transparencia.",
+        "A fin de cuentas, la confianza es muy importante en cualquier relación."
+      ],
+      "answer": "El comité tomó una decisión difícil tras escuchar a todas las partes.",
+      "acceptable_answers": [],
+      "hint_pt": "Colocação tomar una decisión.",
+      "explanation_pt": "El comité tomó una decisión difícil tras escuchar a todas las partes. = O comitê tomou uma decisão difícil depois de ouvir todas as partes.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a colocação no passado.",
+      "prompt": "El gobierno ___ una decisión importante.",
+      "options": [],
+      "answer": "tomó",
+      "acceptable_answers": [
+        "tomó",
+        "tomo"
+      ],
+      "hint_pt": "'Tomar una decisión' no passado (él) = tomó.",
+      "explanation_pt": "El gobierno tomó una decisión importante.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a colocação correta.",
+      "prompt": "Qual combinação soa natural em espanhol?",
+      "options": [
+        "tomar una decisión",
+        "hacer una decisión",
+        "realizar una decisión",
+        "dar una decisión"
+      ],
+      "answer": "tomar una decisión",
+      "acceptable_answers": [],
+      "hint_pt": "Decisões são 'tomadas' em espanhol: tomar una decisión.",
+      "explanation_pt": "tomar una decisión = tomar uma decisão.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "importancia",
+        "ponente",
+        "transparencia.",
+        "la",
+        "de",
+        "la",
+        "hizo",
+        "en",
+        "hincapié",
+        "La"
+      ],
+      "answer": "La ponente hizo hincapié en la importancia de la transparencia.",
+      "acceptable_answers": [],
+      "hint_pt": "Hacer hincapié = enfatizar.",
+      "explanation_pt": "La ponente hizo hincapié en la importancia de la transparencia. = A palestrante enfatizou a importância da transparência.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "No fim das contas, a confiança é muito importante em qualquer relação.",
+      "options": [],
+      "answer": "A fin de cuentas, la confianza es muy importante en cualquier relación.",
+      "acceptable_answers": [
+        "A fin de cuentas, la confianza es muy importante en cualquier relación."
+      ],
+      "hint_pt": "Expressão de fechamento.",
+      "explanation_pt": "A fin de cuentas, la confianza es muy importante en cualquier relación. = No fim das contas, a confiança é muito importante em qualquer relação.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "El comité tomó una decisión difícil tras escuchar a todas las partes.",
+      "acceptable_answers": [
+        "El comité tomó una decisión difícil tras escuchar a todas las partes."
+      ],
+      "hint_pt": "Colocação tomar una decisión.",
+      "explanation_pt": "El comité tomó una decisión difícil tras escuchar a todas las partes. = O comitê tomou uma decisão difícil depois de ouvir todas as partes.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "El comité tomó una decisión difícil tras escuchar a todas las partes."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a ênfase formal.",
+      "prompt": "La directora hizo ___ en la calidad.",
+      "options": [],
+      "answer": "hincapié",
+      "acceptable_answers": [
+        "hincapié",
+        "hincapie"
+      ],
+      "hint_pt": "Hacer hincapié = enfatizar.",
+      "explanation_pt": "La directora hizo hincapié en la calidad.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

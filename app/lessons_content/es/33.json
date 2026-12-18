@@ -1,0 +1,145 @@
+{
+  "title": "Inversión, Oraciones Escindidas y Énfasis",
+  "explanation_pt": "Objetivo: usar inversão e estruturas escindidas para ênfase e registro formal.\nRegra: depois de 'nunca', 'rara vez' e 'no solo', inverta sujeito e verbo; destaque com 'lo que más me sorprendió fue...' e 'fue... el que...'; reforce com 'sí que'.\nErro comum: manter a ordem normal depois de 'nunca' e não completar 'no solo... sino que'.",
+  "examples": [
+    {
+      "target_sentence": "Nunca había visto una acogida tan cálida.",
+      "portuguese_translation": "Eu nunca tinha visto uma acolhida tão calorosa.",
+      "usage_note": "Inversão com nunca."
+    },
+    {
+      "target_sentence": "Lo que más me sorprendió fue la sinceridad del equipo.",
+      "portuguese_translation": "O que mais me surpreendeu foi a sinceridade da equipe.",
+      "usage_note": "Oração escindida."
+    },
+    {
+      "target_sentence": "No solo redujeron costes, sino que también mejoraron la calidad.",
+      "portuguese_translation": "Não só reduziram custos, mas também melhoraram a qualidade.",
+      "usage_note": "Correlação enfática."
+    }
+  ],
+  "common_pitfall_pt": "Esquecer a inversão após advérbios negativos e truncar a correlação 'no solo... sino que'.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Eu nunca tinha visto uma acolhida tão calorosa.”?",
+      "options": [
+        "Nunca había visto una acogida tan cálida.",
+        "Lo que más me sorprendió fue la sinceridad del equipo.",
+        "No solo redujeron costes, sino que también mejoraron la calidad."
+      ],
+      "answer": "Nunca había visto una acogida tan cálida.",
+      "acceptable_answers": [],
+      "hint_pt": "Inversão com nunca.",
+      "explanation_pt": "Nunca había visto una acogida tan cálida. = Eu nunca tinha visto uma acolhida tão calorosa.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a inversão.",
+      "prompt": "___ he visto algo parecido.",
+      "options": [],
+      "answer": "Nunca",
+      "acceptable_answers": [
+        "Nunca"
+      ],
+      "hint_pt": "Advérbio negativo no início pede inversão.",
+      "explanation_pt": "Nunca he visto algo parecido.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a oração escindida que enfatiza a razão do sucesso.",
+      "prompt": "Qual opção destaca a constância como explicação?",
+      "options": [
+        "Lo que explica el éxito es la constancia.",
+        "La constancia explica el éxito.",
+        "El éxito es constante.",
+        "Constancia y éxito."
+      ],
+      "answer": "Lo que explica el éxito es la constancia.",
+      "acceptable_answers": [],
+      "hint_pt": "A estrutura 'lo que... es...' focaliza a informação.",
+      "explanation_pt": "Lo que explica... es... = O que explica... é...",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "la",
+        "equipo.",
+        "que",
+        "del",
+        "sinceridad",
+        "sorprendió",
+        "Lo",
+        "más",
+        "fue",
+        "me"
+      ],
+      "answer": "Lo que más me sorprendió fue la sinceridad del equipo.",
+      "acceptable_answers": [],
+      "hint_pt": "Oração escindida.",
+      "explanation_pt": "Lo que más me sorprendió fue la sinceridad del equipo. = O que mais me surpreendeu foi a sinceridade da equipe.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Não só reduziram custos, mas também melhoraram a qualidade.",
+      "options": [],
+      "answer": "No solo redujeron costes, sino que también mejoraron la calidad.",
+      "acceptable_answers": [
+        "No solo redujeron costes, sino que también mejoraron la calidad."
+      ],
+      "hint_pt": "Correlação enfática.",
+      "explanation_pt": "No solo redujeron costes, sino que también mejoraron la calidad. = Não só reduziram custos, mas também melhoraram a qualidade.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Nunca había visto una acogida tan cálida.",
+      "acceptable_answers": [
+        "Nunca había visto una acogida tan cálida."
+      ],
+      "hint_pt": "Inversão com nunca.",
+      "explanation_pt": "Nunca había visto una acogida tan cálida. = Eu nunca tinha visto uma acolhida tão calorosa.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Nunca había visto una acogida tan cálida."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a correlação enfática.",
+      "prompt": "No solo es útil, ___ que también es económico.",
+      "options": [],
+      "answer": "sino",
+      "acceptable_answers": [
+        "sino"
+      ],
+      "hint_pt": "A correlação é 'no solo... sino que...'.",
+      "explanation_pt": "No solo es útil, sino que también es económico.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

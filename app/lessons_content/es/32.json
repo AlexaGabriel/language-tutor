@@ -1,0 +1,148 @@
+{
+  "title": "Mini repaso: Sociedad y Persuasión",
+  "explanation_pt": "Objetivo: revisar sociedade, mídia e persuasão numa missão integrada.\nRegra: atribua dados com 'según', use voz passiva, equilibre com 'por un lado... por otro' e proponha com '¿Qué te parece si...?'.\nErro comum: afirmar sem fonte e defender uma opinião sem considerar a outra parte.",
+  "examples": [
+    {
+      "target_sentence": "Según el informe, se han reducido las emisiones en varias ciudades.",
+      "portuguese_translation": "Segundo o relatório, as emissões foram reduzidas em várias cidades.",
+      "usage_note": "Atribuição + passiva com se."
+    },
+    {
+      "target_sentence": "Por un lado, la medida es popular; por otro, genera dudas entre expertos.",
+      "portuguese_translation": "Por um lado, a medida é popular; por outro, gera dúvidas entre especialistas.",
+      "usage_note": "Equilíbrio de perspectivas."
+    },
+    {
+      "target_sentence": "Te propongo revisar los datos antes de tomar una decisión.",
+      "portuguese_translation": "Proponho revisarmos os dados antes de tomar uma decisão.",
+      "usage_note": "Proposta diplomática."
+    }
+  ],
+  "common_pitfall_pt": "Fazer afirmações absolutas sobre temas sociais sem fonte nem contraponto.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Segundo o relatório, as emissões foram reduzidas em várias cidades.”?",
+      "options": [
+        "Según el informe, se han reducido las emisiones en varias ciudades.",
+        "Por un lado, la medida es popular; por otro, genera dudas entre expertos.",
+        "Te propongo revisar los datos antes de tomar una decisión."
+      ],
+      "answer": "Según el informe, se han reducido las emisiones en varias ciudades.",
+      "acceptable_answers": [],
+      "hint_pt": "Atribuição + passiva com se.",
+      "explanation_pt": "Según el informe, se han reducido las emisiones en varias ciudades. = Segundo o relatório, as emissões foram reduzidas em várias cidades.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a passiva com se.",
+      "prompt": "Según el informe, se ___ reducido las emisiones.",
+      "options": [],
+      "answer": "han",
+      "acceptable_answers": [
+        "han"
+      ],
+      "hint_pt": "Sujeito plural 'emisiones' pede 'han'.",
+      "explanation_pt": "Según el informe, se han reducido las emisiones.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase que atribui a informação a uma fonte.",
+      "prompt": "Qual afirmação é mais verificável?",
+      "options": [
+        "Según el informe, la medida funciona.",
+        "Creo que la medida funciona.",
+        "La medida funciona siempre.",
+        "Todo el mundo dice que funciona."
+      ],
+      "answer": "Según el informe, la medida funciona.",
+      "acceptable_answers": [],
+      "hint_pt": "'Según el informe' dá uma fonte explícita.",
+      "explanation_pt": "Según el informe = Segundo o relatório.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "por",
+        "popular;",
+        "lado,",
+        "entre",
+        "Por",
+        "es",
+        "dudas",
+        "medida",
+        "un",
+        "expertos.",
+        "genera",
+        "la",
+        "otro,"
+      ],
+      "answer": "Por un lado, la medida es popular; por otro, genera dudas entre expertos.",
+      "acceptable_answers": [],
+      "hint_pt": "Equilíbrio de perspectivas.",
+      "explanation_pt": "Por un lado, la medida es popular; por otro, genera dudas entre expertos. = Por um lado, a medida é popular; por outro, gera dúvidas entre especialistas.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Proponho revisarmos os dados antes de tomar uma decisão.",
+      "options": [],
+      "answer": "Te propongo revisar los datos antes de tomar una decisión.",
+      "acceptable_answers": [
+        "Te propongo revisar los datos antes de tomar una decisión."
+      ],
+      "hint_pt": "Proposta diplomática.",
+      "explanation_pt": "Te propongo revisar los datos antes de tomar una decisión. = Proponho revisarmos os dados antes de tomar uma decisão.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Según el informe, se han reducido las emisiones en varias ciudades.",
+      "acceptable_answers": [
+        "Según el informe, se han reducido las emisiones en varias ciudades."
+      ],
+      "hint_pt": "Atribuição + passiva com se.",
+      "explanation_pt": "Según el informe, se han reducido las emisiones en varias ciudades. = Segundo o relatório, as emissões foram reduzidas em várias cidades.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Según el informe, se han reducido las emisiones en varias ciudades."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a proposta diplomática.",
+      "prompt": "¿Qué te ___ revisar los datos?",
+      "options": [],
+      "answer": "parece",
+      "acceptable_answers": [
+        "parece"
+      ],
+      "hint_pt": "¿Qué te parece...? = O que você acha...?",
+      "explanation_pt": "¿Qué te parece revisar los datos?",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

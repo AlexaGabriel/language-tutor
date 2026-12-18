@@ -3,12 +3,15 @@ import json
 import tempfile
 import threading
 import random
+from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import quote_plus
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ValidationError
+
+from app.shared.errors import OllamaServiceError
 
 from app import database as _database
 from app.bootstrap import build_container
@@ -49,9 +52,21 @@ from app.platform.audio.adapters import voices_available
 settings = get_settings()
 container = build_container(settings)
 _database.DB_PATH = str(settings.db_path)  # camada legada de persistência lê este global
-init_db()
-app = FastAPI(title="Personal AI Language Tutor")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Personal AI Language Tutor", lifespan=lifespan)
 app.state.container = container
+
+
+@app.exception_handler(OllamaServiceError)
+async def ollama_service_handler(_request, exc: OllamaServiceError):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
 STATIC_DIR = settings.static_dir
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(flashcards_router)
@@ -503,7 +518,7 @@ def start_lesson_route(module_id: int):
 
     try:
         _ensure_lesson_board(module)
-    except (ValueError, ValidationError) as error:
+    except (ValueError, ValidationError, OllamaServiceError) as error:
         raise HTTPException(
             status_code=503,
             detail=f"Não foi possível gerar a aula agora: {error}",
@@ -705,10 +720,10 @@ def regenerate_lesson_route(module_id: int):
         raise HTTPException(status_code=400, detail="Esta aula ainda está bloqueada.")
     try:
         board = generate_lesson_board(module).model_dump()
-    except (ValueError, ValidationError) as error:
+    except (ValueError, ValidationError, OllamaServiceError) as error:
         raise HTTPException(
             status_code=503,
-            detail=f"Não foi possível gerar a aula agora: {error}",
+            detail=f"Não foi possível preparar a aula agora: {error}",
         )
     save_lesson_board(module_id, board)
     update_module_progress(

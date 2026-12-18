@@ -39,6 +39,7 @@ from app.database import (
 from app.config import get_settings
 from app.dictionary import translate_offline, translate_argos, store_cache
 from app.platform.ai.client import default_client as _default_ollama_client
+from app.shared.errors import OllamaServiceError
 
 _ollama_client = _default_ollama_client()
 from app.shared.normalization import normalize_answer  # noqa: F401  (re-export legado)
@@ -334,7 +335,20 @@ def build_memory_context(lang_code: str, query: str, limit: int = 6) -> str:
     return "Relevant long-term memory about the student:\n" + "\n".join(lines)
 
 def _ollama_json(messages: list[dict], schema: dict, temperature: float) -> dict:
-    return _ollama_client.chat_json(messages, schema, temperature)
+    try:
+        return _ollama_client.chat_json(messages, schema, temperature)
+    except OllamaServiceError:
+        raise
+    except ollama.ResponseError as error:
+        raise OllamaServiceError(
+            "Ollama retornou um erro. Confirme que o modelo existe (`ollama pull <modelo>`) e que o serviço está rodando."
+        ) from error
+    except ValueError as error:
+        raise OllamaServiceError("O modelo não retornou uma resposta JSON válida.") from error
+    except Exception as error:
+        raise OllamaServiceError(
+            "Ollama não está respondendo. Inicie o serviço (`ollama serve`) e verifique sua conexão."
+        ) from error
 
 def extract_and_store_memories(lang_code: str, recent_messages: list[dict], source: str = "chat"):
     if not recent_messages:
@@ -444,7 +458,7 @@ Memory rules:
 
     if lang_code == "en":
         return f"""
-You are an expert, adaptive English tutor helping a Brazilian software developer.
+You are an expert, adaptive English tutor helping a {get_settings().tutor_user_profile}.
 Current Scenario/Theme: {scenario_info['label']}. {scenario_info['en_prompt']}
 Current Level: {lvl_info['label']}.
 Pedagogical Rule: {lvl_info['en_rules']}
@@ -459,7 +473,7 @@ General Rules:
 """
     else:
         return f"""
-Eres un tutor experto y adaptable de español ayudando a un desarrollador de software brasileño.
+Eres un tutor experto y adaptable de español ayudando a un {get_settings().tutor_user_profile_es}.
 Escenario/Tema Actual: {scenario_info['label']}. {scenario_info['es_prompt']}
 Nivel Actual: {lvl_info['label']}.
 Regla Pedagógica: {lvl_info['es_rules']}
@@ -1072,6 +1086,8 @@ def generate_lesson_board(module: dict, allow_fallback: bool = True) -> LessonBo
             0.3,
             lambda payload: _validate_theory(_repair_theory(payload, module)),
         )
+    except OllamaServiceError:
+        raise
     except Exception:
         if not allow_fallback:
             raise
@@ -1114,6 +1130,8 @@ def generate_lesson_board(module: dict, allow_fallback: bool = True) -> LessonBo
         )
         activities = _postprocess_activities(activities_data.get("activities") or [], module["id"])
         consolidation = str(activities_data.get("consolidation_prompt", "")).strip()
+    except OllamaServiceError:
+        raise
     except Exception:
         activities = None
         consolidation = ""

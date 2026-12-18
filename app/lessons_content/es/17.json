@@ -1,0 +1,144 @@
+{
+  "title": "Pretérito Perfecto vs Indefinido",
+  "explanation_pt": "Objetivo: diferenciar experiências de vida de ações concluídas com marcadores temporais.\nRegra: 'hoy', 'esta semana', 'ya', 'todavía no' pedem pretérito perfecto (he/has/ha + participio); 'ayer', 'anoche', 'el año pasado' pedem indefinido. Partícipios irregulares: hecho, visto, escrito, dicho.\nErro comum: misturar marcadores, como 'he ido ayer', ou escrever 'he escribido'.",
+  "examples": [
+    {
+      "target_sentence": "Este mes he terminado dos proyectos importantes.",
+      "portuguese_translation": "Neste mês eu terminei dois projetos importantes.",
+      "usage_note": "Período ainda aberto pede pretérito perfecto."
+    },
+    {
+      "target_sentence": "La semana pasada presenté el informe al equipo.",
+      "portuguese_translation": "Na semana passada apresentei o relatório à equipe.",
+      "usage_note": "Ação concluída pede indefinido."
+    },
+    {
+      "target_sentence": "¿Has estado alguna vez en Argentina?",
+      "portuguese_translation": "Você já esteve alguma vez na Argentina?",
+      "usage_note": "Experiência de vida."
+    }
+  ],
+  "common_pitfall_pt": "Misturar 'hoy/esta semana' com indefinido e errar particípios irregulares.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Neste mês eu terminei dois projetos importantes.”?",
+      "options": [
+        "Este mes he terminado dos proyectos importantes.",
+        "La semana pasada presenté el informe al equipo.",
+        "¿Has estado alguna vez en Argentina?"
+      ],
+      "answer": "Este mes he terminado dos proyectos importantes.",
+      "acceptable_answers": [],
+      "hint_pt": "Período ainda aberto pede pretérito perfecto.",
+      "explanation_pt": "Este mes he terminado dos proyectos importantes. = Neste mês eu terminei dois projetos importantes.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete com o particípio irregular de 'hacer'.",
+      "prompt": "¿Has ___ la tarea?",
+      "options": [],
+      "answer": "hecho",
+      "acceptable_answers": [
+        "hecho"
+      ],
+      "hint_pt": "'Hacer' faz 'hecho'.",
+      "explanation_pt": "¿Has hecho la tarea?",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o marcador compatível com o pretérito perfecto.",
+      "prompt": "___ he visto a Lena en el centro.",
+      "options": [
+        "Hoy",
+        "Ayer",
+        "Anoche",
+        "La semana pasada"
+      ],
+      "answer": "Hoy",
+      "acceptable_answers": [],
+      "hint_pt": "'Hoy' é um período ainda aberto.",
+      "explanation_pt": "Hoy he visto a Lena = Hoje vi a Lena.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "pasada",
+        "informe",
+        "La",
+        "el",
+        "semana",
+        "presenté",
+        "equipo.",
+        "al"
+      ],
+      "answer": "La semana pasada presenté el informe al equipo.",
+      "acceptable_answers": [],
+      "hint_pt": "Ação concluída pede indefinido.",
+      "explanation_pt": "La semana pasada presenté el informe al equipo. = Na semana passada apresentei o relatório à equipe.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Você já esteve alguma vez na Argentina?",
+      "options": [],
+      "answer": "¿Has estado alguna vez en Argentina?",
+      "acceptable_answers": [
+        "¿Has estado alguna vez en Argentina?"
+      ],
+      "hint_pt": "Experiência de vida.",
+      "explanation_pt": "¿Has estado alguna vez en Argentina? = Você já esteve alguma vez na Argentina?",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Este mes he terminado dos proyectos importantes.",
+      "acceptable_answers": [
+        "Este mes he terminado dos proyectos importantes."
+      ],
+      "hint_pt": "Período ainda aberto pede pretérito perfecto.",
+      "explanation_pt": "Este mes he terminado dos proyectos importantes. = Neste mês eu terminei dois projetos importantes.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Este mes he terminado dos proyectos importantes."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Conjugue no indefinido com marcador fechado.",
+      "prompt": "El año pasado ___ (viajar) a Perú.",
+      "options": [],
+      "answer": "viajé",
+      "acceptable_answers": [
+        "viajé",
+        "viaje"
+      ],
+      "hint_pt": "Verbo regular em -ar na primeira pessoa.",
+      "explanation_pt": "El año pasado viajé a Perú.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

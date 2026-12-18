@@ -1,0 +1,147 @@
+{
+  "title": "Nominalización, Cohesión y Cláusulas Complejas",
+  "explanation_pt": "Objetivo: produzir discurso coeso com nominalização, orações complexas e referência precisa.\nRegra: transforme ações em substantivos ('la implementación de...'), use 'el hecho de que + subjuntivo', relativas com 'cuyo/cuya' e conectores como 'a medida que' e 'siempre que'.\nErro comum: repetir substantivos em vez de usar relativos e não concordar 'cuyo' com o possuído.",
+  "examples": [
+    {
+      "target_sentence": "La implementación de nuevas medidas exige una evaluación rigurosa.",
+      "portuguese_translation": "A implementação de novas medidas exige uma avaliação rigorosa.",
+      "usage_note": "Nominalização com implementación."
+    },
+    {
+      "target_sentence": "El hecho de que los datos sean públicos facilita la transparencia.",
+      "portuguese_translation": "O fato de os dados serem públicos facilita a transparência.",
+      "usage_note": "Cláusula nominal com subjuntivo."
+    },
+    {
+      "target_sentence": "La propuesta, cuya viabilidad aún se estudia, podría aprobarse en junio.",
+      "portuguese_translation": "A proposta, cuja viabilidade ainda está sendo estudada, poderia ser aprovada em junho.",
+      "usage_note": "Relativa com cuyo/cuya."
+    }
+  ],
+  "common_pitfall_pt": "Repetir a mesma palavra em cadeia e errar a concordância de 'cuyo/cuya'.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “A implementação de novas medidas exige uma avaliação rigorosa.”?",
+      "options": [
+        "La implementación de nuevas medidas exige una evaluación rigurosa.",
+        "El hecho de que los datos sean públicos facilita la transparencia.",
+        "La propuesta, cuya viabilidad aún se estudia, podría aprobarse en junio."
+      ],
+      "answer": "La implementación de nuevas medidas exige una evaluación rigurosa.",
+      "acceptable_answers": [],
+      "hint_pt": "Nominalização com implementación.",
+      "explanation_pt": "La implementación de nuevas medidas exige una evaluación rigurosa. = A implementação de novas medidas exige uma avaliação rigorosa.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a nominalização.",
+      "prompt": "La ___ de la ley generó debate.",
+      "options": [],
+      "answer": "aprobación",
+      "acceptable_answers": [
+        "aprobación",
+        "aprobacion"
+      ],
+      "hint_pt": "Aprovar -> aprobación.",
+      "explanation_pt": "La aprobación de la ley generó debate.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha o relativo que concorda com 'propuesta' (feminino singular).",
+      "prompt": "Qual forma de 'cuyo' completa a frase?",
+      "options": [
+        "cuya",
+        "cuyo",
+        "cuyos",
+        "cuyas"
+      ],
+      "answer": "cuya",
+      "acceptable_answers": [],
+      "hint_pt": "'Cuyo' concorda com o substantivo possuído: viabilidad (feminino).",
+      "explanation_pt": "cuya viabilidad = cuja viabilidade.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "de",
+        "transparencia.",
+        "datos",
+        "la",
+        "hecho",
+        "facilita",
+        "los",
+        "que",
+        "El",
+        "públicos",
+        "sean"
+      ],
+      "answer": "El hecho de que los datos sean públicos facilita la transparencia.",
+      "acceptable_answers": [],
+      "hint_pt": "Cláusula nominal com subjuntivo.",
+      "explanation_pt": "El hecho de que los datos sean públicos facilita la transparencia. = O fato de os dados serem públicos facilita a transparência.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "A proposta, cuja viabilidade ainda está sendo estudada, poderia ser aprovada em junho.",
+      "options": [],
+      "answer": "La propuesta, cuya viabilidad aún se estudia, podría aprobarse en junio.",
+      "acceptable_answers": [
+        "La propuesta, cuya viabilidad aún se estudia, podría aprobarse en junio."
+      ],
+      "hint_pt": "Relativa com cuyo/cuya.",
+      "explanation_pt": "La propuesta, cuya viabilidad aún se estudia, podría aprobarse en junio. = A proposta, cuja viabilidade ainda está sendo estudada, poderia ser aprovada em junho.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "La implementación de nuevas medidas exige una evaluación rigurosa.",
+      "acceptable_answers": [
+        "La implementación de nuevas medidas exige una evaluación rigurosa."
+      ],
+      "hint_pt": "Nominalização com implementación.",
+      "explanation_pt": "La implementación de nuevas medidas exige una evaluación rigurosa. = A implementação de novas medidas exige uma avaliação rigorosa.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "La implementación de nuevas medidas exige una evaluación rigurosa."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a cláusula temporal no passado.",
+      "prompt": "A medida que ___ (pasar) los años, la tecnología cambió.",
+      "options": [],
+      "answer": "pasaban",
+      "acceptable_answers": [
+        "pasaban"
+      ],
+      "hint_pt": "A medida que + ação em andamento no passado = imperfecto.",
+      "explanation_pt": "A medida que pasaban los años, la tecnología cambió.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

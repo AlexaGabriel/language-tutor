@@ -1,0 +1,146 @@
+{
+  "title": "Conectores Avanzados, Atenuación y Énfasis",
+  "explanation_pt": "Objetivo: conectar argumentos complexos e modular a certeza com conectores avançados.\nRegra: 'no obstante', 'dado que', 'asimismo', 'en consecuencia', 'a pesar de'; atenue com 'al parecer', 'probablemente', 'podría decirse que'.\nErro comum: repetir 'pero' e 'también' em texto formal e afirmar com certeza excessiva.",
+  "examples": [
+    {
+      "target_sentence": "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares.",
+      "portuguese_translation": "Os dados são limitados; no entanto, permitem extrair conclusões preliminares.",
+      "usage_note": "Contraste formal."
+    },
+    {
+      "target_sentence": "Dado que el plazo es corto, conviene priorizar las tareas críticas.",
+      "portuguese_translation": "Dado que o prazo é curto, convém priorizar as tarefas críticas.",
+      "usage_note": "Causa formal com dado que."
+    },
+    {
+      "target_sentence": "Al parecer, la propuesta podría recibir más apoyo del esperado.",
+      "portuguese_translation": "Ao que parece, a proposta poderia receber mais apoio do que o esperado.",
+      "usage_note": "Atenuação com al parecer e condicional."
+    }
+  ],
+  "common_pitfall_pt": "Usar conectores básicos em registro formal e não atenuar afirmações fortes.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Os dados são limitados; no entanto, permitem extrair conclusões preliminares.”?",
+      "options": [
+        "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares.",
+        "Dado que el plazo es corto, conviene priorizar las tareas críticas.",
+        "Al parecer, la propuesta podría recibir más apoyo del esperado."
+      ],
+      "answer": "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares.",
+      "acceptable_answers": [],
+      "hint_pt": "Contraste formal.",
+      "explanation_pt": "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares. = Os dados são limitados; no entanto, permitem extrair conclusões preliminares.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete o conector causal formal.",
+      "prompt": "___ que el presupuesto es limitado, debemos elegir bien.",
+      "options": [],
+      "answer": "Dado",
+      "acceptable_answers": [
+        "Dado"
+      ],
+      "hint_pt": "Dado que = dado que.",
+      "explanation_pt": "Dado que el presupuesto es limitado, debemos elegir bien.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase que atenua a afirmação.",
+      "prompt": "Qual opção soa mais cautelosa?",
+      "options": [
+        "Podría decirse que el plan funciona.",
+        "El plan funciona sin duda.",
+        "El plan funciona siempre.",
+        "El plan funciona perfectamente."
+      ],
+      "answer": "Podría decirse que el plan funciona.",
+      "acceptable_answers": [],
+      "hint_pt": "'Podría decirse que' reduz a certeza.",
+      "explanation_pt": "Podría decirse que = Poderia se dizer que.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "corto,",
+        "tareas",
+        "el",
+        "que",
+        "es",
+        "las",
+        "Dado",
+        "plazo",
+        "priorizar",
+        "críticas.",
+        "conviene"
+      ],
+      "answer": "Dado que el plazo es corto, conviene priorizar las tareas críticas.",
+      "acceptable_answers": [],
+      "hint_pt": "Causa formal com dado que.",
+      "explanation_pt": "Dado que el plazo es corto, conviene priorizar las tareas críticas. = Dado que o prazo é curto, convém priorizar as tarefas críticas.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Ao que parece, a proposta poderia receber mais apoio do que o esperado.",
+      "options": [],
+      "answer": "Al parecer, la propuesta podría recibir más apoyo del esperado.",
+      "acceptable_answers": [
+        "Al parecer, la propuesta podría recibir más apoyo del esperado."
+      ],
+      "hint_pt": "Atenuação com al parecer e condicional.",
+      "explanation_pt": "Al parecer, la propuesta podría recibir más apoyo del esperado. = Ao que parece, a proposta poderia receber mais apoio do que o esperado.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares.",
+      "acceptable_answers": [
+        "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares."
+      ],
+      "hint_pt": "Contraste formal.",
+      "explanation_pt": "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares. = Os dados são limitados; no entanto, permitem extrair conclusões preliminares.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Los datos son limitados; no obstante, permiten extraer conclusiones preliminares."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o conector formal de contraste.",
+      "prompt": "La idea es buena; ___, falta financiación.",
+      "options": [],
+      "answer": "no obstante",
+      "acceptable_answers": [
+        "no obstante"
+      ],
+      "hint_pt": "Duas palavras para 'no entanto' em registro formal.",
+      "explanation_pt": "La idea es buena; no obstante, falta financiación.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

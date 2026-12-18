@@ -1,0 +1,147 @@
+{
+  "title": "Direcciones en la Ciudad",
+  "explanation_pt": "Objetivo: pedir e dar direções, localizar lugares e entender instruções básicas.\nRegra: '¿Dónde está...?' para localizar; 'siga derecho', 'gire a la derecha/izquierda', 'cruce la calle' e 'está frente a / cerca de / lejos de' para orientar.\nErro comum: trocar 'derecha' (direita) por 'derecho' (reto) ou perguntar '¿Dónde es?'.",
+  "examples": [
+    {
+      "target_sentence": "¿Dónde está la estación de metro?",
+      "portuguese_translation": "Onde fica a estação de metrô?",
+      "usage_note": "Localização com estar."
+    },
+    {
+      "target_sentence": "Siga derecho y gire a la derecha en la plaza.",
+      "portuguese_translation": "Siga reto e vire à direita na praça.",
+      "usage_note": "Instrução de direção."
+    },
+    {
+      "target_sentence": "El banco está frente al supermercado.",
+      "portuguese_translation": "O banco fica bem em frente ao supermercado.",
+      "usage_note": "Localização com 'frente a'."
+    }
+  ],
+  "common_pitfall_pt": "Confundir 'derecho' (em frente) com 'derecha' (à direita) e usar '¿Dónde es?'.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Onde fica a estação de metrô?”?",
+      "options": [
+        "¿Dónde está la estación de metro?",
+        "Siga derecho y gire a la derecha en la plaza.",
+        "El banco está frente al supermercado."
+      ],
+      "answer": "¿Dónde está la estación de metro?",
+      "acceptable_answers": [],
+      "hint_pt": "Localização com estar.",
+      "explanation_pt": "¿Dónde está la estación de metro? = Onde fica a estação de metrô?",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a pergunta de localização.",
+      "prompt": "¿Dónde ___ la farmácia?",
+      "options": [],
+      "answer": "está",
+      "acceptable_answers": [
+        "está",
+        "esta"
+      ],
+      "hint_pt": "Para lugar use o verbo 'estar'.",
+      "explanation_pt": "¿Dónde está la farmácia?",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a instrução para virar à esquerda.",
+      "prompt": "Você precisa virar à esquerda. Qual frase usa o espanhol correto?",
+      "options": [
+        "Gire a la izquierda.",
+        "Gire a la derecha.",
+        "Siga derecho.",
+        "Cruce la calle."
+      ],
+      "answer": "Gire a la izquierda.",
+      "acceptable_answers": [],
+      "hint_pt": "Esquerda em espanhol é 'izquierda'.",
+      "explanation_pt": "Gire a la izquierda = Vire à esquerda.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "en",
+        "a",
+        "plaza.",
+        "derecha",
+        "derecho",
+        "la",
+        "gire",
+        "y",
+        "la",
+        "Siga"
+      ],
+      "answer": "Siga derecho y gire a la derecha en la plaza.",
+      "acceptable_answers": [],
+      "hint_pt": "Instrução de direção.",
+      "explanation_pt": "Siga derecho y gire a la derecha en la plaza. = Siga reto e vire à direita na praça.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "O banco fica bem em frente ao supermercado.",
+      "options": [],
+      "answer": "El banco está frente al supermercado.",
+      "acceptable_answers": [
+        "El banco está frente al supermercado."
+      ],
+      "hint_pt": "Localização com 'frente a'.",
+      "explanation_pt": "El banco está frente al supermercado. = O banco fica bem em frente ao supermercado.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "¿Dónde está la estación de metro?",
+      "acceptable_answers": [
+        "¿Dónde está la estación de metro?"
+      ],
+      "hint_pt": "Localização com estar.",
+      "explanation_pt": "¿Dónde está la estación de metro? = Onde fica a estação de metrô?",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "¿Dónde está la estación de metro?"
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a instrução de atravessar a rua.",
+      "prompt": "___ la calle y siga derecho.",
+      "options": [],
+      "answer": "Cruce",
+      "acceptable_answers": [
+        "Cruce",
+        "cruce"
+      ],
+      "hint_pt": "Imperativo formal de 'cruzar'.",
+      "explanation_pt": "Cruce la calle y siga derecho.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

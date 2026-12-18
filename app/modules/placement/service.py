@@ -37,17 +37,21 @@ def _default_tts(text: str, lang_code: str, level: str) -> str:
     return synthesize_base64_wav(text, lang_code, level)
 
 
-def judge_writing(prompt_en: str, text: str) -> PlacementWritingEvaluation:
+LANGUAGE_NAMES = {"en": "English", "es": "Spanish"}
+
+
+def judge_writing(prompt_target: str, text: str, lang_code: str = "en") -> PlacementWritingEvaluation:
     """Juiz CEFR da escrita aberta (rubrica 0–5 por critério)."""
     from app.platform.ai.client import default_client
 
+    language_name = LANGUAGE_NAMES.get(lang_code, lang_code)
     prompt = f"""
-You are an expert English placement examiner. Assess the student's free writing
+You are an expert {language_name} placement examiner. Assess the student's free writing
 against the CEFR scale (A1 absolute beginner to C1 advanced). Judge the text on
 its own merits — do not reward length alone, but very short texts cannot show
 range, so they will naturally score low.
 
-Writing prompt shown to the student: "{prompt_en}"
+Writing prompt shown to the student: "{prompt_target}"
 Student text:
 \"\"\"
 {str(text or '').strip()[:2000]}
@@ -61,7 +65,7 @@ Rules:
 - 'explanation_pt': 1-2 sentences in Brazilian Portuguese naming the level and
   the single most important thing to improve.
 - 'corrected_excerpt': a short natural rewrite of one representative excerpt
-  of the student's text, in English (not a full rewrite).
+  of the student's text, in {language_name} (not a full rewrite).
 """
     data = default_client().chat_json(
         [{"role": "user", "content": prompt}],
@@ -77,9 +81,11 @@ Rules:
 
 
 def _require_bank_lang(lang_code: str) -> str:
-    if lang_code != "en":
+    seed = load_seed()
+    languages = seed.get("languages") or ["en"]
+    if lang_code not in languages:
         raise ValidationAppError(
-            "O teste de nível está disponível para inglês; o banco de espanhol ainda não existe."
+            f"O teste de nível não está disponível para o idioma '{lang_code}'."
         )
     return lang_code
 
@@ -105,8 +111,14 @@ class PlacementService:
     def start_test(self, lang_code: str) -> dict:
         _require_bank_lang(lang_code)
         seed = load_seed()
-        drawn = domain.plan_test(seed["questions"], rng=self._rng)
-        prompt = self._rng.choice(seed["writing_prompts"]) if self._rng else random.choice(seed["writing_prompts"])
+        drawn = domain.plan_test(seed["questions"], lang=lang_code, rng=self._rng)
+        prompts = [
+            prompt for prompt in seed["writing_prompts"]
+            if str(prompt.get("lang", "en")) == lang_code
+        ]
+        if not prompts:
+            raise ValidationAppError("Banco sem propostas de escrita para este idioma.")
+        prompt = self._rng.choice(prompts) if self._rng else random.choice(prompts)
 
         attempt_id = db.create_placement_attempt(
             lang_code,
@@ -140,8 +152,9 @@ class PlacementService:
             "questions": questions,
             "writing_prompt": {
                 "id": prompt["id"],
+                "lang": lang_code,
                 "prompt_pt": prompt.get("prompt_pt", ""),
-                "prompt_en": prompt.get("prompt_en", ""),
+                "prompt_target": prompt.get(f"prompt_{lang_code}", ""),
             },
         }
 
@@ -159,24 +172,35 @@ class PlacementService:
         if question_id not in question_ids:
             raise ValidationAppError("Pergunta fora desta tentativa.")
         seed = load_seed()
-        item = next((q for q in seed["questions"] if str(q["id"]) == question_id), None)
+        item = next(
+            (
+                q for q in seed["questions"]
+                if str(q["id"]) == question_id
+                and str(q.get("lang", "en")) == lang_code
+            ),
+            None,
+        )
         if item is None or item.get("skill") != "listening":
             raise ValidationAppError("Esta pergunta não tem áudio.")
 
-        if question_id not in _audio_cache:
+        cache_key = f"{lang_code}:{question_id}"
+        if cache_key not in _audio_cache:
             try:
                 audio = self._tts(item.get("audio_text", ""), lang_code, item["level"])
             except Exception:
                 audio = ""
             if audio:
-                _audio_cache[question_id] = audio
-        return {"question_id": question_id, "audio_base64": _audio_cache.get(question_id, "")}
+                _audio_cache[cache_key] = audio
+        return {"question_id": question_id, "audio_base64": _audio_cache.get(cache_key, "")}
 
     # -- envio/correção ------------------------------------------------------
     def submit_test(self, req: PlacementSubmitRequest) -> dict:
         _require_bank_lang(req.lang)
         seed = load_seed()
-        by_id = {str(item["id"]): item for item in seed["questions"]}
+        by_id = {
+            str(item["id"]): item for item in seed["questions"]
+            if str(item.get("lang", "en")) == req.lang
+        }
 
         attempt = db.get_placement_attempt(req.attempt_id)
         if attempt is None or attempt.get("language") != req.lang:
@@ -189,7 +213,10 @@ class PlacementService:
             raise ValidationAppError("Tentativa inválida: nenhuma pergunta vinculada.")
         writing_prompt_id = str(plan.get("writing_prompt_id") or req.writing_prompt_id or "")
         prompt_by_id = {str(p["id"]): p for p in seed["writing_prompts"]}
-        prompt = prompt_by_id.get(writing_prompt_id) or {"id": writing_prompt_id, "prompt_en": ""}
+        prompt = prompt_by_id.get(writing_prompt_id) or {"id": writing_prompt_id, f"prompt_{req.lang}": ""}
+        if str(prompt.get("lang", "en")) != req.lang:
+            prompt = {"id": writing_prompt_id, f"prompt_{req.lang}": ""}
+        prompt_target = str(prompt.get(f"prompt_{req.lang}", ""))
 
         given: dict[str, str] = {}
         for answer in req.answers:
@@ -231,7 +258,7 @@ class PlacementService:
         writing_level = None
         if writing_text:
             try:
-                writing_evaluation = self._judge(prompt.get("prompt_en", ""), writing_text)
+                writing_evaluation = self._judge(prompt_target, writing_text, req.lang)
                 writing_level = writing_evaluation.level or None
             except Exception:
                 writing_evaluation = None

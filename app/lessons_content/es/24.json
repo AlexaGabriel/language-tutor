@@ -1,0 +1,144 @@
+{
+  "title": "Mini repaso: Trabajo e Historias",
+  "explanation_pt": "Objetivo: revisar trabalho, narrativas e opiniões numa missão curta.\nRegra: combine pretérito perfecto para experiência, imperfecto + indefinido para narrar, blocos profissionais e fórmulas de opinião.\nErro comum: misturar tempos sem marcador e dar opinião sem justificar com exemplo.",
+  "examples": [
+    {
+      "target_sentence": "He trabajado en varios equipos y sé adaptarme a los cambios.",
+      "portuguese_translation": "Trabalhei em várias equipes e sei me adaptar às mudanças.",
+      "usage_note": "Experiência + habilidade."
+    },
+    {
+      "target_sentence": "Ayer, mientras preparaba la presentación, me llamó el cliente.",
+      "portuguese_translation": "Ontem, enquanto eu preparava a apresentação, o cliente me ligou.",
+      "usage_note": "Narrativa com imperfecto e indefinido."
+    },
+    {
+      "target_sentence": "En mi opinión, debemos mejorar la comunicación interna.",
+      "portuguese_translation": "Na minha opinião, devemos melhorar a comunicação interna.",
+      "usage_note": "Opinião com proposta prática."
+    }
+  ],
+  "common_pitfall_pt": "Narrar sem contraste de tempos e opinar sem razão ou exemplo.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Trabalhei em várias equipes e sei me adaptar às mudanças.”?",
+      "options": [
+        "He trabajado en varios equipos y sé adaptarme a los cambios.",
+        "Ayer, mientras preparaba la presentación, me llamó el cliente.",
+        "En mi opinión, debemos mejorar la comunicación interna."
+      ],
+      "answer": "He trabajado en varios equipos y sé adaptarme a los cambios.",
+      "acceptable_answers": [],
+      "hint_pt": "Experiência + habilidade.",
+      "explanation_pt": "He trabajado en varios equipos y sé adaptarme a los cambios. = Trabalhei em várias equipes e sei me adaptar às mudanças.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a narrativa no imperfecto.",
+      "prompt": "Mientras ___ (preparar) el informe, recibí una llamada.",
+      "options": [],
+      "answer": "preparaba",
+      "acceptable_answers": [
+        "preparaba"
+      ],
+      "hint_pt": "Ação em andamento no passado pede imperfecto.",
+      "explanation_pt": "Mientras preparaba el informe, recibí una llamada.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase que expressa uma opinião respeitosa.",
+      "prompt": "Qual opção mantém um tom profissional?",
+      "options": [
+        "En mi opinión, deberíamos revisar el plan.",
+        "El plan es malísimo.",
+        "Tú no entiendes nada.",
+        "Haz lo que yo digo."
+      ],
+      "answer": "En mi opinión, deberíamos revisar el plan.",
+      "acceptable_answers": [],
+      "hint_pt": "Opinião profissional usa fórmula + sugestão.",
+      "explanation_pt": "En mi opinión = Na minha opinião.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "presentación,",
+        "preparaba",
+        "la",
+        "llamó",
+        "cliente.",
+        "me",
+        "Ayer,",
+        "el",
+        "mientras"
+      ],
+      "answer": "Ayer, mientras preparaba la presentación, me llamó el cliente.",
+      "acceptable_answers": [],
+      "hint_pt": "Narrativa com imperfecto e indefinido.",
+      "explanation_pt": "Ayer, mientras preparaba la presentación, me llamó el cliente. = Ontem, enquanto eu preparava a apresentação, o cliente me ligou.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "Na minha opinião, devemos melhorar a comunicação interna.",
+      "options": [],
+      "answer": "En mi opinión, debemos mejorar la comunicación interna.",
+      "acceptable_answers": [
+        "En mi opinión, debemos mejorar la comunicación interna."
+      ],
+      "hint_pt": "Opinião com proposta prática.",
+      "explanation_pt": "En mi opinión, debemos mejorar la comunicación interna. = Na minha opinião, devemos melhorar a comunicação interna.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "He trabajado en varios equipos y sé adaptarme a los cambios.",
+      "acceptable_answers": [
+        "He trabajado en varios equipos y sé adaptarme a los cambios."
+      ],
+      "hint_pt": "Experiência + habilidade.",
+      "explanation_pt": "He trabajado en varios equipos y sé adaptarme a los cambios. = Trabalhei em várias equipes e sei me adaptar às mudanças.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "He trabajado en varios equipos y sé adaptarme a los cambios."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete a concordância parcial.",
+      "prompt": "Tienes razón ___ parte, pero falta información.",
+      "options": [],
+      "answer": "en",
+      "acceptable_answers": [
+        "en"
+      ],
+      "hint_pt": "A expressão é 'tener razón en parte'.",
+      "explanation_pt": "Tienes razón en parte, pero falta información.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

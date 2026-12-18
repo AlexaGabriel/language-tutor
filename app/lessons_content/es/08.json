@@ -1,0 +1,142 @@
+{
+  "title": "Mini repaso: Presentaciones y Vida Diaria",
+  "explanation_pt": "Objetivo: integrar apresentação, rotina, números, preços e localização numa missão curta.\nRegra: combine 'Me llamo...', 'Vivo en...', 'Todos los días...', 'cuesta...' e 'está cerca de...' em frases completas.\nErro comum: dar respostas soltas, sem verbo, e esquecer a concordância de número e preço.",
+  "examples": [
+    {
+      "target_sentence": "Me llamo Ana y vivo en Valencia.",
+      "portuguese_translation": "Meu nome é Ana e eu moro em Valência.",
+      "usage_note": "Apresentação e moradia."
+    },
+    {
+      "target_sentence": "Todos los días desayuno a las ocho.",
+      "portuguese_translation": "Todos os dias eu tomo café da manhã às oito.",
+      "usage_note": "Rotina com presente do indicativo."
+    },
+    {
+      "target_sentence": "El autobús cuesta dos euros y para cerca del centro.",
+      "portuguese_translation": "O ônibus custa dois euros e para perto do centro.",
+      "usage_note": "Preço e localização."
+    }
+  ],
+  "common_pitfall_pt": "Responder com palavras soltas e não ligar apresentação, rotina e lugar.",
+  "activities": [
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase em espanhol que corresponde à tradução.",
+      "prompt": "Qual frase significa: “Meu nome é Ana e eu moro em Valência.”?",
+      "options": [
+        "Me llamo Ana y vivo en Valencia.",
+        "Todos los días desayuno a las ocho.",
+        "El autobús cuesta dos euros y para cerca del centro."
+      ],
+      "answer": "Me llamo Ana y vivo en Valencia.",
+      "acceptable_answers": [],
+      "hint_pt": "Apresentação e moradia.",
+      "explanation_pt": "Me llamo Ana y vivo en Valencia. = Meu nome é Ana e eu moro em Valência.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "practice",
+      "instruction_pt": "Complete a apresentação.",
+      "prompt": "Me ___ Lucía y vivo en Madrid.",
+      "options": [],
+      "answer": "llamo",
+      "acceptable_answers": [
+        "llamo"
+      ],
+      "hint_pt": "Verbo 'llamarse' na primeira pessoa.",
+      "explanation_pt": "Me llamo Lucía y vivo en Madrid.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    },
+    {
+      "kind": "multiple_choice",
+      "phase": "practice",
+      "instruction_pt": "Escolha a frase que descreve uma rotina diária.",
+      "prompt": "Qual opção apresenta um hábito no presente?",
+      "options": [
+        "Siempre desayuno en casa.",
+        "Ahora estoy en casa.",
+        "Ayer fui al cine.",
+        "Mañana viajaré."
+      ],
+      "answer": "Siempre desayuno en casa.",
+      "acceptable_answers": [],
+      "hint_pt": "Marcadores como 'siempre' e 'todos los días' pedem presente.",
+      "explanation_pt": "Siempre desayuno = Eu sempre tomo café da manhã.",
+      "success_criteria": "Escolher a opção correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "reorder",
+      "phase": "application",
+      "instruction_pt": "Ordene as palavras para formar a frase.",
+      "prompt": "Forme a frase em espanhol.",
+      "options": [
+        "las",
+        "días",
+        "ocho.",
+        "a",
+        "desayuno",
+        "los",
+        "Todos"
+      ],
+      "answer": "Todos los días desayuno a las ocho.",
+      "acceptable_answers": [],
+      "hint_pt": "Rotina com presente do indicativo.",
+      "explanation_pt": "Todos los días desayuno a las ocho. = Todos os dias eu tomo café da manhã às oito.",
+      "success_criteria": "Montar a frase na ordem correta.",
+      "audio_text": ""
+    },
+    {
+      "kind": "translate",
+      "phase": "application",
+      "instruction_pt": "Traduza para o espanhol.",
+      "prompt": "O ônibus custa dois euros e para perto do centro.",
+      "options": [],
+      "answer": "El autobús cuesta dos euros y para cerca del centro.",
+      "acceptable_answers": [
+        "El autobús cuesta dos euros y para cerca del centro."
+      ],
+      "hint_pt": "Preço e localização.",
+      "explanation_pt": "El autobús cuesta dos euros y para cerca del centro. = O ônibus custa dois euros e para perto do centro.",
+      "success_criteria": "Traduzir mantendo o sentido e a estrutura.",
+      "audio_text": ""
+    },
+    {
+      "kind": "listen",
+      "phase": "application",
+      "instruction_pt": "Ouça e escreva a frase.",
+      "prompt": "Listen and type.",
+      "options": [],
+      "answer": "Me llamo Ana y vivo en Valencia.",
+      "acceptable_answers": [
+        "Me llamo Ana y vivo en Valencia."
+      ],
+      "hint_pt": "Apresentação e moradia.",
+      "explanation_pt": "Me llamo Ana y vivo en Valencia. = Meu nome é Ana e eu moro em Valência.",
+      "success_criteria": "Escrever a frase ouvida.",
+      "audio_text": "Me llamo Ana y vivo en Valencia."
+    },
+    {
+      "kind": "fill_blank",
+      "phase": "review",
+      "instruction_pt": "Complete o preço.",
+      "prompt": "El billete ___ cinco euros.",
+      "options": [],
+      "answer": "cuesta",
+      "acceptable_answers": [
+        "cuesta"
+      ],
+      "hint_pt": "Verbo 'costar' para preço.",
+      "explanation_pt": "El billete cuesta cinco euros.",
+      "success_criteria": "Completar corretamente a lacuna.",
+      "audio_text": ""
+    }
+  ],
+  "consolidation_prompt": "Escribe dos frases propias con el patrón de hoy.",
+  "source": "authored-v1"
+}

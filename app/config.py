@@ -14,6 +14,8 @@ class Settings:
     ollama_model: str = "meu-tutor"
     ollama_host: str | None = None
     ollama_timeout_s: float = 300.0
+    tutor_user_profile: str = "student"
+    tutor_user_profile_es: str = "estudiante"
     whisper_model: str = "small"
     voices_dir: Path = PROJECT_ROOT / "voices"
     dictionary_db: Path = PROJECT_ROOT / "data" / "dictionary.db"
@@ -31,6 +33,8 @@ class Settings:
             ollama_model=os.environ.get("OLLAMA_MODEL", "meu-tutor"),
             ollama_host=os.environ.get("OLLAMA_HOST") or None,
             ollama_timeout_s=float(os.environ.get("OLLAMA_TIMEOUT_S", "300")),
+            tutor_user_profile=os.environ.get("TUTOR_USER_PROFILE", "student"),
+            tutor_user_profile_es=os.environ.get("TUTOR_USER_PROFILE_ES", "estudiante"),
             whisper_model=os.environ.get("WHISPER_MODEL", "small"),
             voices_dir=Path(os.environ.get("VOICES_DIR", str(root / "voices"))),
             dictionary_db=Path(os.environ.get("DICTIONARY_DB", str(root / "data" / "dictionary.db"))),

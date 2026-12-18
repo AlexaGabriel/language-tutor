@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sqlite3
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -23,8 +24,6 @@ from app import database
 from app.shared.normalization import loose_term, normalize_term  # noqa: F401  (re-export)
 
 from app.config import get_settings
-
-DICTIONARY_DB_PATH = get_settings().dictionary_db
 
 
 def context_hash(context: str) -> str:
@@ -61,13 +60,15 @@ def store_cache(lang: str, term: str, translation: str, source: str, context: st
 
 
 def lookup_dictionary_db(lang: str, term: str, db_path: Path | None = None) -> dict | None:
-    path = Path(db_path) if db_path else DICTIONARY_DB_PATH
+    path = Path(db_path) if db_path else get_settings().dictionary_db
     if not path.exists():
         return None
     exact = normalize_term(term)
     loose = loose_term(term)
     if not exact:
         return None
+    rows = []
+    conn = None
     try:
         conn = sqlite3.connect(str(path))
         conn.row_factory = sqlite3.Row
@@ -80,9 +81,11 @@ def lookup_dictionary_db(lang: str, term: str, db_path: Path | None = None) -> d
                 "SELECT translation, headword, pos, gloss FROM entries WHERE lang = ? AND term_loose = ? ORDER BY id",
                 (lang, loose),
             ).fetchall()
-        conn.close()
     except sqlite3.Error:
         return None
+    finally:
+        if conn is not None:
+            conn.close()
     if not rows:
         return None
     translations = []
@@ -164,79 +167,88 @@ def _open_text(path: Path):
 
 
 def build_dictionary_db(input_paths, out_path) -> dict:
-    """Constroi dictionary.db a partir de JSONL/JSONL.gz do Kaikki/Wiktextract."""
+    """Constroi dictionary.db de forma atômica a partir de JSONL/JSONL.gz."""
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    if out.exists():
-        out.unlink()
-    conn = sqlite3.connect(str(out))
-    conn.execute(
-        """CREATE TABLE entries (
-               id INTEGER PRIMARY KEY AUTOINCREMENT,
-               lang TEXT NOT NULL,
-               term_norm TEXT NOT NULL,
-               term_loose TEXT NOT NULL,
-               headword TEXT NOT NULL,
-               pos TEXT DEFAULT '',
-               translation TEXT NOT NULL,
-               gloss TEXT DEFAULT ''
-           )"""
-    )
-    conn.execute("CREATE INDEX idx_entries_norm ON entries(lang, term_norm)")
-    conn.execute("CREATE INDEX idx_entries_loose ON entries(lang, term_loose)")
-    seen: set[tuple] = set()
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{out.name}.", suffix=".tmp", dir=str(out.parent))
+    os.close(fd)
+    tmp = Path(tmp_name)
+    conn = None
     inserted = 0
-    for raw_path in input_paths:
-        path = Path(raw_path)
-        with _open_text(path) as handle:
-            for line in handle:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    entry = json.loads(line)
-                except ValueError:
-                    continue
-                if not isinstance(entry, dict):
-                    continue
-                lang = str(entry.get("lang_code") or entry.get("lang") or "").strip().lower()
-                if lang not in {"en", "es"}:
-                    continue
-                headword = str(entry.get("word") or "").strip()
-                if not headword:
-                    continue
-                pos = str(entry.get("pos") or "")
-                gloss = ""
-                for sense in entry.get("senses") or []:
-                    if isinstance(sense, dict) and sense.get("glosses"):
-                        gloss = str(sense["glosses"][0])
-                        break
-                forms = []
-                for form in entry.get("forms") or []:
-                    if isinstance(form, dict):
-                        form_word = str(form.get("word") or form.get("text") or "").strip()
-                        if form_word:
-                            forms.append(form_word)
-                for translation_obj in _translations_from(entry):
-                    if not _is_portuguese(translation_obj.get("lang_code") or translation_obj.get("code")):
+    try:
+        conn = sqlite3.connect(str(tmp))
+        conn.execute(
+            """CREATE TABLE entries (
+                   id INTEGER PRIMARY KEY AUTOINCREMENT,
+                   lang TEXT NOT NULL,
+                   term_norm TEXT NOT NULL,
+                   term_loose TEXT NOT NULL,
+                   headword TEXT NOT NULL,
+                   pos TEXT DEFAULT '',
+                   translation TEXT NOT NULL,
+                   gloss TEXT DEFAULT ''
+               )"""
+        )
+        conn.execute("CREATE INDEX idx_entries_norm ON entries(lang, term_norm)")
+        conn.execute("CREATE INDEX idx_entries_loose ON entries(lang, term_loose)")
+        seen: set[tuple] = set()
+        for raw_path in input_paths:
+            path = Path(raw_path)
+            with _open_text(path) as handle:
+                for line in handle:
+                    line = line.strip()
+                    if not line:
                         continue
-                    translation = str(
-                        translation_obj.get("word") or translation_obj.get("text") or ""
-                    ).strip()
-                    if not translation:
+                    try:
+                        entry = json.loads(line)
+                    except ValueError:
                         continue
-                    for term in [headword, *forms]:
-                        key = (lang, normalize_term(term), translation.casefold())
-                        if key in seen:
+                    if not isinstance(entry, dict):
+                        continue
+                    lang = str(entry.get("lang_code") or entry.get("lang") or "").strip().lower()
+                    if lang not in {"en", "es"}:
+                        continue
+                    headword = str(entry.get("word") or "").strip()
+                    if not headword:
+                        continue
+                    pos = str(entry.get("pos") or "")
+                    gloss = ""
+                    for sense in entry.get("senses") or []:
+                        if isinstance(sense, dict) and sense.get("glosses"):
+                            gloss = str(sense["glosses"][0])
+                            break
+                    forms = []
+                    for form in entry.get("forms") or []:
+                        if isinstance(form, dict):
+                            form_word = str(form.get("word") or form.get("text") or "").strip()
+                            if form_word:
+                                forms.append(form_word)
+                    for translation_obj in _translations_from(entry):
+                        if not _is_portuguese(translation_obj.get("lang_code") or translation_obj.get("code")):
                             continue
-                        seen.add(key)
-                        conn.execute(
-                            "INSERT INTO entries (lang, term_norm, term_loose, headword, pos, translation, gloss) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                            (lang, normalize_term(term), loose_term(term), headword, pos, translation, gloss),
-                        )
-                        inserted += 1
-                if inserted and inserted % 5000 == 0:
-                    conn.commit()
-    conn.commit()
-    conn.close()
+                        translation = str(
+                            translation_obj.get("word") or translation_obj.get("text") or ""
+                        ).strip()
+                        if not translation:
+                            continue
+                        for term in [headword, *forms]:
+                            key = (lang, normalize_term(term), translation.casefold())
+                            if key in seen:
+                                continue
+                            seen.add(key)
+                            conn.execute(
+                                "INSERT INTO entries (lang, term_norm, term_loose, headword, pos, translation, gloss) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                                (lang, normalize_term(term), loose_term(term), headword, pos, translation, gloss),
+                            )
+                            inserted += 1
+                    if inserted and inserted % 5000 == 0:
+                        conn.commit()
+        conn.commit()
+        conn.close()
+        conn = None
+        os.replace(tmp, out)
+    finally:
+        if conn is not None:
+            conn.close()
+        tmp.unlink(missing_ok=True)
     return {"entries": inserted, "path": str(out)}
