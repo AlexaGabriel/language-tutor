@@ -341,7 +341,7 @@ export function lessonFeedbackMarkup(feedback) {
   return `<div class="lesson-feedback ${tone}">
     <strong>${feedback.correct ? 'Correto!' : feedback.revealed ? 'Resposta revelada' : 'Quase!'}</strong>
     ${feedback.feedback ? `<p>${escapeHtml(feedback.feedback)}</p>` : ''}
-    ${feedback.answer ? `<p class="lesson-answer">Resposta: <strong>${escapeHtml(feedback.answer)}</strong></p>` : ''}
+    ${!feedback.correct && feedback.answer ? `<p class="lesson-answer">Resposta: <strong>${escapeHtml(feedback.answer)}</strong></p>` : ''}
     ${feedback.explanation_pt ? `<p class="lesson-note">${escapeHtml(feedback.explanation_pt)}</p>` : ''}
   </div>`;
 }
@@ -665,17 +665,8 @@ export async function checkLessonAnswer(value) {
       recordLessonMistake(index, answer, data.answer, data.explanation_pt);
       toast('Errado! A resposta correta será mostrada.', 'error');
     }
+    state.lessonChecking = false;
     applyLessonResult(data, wasCompleted);
-    if (!data.correct) {
-      setTimeout(() => {
-        const lesson = state.activeLesson;
-        const total = lesson?.module?.total_activities ?? (state.lessonBoard?.activities || []).length;
-        const idx = lessonCurrentIndex();
-        if (idx + 1 < total) {
-          advanceLesson();
-        }
-      }, 1500);
-    }
   } catch (error) {
     toast(`Não foi possível conferir: ${(error as Error).message}`, 'error');
   } finally {

@@ -677,7 +677,7 @@ def advance_activity_route(module_id: int, req: LessonAdvanceRequest):
     if req.activity_index != int(module.get("activity_index") or 0):
         raise HTTPException(status_code=400, detail="Esta não é a atividade atual.")
     entry = _results_map(module.get("activity_results") or []).get(req.activity_index)
-    if entry is None or entry.get("status") not in ("correct", "revealed"):
+    if entry is None or entry.get("status") not in ("correct", "revealed", "wrong"):
         raise HTTPException(
             status_code=400,
             detail="Resolva ou revele a atividade antes de avançar.",

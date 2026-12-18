@@ -46,7 +46,7 @@ def is_lesson_complete(results: list[dict], total: int) -> bool:
     answered = {
         int(item.get("index"))
         for item in results
-        if isinstance(item, dict) and item.get("status") in ("correct", "revealed")
+        if isinstance(item, dict) and item.get("status") in ("correct", "revealed", "wrong")
     }
     return all(index in answered for index in range(total))
 
@@ -227,57 +227,84 @@ def validate_activities(activities: list, language: str | None = None) -> list[s
     errors = []
     if not isinstance(activities, list) or len(activities) != len(LESSON_ACTIVITY_PLAN):
         return [f"gere exatamente {len(LESSON_ACTIVITY_PLAN)} atividades, na ordem pedida"]
+
     for index, ((kind, phase), activity) in enumerate(zip(LESSON_ACTIVITY_PLAN, activities)):
+        prefix = f"atividade {index + 1}"
         if not isinstance(activity, dict):
-            errors.append(f"atividade {index + 1} inválida")
+            errors.append(f"{prefix} inválida")
             continue
+
         if activity.get("kind") != kind:
-            errors.append(f"atividade {index + 1} deve ser do tipo {kind}")
+            errors.append(f"{prefix} deve ser do tipo {kind}")
         if activity.get("phase") != phase:
-            errors.append(f"atividade {index + 1} deve estar na fase {phase}")
-        if not str(activity.get("prompt", "")).strip():
-            errors.append(f"atividade {index + 1}: prompt vazio")
+            errors.append(f"{prefix} deve estar na fase {phase}")
+        errors.extend(_validate_activity_common(activity, prefix))
+        errors.extend(_validate_activity_by_kind(kind, activity, prefix, language))
+
+    return errors
+
+
+def _validate_activity_common(activity: dict, prefix: str) -> list[str]:
+    errors = []
+    if not str(activity.get("prompt", "")).strip():
+        errors.append(f"{prefix}: prompt vazio")
+    if not str(activity.get("answer", "")).strip():
+        errors.append(f"{prefix}: answer vazio")
+    if looks_like_list_text(activity.get("prompt", "")) or looks_like_list_text(activity.get("answer", "")):
+        errors.append(f"{prefix}: campo contém lista de frases em vez de uma frase")
+    return errors
+
+
+def _validate_activity_by_kind(kind: str, activity: dict, prefix: str, language: str | None) -> list[str]:
+    errors = []
+    prompt_text = str(activity.get("prompt", ""))
+    answer_text = str(activity.get("answer", ""))
+
+    if kind == "fill_blank":
+        if not _re.search(r"_{3,}", prompt_text):
+            errors.append(f"{prefix}: completar precisa de lacuna com ___")
+        if len(answer_text.split()) > 3:
+            errors.append(f"{prefix}: resposta de completar longa demais")
+        return errors
+
+    if kind == "reorder":
         if not str(activity.get("answer", "")).strip():
-            errors.append(f"atividade {index + 1}: answer vazio")
-        if looks_like_list_text(activity.get("prompt", "")) or looks_like_list_text(activity.get("answer", "")):
-            errors.append(f"atividade {index + 1}: campo contém lista de frases em vez de uma frase")
-        prompt_text = str(activity.get("prompt", ""))
-        answer_text = str(activity.get("answer", ""))
-        if kind == "fill_blank":
-            if not _re.search(r"_{3,}", prompt_text):
-                errors.append(f"atividade {index + 1}: completar precisa de lacuna com ___")
-            if len(answer_text.split()) > 3:
-                errors.append(f"atividade {index + 1}: resposta de completar longa demais")
-        if kind == "reorder":
-            if (
-                normalize_answer(prompt_text) == normalize_answer(answer_text)
-                or normalize_answer(answer_text) in normalize_answer(prompt_text)
-            ):
-                errors.append(f"atividade {index + 1}: reordenar não pode entregar a frase pronta")
-        if kind == "listen":
-            if normalize_answer(answer_text) and normalize_answer(answer_text) in normalize_answer(prompt_text):
-                errors.append(f"atividade {index + 1}: escuta não pode entregar o texto do áudio")
-        if kind == "translate":
-            if not looks_like_portuguese(prompt_text):
-                errors.append(f"atividade {index + 1}: tradução precisa de frase em português")
-            if language == "en" and looks_strongly_portuguese(answer_text):
-                errors.append(f"atividade {index + 1}: resposta da tradução deve estar em inglês")
-            if language == "es" and looks_brazilian_portuguese(answer_text):
-                errors.append(f"atividade {index + 1}: resposta da tradução deve estar em espanhol")
-        if kind == "multiple_choice":
-            options = [str(o).strip() for o in (activity.get("options") or []) if str(o).strip()]
-            if any(looks_like_list_text(option) for option in options):
-                errors.append(f"atividade {index + 1}: opção contém lista de frases")
-            if len(options) < 2:
-                errors.append(f"atividade {index + 1}: múltipla escolha precisa de 2+ opções")
-            elif normalize_answer(activity.get("answer", "")) not in {normalize_answer(o) for o in options}:
-                errors.append(f"atividade {index + 1}: a resposta correta não está entre as opções")
-        if kind == "reorder" and not str(activity.get("answer", "")).strip():
-            errors.append(f"atividade {index + 1}: reorder sem frase resposta")
-        if kind == "listen" and not str(activity.get("audio_text") or activity.get("answer") or "").strip():
-            errors.append(f"atividade {index + 1}: listen sem áudio")
-        if kind == "listen" and looks_like_list_text(activity.get("audio_text", "")):
-            errors.append(f"atividade {index + 1}: áudio contém lista de frases")
+            errors.append(f"{prefix}: reorder sem frase resposta")
+        elif (
+            normalize_answer(prompt_text) == normalize_answer(answer_text)
+            or normalize_answer(answer_text) in normalize_answer(prompt_text)
+        ):
+            errors.append(f"{prefix}: reordenar não pode entregar a frase pronta")
+        return errors
+
+    if kind == "listen":
+        if not str(activity.get("audio_text") or activity.get("answer") or "").strip():
+            errors.append(f"{prefix}: listen sem áudio")
+        elif looks_like_list_text(activity.get("audio_text", "")):
+            errors.append(f"{prefix}: áudio contém lista de frases")
+        elif normalize_answer(answer_text) and normalize_answer(answer_text) in normalize_answer(prompt_text):
+            errors.append(f"{prefix}: escuta não pode entregar o texto do áudio")
+        return errors
+
+    if kind == "translate":
+        if not looks_like_portuguese(prompt_text):
+            errors.append(f"{prefix}: tradução precisa de frase em português")
+        if language == "en" and looks_strongly_portuguese(answer_text):
+            errors.append(f"{prefix}: resposta da tradução deve estar em inglês")
+        if language == "es" and looks_brazilian_portuguese(answer_text):
+            errors.append(f"{prefix}: resposta da tradução deve estar em espanhol")
+        return errors
+
+    if kind == "multiple_choice":
+        options = [str(o).strip() for o in (activity.get("options") or []) if str(o).strip()]
+        if any(looks_like_list_text(option) for option in options):
+            errors.append(f"{prefix}: opção contém lista de frases")
+        if len(options) < 2:
+            errors.append(f"{prefix}: múltipla escolha precisa de 2+ opções")
+        elif normalize_answer(activity.get("answer", "")) not in {normalize_answer(o) for o in options}:
+            errors.append(f"{prefix}: a resposta correta não está entre as opções")
+        return errors
+
     return errors
 
 
@@ -287,6 +314,7 @@ def postprocess_activities(activities: list, module_id: int) -> list[dict]:
         if not isinstance(activity, dict):
             cleaned.append(activity)
             continue
+
         item = {
             "kind": activity.get("kind", ""),
             "phase": activity.get("phase", "practice"),
@@ -300,35 +328,42 @@ def postprocess_activities(activities: list, module_id: int) -> list[dict]:
             "success_criteria": clean_text(activity.get("success_criteria", "")),
             "audio_text": clean_text(activity.get("audio_text", "")),
         }
-        kind = item["kind"]
-        if kind == "reorder":
-            item["options"] = shuffle_tokens(item["answer"], module_id * 100 + index)
-        elif kind == "multiple_choice":
-            seen = set()
-            deduped = []
-            for option in item["options"]:
-                key = normalize_answer(option)
-                if key and key not in seen:
-                    seen.add(key)
-                    deduped.append(option)
-            if item["answer"] and normalize_answer(item["answer"]) not in seen:
-                deduped.append(item["answer"])
-            if len(deduped) < 2:
-                deduped.append("—")
-            if len(deduped) >= 2:
-                _random.Random(module_id * 1000 + index * 37 + len(item["answer"])).shuffle(deduped)
-            item["options"] = deduped
-        elif kind == "listen":
-            if not item["audio_text"]:
-                item["audio_text"] = item["answer"]
-            elif not item["answer"]:
-                item["answer"] = item["audio_text"]
-            elif len(normalize_answer(item["audio_text"])) < len(normalize_answer(item["answer"])):
-                item["audio_text"] = item["answer"]
-            else:
-                item["answer"] = item["audio_text"]
+        _postprocess_by_kind(item["kind"], item, module_id, index)
         cleaned.append(item)
     return cleaned
+
+
+def _postprocess_by_kind(kind: str, item: dict, module_id: int, index: int) -> None:
+    if kind == "reorder":
+        item["options"] = shuffle_tokens(item["answer"], module_id * 100 + index)
+        return
+
+    if kind == "multiple_choice":
+        seen = set()
+        deduped = []
+        for option in item["options"]:
+            key = normalize_answer(option)
+            if key and key not in seen:
+                seen.add(key)
+                deduped.append(option)
+        if item["answer"] and normalize_answer(item["answer"]) not in seen:
+            deduped.append(item["answer"])
+        if len(deduped) < 2:
+            deduped.append("—")
+        if len(deduped) >= 2:
+            _random.Random(module_id * 1000 + index * 37 + len(item["answer"])).shuffle(deduped)
+        item["options"] = deduped
+        return
+
+    if kind == "listen":
+        if not item["audio_text"]:
+            item["audio_text"] = item["answer"]
+        elif not item["answer"]:
+            item["answer"] = item["audio_text"]
+        elif len(normalize_answer(item["audio_text"])) < len(normalize_answer(item["answer"])):
+            item["audio_text"] = item["answer"]
+        else:
+            item["answer"] = item["audio_text"]
 
 
 def validate_board(board: dict, language: str | None = None) -> list[str]:
@@ -361,17 +396,24 @@ def validate_theory(data: dict) -> list[str]:
     if len(examples) != 3:
         errors.append("examples deve ter exatamente 3 itens")
     for index, example in enumerate(examples):
-        if not isinstance(example, dict):
-            errors.append(f"exemplo {index + 1} inválido")
-            continue
-        if not str(example.get("target_sentence", "")).strip():
-            errors.append(f"exemplo {index + 1}: target_sentence vazio")
-        if not str(example.get("portuguese_translation", "")).strip():
-            errors.append(f"exemplo {index + 1}: portuguese_translation vazio")
-        if looks_like_list_text(example.get("target_sentence", "")) or looks_like_list_text(
-            example.get("portuguese_translation", "")
-        ):
-            errors.append(f"exemplo {index + 1}: contém lista de frases em vez de uma frase")
+        errors.extend(_validate_example(example, index + 1))
+    return errors
+
+
+def _validate_example(example: dict, number: int) -> list[str]:
+    errors = []
+    prefix = f"exemplo {number}"
+    if not isinstance(example, dict):
+        errors.append(f"{prefix} inválido")
+        return errors
+    if not str(example.get("target_sentence", "")).strip():
+        errors.append(f"{prefix}: target_sentence vazio")
+    if not str(example.get("portuguese_translation", "")).strip():
+        errors.append(f"{prefix}: portuguese_translation vazio")
+    if looks_like_list_text(example.get("target_sentence", "")) or looks_like_list_text(
+        example.get("portuguese_translation", "")
+    ):
+        errors.append(f"{prefix}: contém lista de frases em vez de uma frase")
     return errors
 
 
