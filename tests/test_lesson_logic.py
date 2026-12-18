@@ -997,6 +997,9 @@ class TodayDashboardTests(unittest.TestCase):
     """Hoje: eventos de estudo, streak, meta diária e plano do dia."""
 
     def setUp(self):
+        import app.main as main_module
+
+        self._main = main_module
         self._tmp = tempfile.TemporaryDirectory()
         self._prev_db_path = database.DB_PATH
         database.DB_PATH = os.path.join(self._tmp.name, "study.db")
@@ -1060,16 +1063,15 @@ class TodayDashboardTests(unittest.TestCase):
         self.assertTrue(lesson_item["module_id"])
 
     def test_today_route_returns_dashboard_and_validates_lang(self):
-        import app.main as main_module
         from fastapi.testclient import TestClient
 
-        client = TestClient(main_module.app, raise_server_exceptions=False)
-        response = client.get("/api/today/en")
-        self.assertEqual(response.status_code, 200)
-        payload = response.json()
-        self.assertIn("streak_days", payload)
-        self.assertIn("plan", payload)
-        self.assertEqual(client.get("/api/today/xx").status_code, 400)
+        with TestClient(self._main.app, raise_server_exceptions=False) as client:
+            response = client.get("/api/today/en")
+            self.assertEqual(response.status_code, 200)
+            payload = response.json()
+            self.assertIn("streak_days", payload)
+            self.assertIn("plan", payload)
+            self.assertEqual(client.get("/api/today/xx").status_code, 400)
 
 
 if __name__ == "__main__":
