@@ -24,10 +24,10 @@ from app.database import (
     get_chat_history, clear_chat_history, update_session_summary,
     get_curriculum, get_module, set_module_in_progress,
     get_lesson_snapshot, get_lesson_board, save_lesson_board,
-    update_module_progress, unlock_next_module,
+    update_module_progress, unlock_next_module, persist_lesson_progress,
     reset_lesson, add_xp, get_student_progress, maybe_inject_remedials,
     get_memories, delete_memory, clear_memories,
-    record_study_event, get_today_dashboard,
+    record_study_event, get_today_dashboard, delete_lesson_judgements,
 )
 from app.tutor_engine import (
     LANGUAGES, LEVEL_CONFIGS, SCENARIOS, synthesize_base64_wav,
@@ -38,6 +38,7 @@ from app.tutor_engine import (
     generate_lesson_board, validate_board, sanitize_board,
     evaluate_activity, activity_feedback, judge_lesson_answer, normalize_answer,
     generate_translation_exercise, evaluate_translation,
+    generate_writing_prompt, evaluate_writing,
 )
 from app.modules.flashcards.api import router as flashcards_router
 from app.modules.placement.api import router as placement_router
@@ -45,7 +46,6 @@ from app.modules.lessons.domain import (
     record_result as _record_result,
     results_map as _results_map,
 )  # noqa: F401
-from app.modules.lessons.service import persist_lesson_state
 from app.platform.ai.client import ollama_status
 from app.platform.audio.adapters import voices_available
 
@@ -67,6 +67,17 @@ app.state.container = container
 @app.exception_handler(OllamaServiceError)
 async def ollama_service_handler(_request, exc: OllamaServiceError):
     return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+
+@app.middleware("http")
+async def no_cache_shell_and_assets(request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 STATIC_DIR = settings.static_dir
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(flashcards_router)
@@ -107,6 +118,15 @@ class TranslationCheckRequest(BaseModel):
     source_text: str
     user_translation: str
 
+class WritingPromptRequest(BaseModel):
+    lang: str
+    topic: str = ""
+
+class WritingCheckRequest(BaseModel):
+    lang: str
+    topic: str = ""
+    text: str
+
 class TTSRequest(BaseModel):
     lang: str
     text: str
@@ -143,6 +163,15 @@ def _require_direction(direction: str) -> str:
     if direction not in ("to_pt", "to_target"):
         raise HTTPException(status_code=400, detail="Direção inválida.")
     return direction
+
+
+def _run_ai(action: str, fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except ValidationError as error:
+        raise OllamaServiceError(
+            f"O modelo não retornou uma resposta válida para {action}. Tente novamente."
+        ) from error
 
 # --- Rotas ---
 @app.get("/")
@@ -225,7 +254,7 @@ def _process_turn(lang: str, user_text: str) -> dict:
     scenario = ctx.get("scenario", "daily")
 
     db_history = [{"role": m["role"], "content": m["content"]} for m in get_chat_history(lang, limit=12)]
-    tutor_resp = generate_tutor_turn(lang, level, db_history, user_text)
+    tutor_resp = _run_ai("a conversa", generate_tutor_turn, lang, level, db_history, user_text)
     corr_dict = tutor_resp.model_dump()
 
     save_chat_message(lang, scenario, "user", user_text)
@@ -295,7 +324,7 @@ async def chat_audio(
 def create_reading(req: ReadRequest):
     _require_lang(req.lang)
     level = get_level(req.lang)
-    reading = generate_reading_exercise(req.lang, level, req.topic)
+    reading = _run_ai("a leitura", generate_reading_exercise, req.lang, level, req.topic)
     question_audio = synthesize_base64_wav(reading.comprehension_question, req.lang, level)
     return {
         "level": level,
@@ -307,7 +336,11 @@ def create_reading(req: ReadRequest):
 def answer_reading(req: ReadingAnswerRequest):
     _require_lang(req.lang)
     level = get_level(req.lang)
-    tutor_resp = evaluate_reading_answer(req.lang, level, req.passage_text, req.question, req.answer)
+    tutor_resp = _run_ai(
+        "a avaliação de leitura",
+        evaluate_reading_answer,
+        req.lang, level, req.passage_text, req.question, req.answer,
+    )
     log_mistake(
         req.lang, level, req.answer,
         tutor_resp.has_error, tutor_resp.corrected_sentence,
@@ -326,7 +359,11 @@ def create_translation_exercise(req: TranslationGenerateRequest):
     _require_lang(req.lang)
     _require_direction(req.direction)
     level = get_level(req.lang)
-    exercise = generate_translation_exercise(req.lang, level, req.direction, req.topic)
+    exercise = _run_ai(
+        "a geração de tradução",
+        generate_translation_exercise,
+        req.lang, level, req.direction, req.topic,
+    )
     return {
         "level": level,
         "direction": req.direction,
@@ -341,9 +378,21 @@ def check_translation(req: TranslationCheckRequest):
         raise HTTPException(status_code=400, detail="Texto-fonte vazio.")
     if not req.user_translation.strip():
         raise HTTPException(status_code=400, detail="Escreva sua tradução primeiro.")
+    if len(req.source_text) > 1200:
+        raise HTTPException(
+            status_code=400,
+            detail="Texto-fonte muito longo para avaliação (máximo 1200 caracteres).",
+        )
+    if len(req.user_translation) > 1200:
+        raise HTTPException(
+            status_code=400,
+            detail="Tradução muito longa para avaliação (máximo 1200 caracteres).",
+        )
     level = get_level(req.lang)
-    evaluation = evaluate_translation(
-        req.lang, level, req.direction, req.source_text, req.user_translation
+    evaluation = _run_ai(
+        "a avaliação de tradução",
+        evaluate_translation,
+        req.lang, level, req.direction, req.source_text, req.user_translation,
     )
     if not evaluation.equivalent:
         log_mistake(
@@ -352,20 +401,89 @@ def check_translation(req: TranslationCheckRequest):
             evaluation.grammar_topic, evaluation.explanation_pt,
         )
         maybe_inject_remedials(req.lang)
-    record_study_event(
-        req.lang, "translation_checked", xp_delta=5 if evaluation.equivalent else 0
-    )
+    xp = 5 if evaluation.equivalent else 0
+    if xp:
+        add_xp(req.lang, xp)
+    record_study_event(req.lang, "translation_checked", xp_delta=xp)
     return {
         "level": level,
         "direction": req.direction,
         "evaluation": evaluation.model_dump(),
     }
 
+@app.post("/api/writing/prompt")
+def create_writing_prompt(req: WritingPromptRequest):
+    _require_lang(req.lang)
+    if len(req.topic.strip()) > 120:
+        raise HTTPException(
+            status_code=400,
+            detail="Tema muito longo (máximo 120 caracteres).",
+        )
+    level = get_level(req.lang)
+    writing_prompt = _run_ai(
+        "o tema de escrita", generate_writing_prompt, req.lang, level, req.topic
+    )
+    return {
+        "level": level,
+        "prompt": writing_prompt.model_dump(),
+    }
+
+@app.post("/api/writing/check")
+def check_writing(req: WritingCheckRequest):
+    _require_lang(req.lang)
+    if not req.text.strip():
+        raise HTTPException(status_code=400, detail="Escreva seu texto primeiro.")
+    if len(req.topic.strip()) > 120:
+        raise HTTPException(
+            status_code=400,
+            detail="Tema muito longo (máximo 120 caracteres).",
+        )
+    if len(req.text) > 4000:
+        raise HTTPException(
+            status_code=400,
+            detail="Texto muito longo para avaliação (máximo 4000 caracteres).",
+        )
+    level = get_level(req.lang)
+    evaluation = _run_ai(
+        "a avaliação de escrita",
+        evaluate_writing,
+        req.lang, level, req.topic, req.text,
+    )
+    has_errors = bool(evaluation.corrections)
+    if has_errors:
+        correction = evaluation.corrections[0]
+        log_mistake(
+            req.lang, level,
+            correction.original or req.text.strip(),
+            True, correction.suggestion,
+            evaluation.grammar_topic or "escrita",
+            correction.explanation_pt,
+        )
+        maybe_inject_remedials(req.lang)
+    xp = 0 if has_errors else 5
+    if xp:
+        add_xp(req.lang, xp)
+    record_study_event(req.lang, "writing_checked", xp_delta=xp)
+    return {
+        "level": level,
+        "evaluation": evaluation.model_dump(),
+    }
+
 @app.post("/api/tts")
 def speak_custom_text(req: TTSRequest):
     _require_lang(req.lang)
+    text = (req.text or "").strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Texto vazio para áudio.")
+    if len(text) > 2000:
+        raise HTTPException(
+            status_code=400,
+            detail="Texto muito longo para áudio (máximo 2000 caracteres).",
+        )
     level = get_level(req.lang)
-    audio_b64 = synthesize_base64_wav(req.text, req.lang, level)
+    audio_b64 = synthesize_base64_wav(text, req.lang, level)
+    if not audio_b64:
+        raise HTTPException(status_code=503, detail="Serviço de áudio indisponível no momento.")
     return {"audio_base64": audio_b64}
 
 @app.get("/api/review/{lang}")
@@ -375,7 +493,8 @@ def get_reviews(lang: str):
 
 @app.post("/api/review/{mistake_id}/done")
 def mark_reviewed(mistake_id: int):
-    increment_review(mistake_id)
+    if not increment_review(mistake_id):
+        raise HTTPException(status_code=404, detail="Erro não encontrado.")
     return {"ok": True}
 
 @app.post("/api/translate")
@@ -384,11 +503,21 @@ def translate_flashcard_term(req: TranslateRequest):
     _require_lang(req.lang)
     if not req.term.strip():
         raise HTTPException(status_code=400, detail="Informe o termo para traduzir.")
+    if len(req.term) > 1200:
+        raise HTTPException(
+            status_code=400,
+            detail="Texto muito longo para tradução (máximo 1200 caracteres).",
+        )
     level = get_level(req.lang)
     if req.mode == "text":
-        result = translate_text_detailed(req.lang, req.term, level)
+        result = _run_ai(
+            "a tradução", translate_text_detailed, req.lang, req.term, level
+        )
     else:
-        result = translate_term_detailed(req.lang, req.term, req.context, level)
+        result = _run_ai(
+            "a tradução", translate_term_detailed,
+            req.lang, req.term, req.context, level,
+        )
     return {
         "translation": result.get("translation", ""),
         "alternatives": result.get("alternatives", []),
@@ -440,13 +569,32 @@ def _lesson_payload(module_id: int) -> dict:
         raise HTTPException(status_code=404, detail="Aula não encontrada.")
     module = snapshot["module"]
     board = snapshot["board"]
+    progress = snapshot["progress"]
+    activities = (board or {}).get("activities") or []
+    for item in progress.get("activity_results") or []:
+        if not isinstance(item, dict):
+            continue
+        try:
+            index = int(item.get("index"))
+        except (TypeError, ValueError):
+            continue
+        if 0 <= index < len(activities) and isinstance(activities[index], dict):
+            activity = activities[index]
+            item["correct_answer"] = activity.get("answer", "")
+            item["explanation_pt"] = (
+                activity.get("explanation_pt", "") or activity.get("hint_pt", "")
+            )
     return {
         "module": module,
         "board": sanitize_board(board) if board else None,
-        "progress": snapshot["progress"],
+        "progress": progress,
         "completed": module.get("status") == "completed",
         "xp": get_student_progress(module["language"])["xp"],
     }
+
+def _lesson_module_key(module: dict) -> str:
+    return f"{module['language']}:{module.get('order_index')}"
+
 
 def _ensure_lesson_board(module: dict) -> dict:
     board = get_lesson_board(module["id"])
@@ -460,6 +608,7 @@ def _ensure_lesson_board(module: dict) -> dict:
     else:
         board = generate_lesson_board(module).model_dump()
     save_lesson_board(module["id"], board)
+    delete_lesson_judgements(_lesson_module_key(module))
     if had_board:
         update_module_progress(
             module["id"],
@@ -474,21 +623,7 @@ def _ensure_lesson_board(module: dict) -> dict:
 # vivem em app.modules.lessons.domain (importados no topo, nomes com underscore mantidos).
 
 def _persist_lesson_state(module: dict, board: dict, results: list[dict], activity_index: int) -> dict:
-    state = persist_lesson_state(
-        module, board, results, activity_index,
-        update_progress=update_module_progress,
-        unlock_next=unlock_next_module,
-        add_xp=add_xp,
-        get_xp=get_student_progress,
-    )
-    if not state.get("completed"):
-        return state
-    if module.get("status") == "completed":
-        return state
-    record_study_event(
-        module["language"], "lesson_completed", xp_delta=int(state.get("xp_earned") or 0)
-    )
-    return state
+    return persist_lesson_progress(module["id"], board, results, activity_index)
 
 @app.get("/api/curriculum/{lang}")
 def get_curriculum_route(lang: str):
@@ -550,6 +685,8 @@ def check_activity_route(module_id: int, req: LessonCheckRequest):
     if module is None:
         raise HTTPException(status_code=404, detail="Aula não encontrada.")
     _require_active_lesson(module)
+    if req.activity_index != int(module.get("activity_index") or 0):
+        raise HTTPException(status_code=400, detail="Esta não é a atividade atual.")
     try:
         board = _ensure_lesson_board(module)
     except (ValueError, ValidationError) as error:
@@ -566,7 +703,7 @@ def check_activity_route(module_id: int, req: LessonCheckRequest):
     judge_feedback = ""
     judge_used = False
     if not correct and activity.get("kind") == "translate":
-        module_key = f"{module['language']}:{module.get('order_index')}"
+        module_key = _lesson_module_key(module)
         answer_norm = normalize_answer(answer)
         cached_judgement = get_lesson_judgement(module_key, req.activity_index, answer_norm)
         try:
@@ -626,6 +763,8 @@ def reveal_activity_route(module_id: int, req: LessonRevealRequest):
     if module is None:
         raise HTTPException(status_code=404, detail="Aula não encontrada.")
     _require_active_lesson(module)
+    if req.activity_index != int(module.get("activity_index") or 0):
+        raise HTTPException(status_code=400, detail="Esta não é a atividade atual.")
     try:
         board = _ensure_lesson_board(module)
     except (ValueError, ValidationError) as error:
@@ -699,6 +838,11 @@ def lesson_activity_audio_route(module_id: int, index: int):
     board = get_lesson_board(module_id)
     if not board:
         raise HTTPException(status_code=404, detail="Aula ainda não iniciada.")
+    if module["status"] != "completed":
+        current_index = int(module.get("activity_index") or 0)
+        results = _results_map(module.get("activity_results") or [])
+        if index != current_index and index not in results:
+            raise HTTPException(status_code=400, detail="Atividade ainda não liberada.")
     activity = _activity_at(board, index)
     text = (
         activity.get("audio_text")
@@ -709,6 +853,8 @@ def lesson_activity_audio_route(module_id: int, index: int):
     if not text:
         raise HTTPException(status_code=400, detail="Esta atividade não tem áudio.")
     audio_b64 = synthesize_base64_wav(text, module["language"], module["level"])
+    if not audio_b64:
+        raise HTTPException(status_code=503, detail="Serviço de áudio indisponível no momento.")
     return {"audio_base64": audio_b64}
 
 @app.post("/api/lessons/{module_id}/regenerate")
@@ -726,6 +872,7 @@ def regenerate_lesson_route(module_id: int):
             detail=f"Não foi possível preparar a aula agora: {error}",
         )
     save_lesson_board(module_id, board)
+    delete_lesson_judgements(_lesson_module_key(module))
     update_module_progress(
         module_id,
         score=0,

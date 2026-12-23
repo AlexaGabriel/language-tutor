@@ -11,6 +11,8 @@ type Direction = 'to_pt' | 'to_target';
 
 let currentDirection: Direction = 'to_pt';
 let currentSourceText = '';
+let translationGenerationSeq = 0;
+let translationCheckSeq = 0;
 
 function targetLangName(): string {
   return state.lang === 'en' ? 'inglês' : 'espanhol';
@@ -20,6 +22,9 @@ export async function generateTranslation(): Promise<void> {
   const btn = $<HTMLButtonElement>('btnGenTranslation');
   const direction = $<HTMLSelectElement>('translationDirection').value;
   const topic = $<HTMLInputElement>('translationTopic').value;
+  const seq = ++translationGenerationSeq;
+  translationCheckSeq += 1;
+  const lang = state.lang;
   currentDirection = direction === 'to_target' ? 'to_target' : 'to_pt';
   const originalLabel = btn.textContent || 'Gerar texto';
   btn.disabled = true;
@@ -29,20 +34,26 @@ export async function generateTranslation(): Promise<void> {
     const data = await api('/api/translation/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: state.lang, direction: currentDirection, topic }),
+      body: JSON.stringify({ lang, direction: currentDirection, topic }),
     });
+    if (seq !== translationGenerationSeq || lang !== state.lang) return;
     renderTranslationExercise(data);
   } catch (error) {
+    if (seq !== translationGenerationSeq || lang !== state.lang) return;
     toast(`Falha ao gerar texto: ${(error as Error).message}`, 'error');
   } finally {
-    btn.disabled = false;
-    btn.textContent = originalLabel;
+    if (seq === translationGenerationSeq) {
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }
   }
 }
 
 export function renderTranslationExercise(data) {
   const result = $<HTMLDivElement>('translationResult');
   const exercise = data.exercise || {};
+  translationCheckSeq += 1;
+  currentDirection = data.direction === 'to_target' ? 'to_target' : 'to_pt';
   currentSourceText = exercise.source_text || '';
   const title = escapeHtml(exercise.title || 'Texto para traduzir');
   const source = escapeHtml(exercise.source_text || '');
@@ -85,8 +96,9 @@ export function renderTranslationExercise(data) {
 }
 
 export async function checkTranslation(): Promise<void> {
-  const answerEl = $<HTMLTextAreaElement>('translationAnswer');
-  const btn = $<HTMLButtonElement>('btnCheckTranslation');
+  const answerEl = document.getElementById('translationAnswer') as HTMLTextAreaElement | null;
+  const btn = document.getElementById('btnCheckTranslation') as HTMLButtonElement | null;
+  if (!answerEl || !btn) return;
   const userTranslation = answerEl.value.trim();
   if (!userTranslation) {
     toast('Escreva sua tradução primeiro.', 'info');
@@ -94,6 +106,10 @@ export async function checkTranslation(): Promise<void> {
     return;
   }
 
+  const seq = ++translationCheckSeq;
+  const lang = state.lang;
+  const direction = currentDirection;
+  const sourceText = currentSourceText;
   answerEl.disabled = true;
   btn.disabled = true;
   btn.textContent = 'Corrigindo…';
@@ -102,19 +118,23 @@ export async function checkTranslation(): Promise<void> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        lang: state.lang,
-        direction: currentDirection,
-        source_text: currentSourceText,
+        lang,
+        direction,
+        source_text: sourceText,
         user_translation: userTranslation,
       }),
     });
+    if (seq !== translationCheckSeq || lang !== state.lang) return;
     renderTranslationFeedback(data);
   } catch (error) {
+    if (seq !== translationCheckSeq || lang !== state.lang) return;
     toast(`Falha ao corrigir: ${(error as Error).message}`, 'error');
   } finally {
-    answerEl.disabled = false;
-    btn.disabled = false;
-    btn.textContent = 'Corrigir';
+    if (seq === translationCheckSeq) {
+      answerEl.disabled = false;
+      btn.disabled = false;
+      btn.textContent = 'Corrigir';
+    }
   }
 }
 
@@ -122,8 +142,9 @@ export function renderTranslationFeedback(data) {
   const host = $<HTMLDivElement>('translationFeedback');
   const evaluation = data.evaluation || {};
   const equivalent = Boolean(evaluation.equivalent);
+  const direction = data.direction === 'to_target' ? 'to_target' : 'to_pt';
   const correctedLabel =
-    currentDirection === 'to_pt'
+    direction === 'to_pt'
       ? 'Versão natural em português'
       : `Versão natural em ${targetLangName()}`;
 
@@ -145,6 +166,7 @@ export function renderTranslationFeedback(data) {
 }
 
 export function resetTranslationAttempt(): void {
+  translationCheckSeq += 1;
   const feedback = document.getElementById('translationFeedback');
   if (feedback) {
     feedback.innerHTML = '';
@@ -152,7 +174,8 @@ export function resetTranslationAttempt(): void {
   }
   const retryBtn = document.getElementById('btnRetryTranslation') as HTMLButtonElement | null;
   if (retryBtn) retryBtn.hidden = true;
-  const answerEl = $<HTMLTextAreaElement>('translationAnswer');
+  const answerEl = document.getElementById('translationAnswer') as HTMLTextAreaElement | null;
+  if (!answerEl) return;
   answerEl.value = '';
   answerEl.disabled = false;
   answerEl.focus();
@@ -165,7 +188,14 @@ export function handleTranslationDirectionChange(): void {
 }
 
 export function clearTranslationStage(): void {
+  translationGenerationSeq += 1;
+  translationCheckSeq += 1;
   currentSourceText = '';
+  const genBtn = document.getElementById('btnGenTranslation') as HTMLButtonElement | null;
+  if (genBtn) {
+    genBtn.disabled = false;
+    genBtn.textContent = 'Gerar texto';
+  }
   const result = document.getElementById('translationResult');
   if (result) {
     result.innerHTML = '';

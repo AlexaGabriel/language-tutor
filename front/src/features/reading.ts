@@ -8,9 +8,16 @@ import { $, escapeHtml } from '../core/dom.js';
 import { state } from '../core/state.js';
 import { loadFlashcards } from './flashcards.js';
 
+let readingGenerationSeq = 0;
+let readingAnswerSeq = 0;
+
 export async function generateReading() {
   const btn = $<HTMLButtonElement>('btnGenRead');
   const topic = $<HTMLInputElement>('readTopic').value;
+  const seq = ++readingGenerationSeq;
+  readingAnswerSeq += 1;
+  const lang = state.lang;
+  closeSelectionPopover();
   btn.disabled = true;
   btn.textContent = 'Gerando…';
 
@@ -18,14 +25,36 @@ export async function generateReading() {
     const data = await api('/api/read', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: state.lang, topic }),
+      body: JSON.stringify({ lang, topic }),
     });
-    state.currentReading = data;
+    if (seq !== readingGenerationSeq || lang !== state.lang) return;
+    state.currentReading = { ...data, lang };
     state.lastFeedbackAudio = '';
-    renderReading(data);
+    renderReading(state.currentReading);
   } catch (error) {
+    if (seq !== readingGenerationSeq || lang !== state.lang) return;
     toast(`Falha ao gerar leitura: ${(error as Error).message}`, 'error');
   } finally {
+    if (seq === readingGenerationSeq) {
+      btn.disabled = false;
+      btn.textContent = 'Gerar texto';
+    }
+  }
+}
+
+export function clearReadingStage() {
+  readingGenerationSeq += 1;
+  readingAnswerSeq += 1;
+  state.currentReading = null;
+  state.lastFeedbackAudio = '';
+  closeSelectionPopover();
+  const result = document.getElementById('readingResult');
+  if (result) {
+    result.innerHTML = '';
+    result.hidden = true;
+  }
+  const btn = document.getElementById('btnGenRead') as HTMLButtonElement | null;
+  if (btn) {
     btn.disabled = false;
     btn.textContent = 'Gerar texto';
   }
@@ -119,6 +148,7 @@ export function selectionContextFor(scope, term = '') {
 export function selectionMetaFor(scope, term = '') {
   if (scope && scope.classList.contains('reading-passage') && state.currentReading) {
     return {
+      lang: state.currentReading.lang || state.lang,
       level: state.currentReading.level || state.level,
       title: state.currentReading.reading?.title || 'Leitura',
       context: state.currentReading.reading?.text || selectionContextFor(scope),
@@ -127,12 +157,18 @@ export function selectionMetaFor(scope, term = '') {
   const lesson = scope && scope.closest ? scope.closest('.lesson-board') : null;
   if (lesson && state.activeLesson?.module) {
     return {
+      lang: state.activeLesson.module.language || state.lang,
       level: state.activeLesson.module.level || state.level,
       title: state.activeLesson.module.title || 'Aula',
       context: selectionContextFor(scope, term),
     };
   }
-  return { level: state.level, title: 'Conversa', context: selectionContextFor(scope, term) };
+  return {
+    lang: state.lang,
+    level: state.level,
+    title: 'Conversa',
+    context: selectionContextFor(scope, term),
+  };
 }
 
 export function handlePassageSelection() {
@@ -156,24 +192,30 @@ export function openSelectionPopover(term, rect, scope) {
   const input = $<HTMLInputElement>('selectionTranslation');
   if (!popover) return;
 
-  if (state.pendingSelection && state.pendingSelection.term === term && !popover.hidden) {
+  const meta = selectionMetaFor(scope, term);
+  if (
+    state.pendingSelection &&
+    state.pendingSelection.term === term &&
+    state.pendingSelection.lang === meta.lang &&
+    state.pendingSelection.context === meta.context &&
+    !popover.hidden
+  ) {
     positionSelectionPopover(popover, rect);
     return;
   }
 
-  const meta = selectionMetaFor(scope, term);
   const sourceEl = $<HTMLParagraphElement>('selectionSource');
   const vocabulary = state.currentReading?.reading?.key_vocabulary || [];
   const match = scope?.classList?.contains('reading-passage')
     ? vocabulary.find((item) => item.term.trim().toLowerCase() === term.toLowerCase())
     : null;
-  const cacheKey = `${state.lang}|${meta.level}|${term.toLowerCase()}`;
+  const cacheKey = `${meta.lang}|${meta.level}|${term.toLowerCase()}`;
   const cached = match ? match.translation : translationCache.get(cacheKey) || '';
 
   state.pendingSelection = {
     term,
     translation: cached,
-    lang: state.lang,
+    lang: meta.lang,
     level: meta.level,
     context: meta.context,
     contextTitle: meta.title,
@@ -207,9 +249,9 @@ export function positionSelectionPopover(popover, rect) {
 }
 
 export async function translateSelection(term, cacheKey) {
-  const input = $<HTMLInputElement>('selectionTranslation');
+  const input = document.getElementById('selectionTranslation') as HTMLInputElement | null;
   const pending = state.pendingSelection;
-  if (!pending) return;
+  if (!input || !pending) return;
   try {
     const data = await api('/api/translate', {
       method: 'POST',
@@ -221,41 +263,40 @@ export async function translateSelection(term, cacheKey) {
       }),
     });
     translationCache.set(cacheKey, data.translation);
-    if (state.pendingSelection && state.pendingSelection.term === term) {
-      state.pendingSelection.translation = data.translation;
-      state.pendingSelection.source = data.source || '';
-      state.pendingSelection.alternatives = data.alternatives || [];
-      input.value = data.translation;
-      input.placeholder = 'Tradução em português...';
-      const sourceEl = $<HTMLParagraphElement>('selectionSource');
-      if (sourceEl) {
-        const labels = {
-          dictionary: 'Dicionário local',
-          personal: 'Seus flashcards',
-          cache: 'Cache local',
-          argos: 'Offline (Argos)',
-          llm: 'IA local',
-        };
-        const alternatives = (data.alternatives || []).filter((item) => item !== data.translation);
-        sourceEl.textContent =
-          (labels[data.source] || 'Tradução') +
-          (alternatives.length ? ` · alternativas: ${alternatives.join(' · ')}` : '');
-      }
+    if (state.pendingSelection !== pending) return;
+    pending.translation = data.translation;
+    pending.source = data.source || '';
+    pending.alternatives = data.alternatives || [];
+    input.value = data.translation;
+    input.placeholder = 'Tradução em português...';
+    const sourceEl = $<HTMLParagraphElement>('selectionSource');
+    if (sourceEl) {
+      const labels = {
+        dictionary: 'Dicionário local',
+        personal: 'Seus flashcards',
+        cache: 'Cache local',
+        argos: 'Offline (Argos)',
+        llm: 'IA local',
+      };
+      const alternatives = (data.alternatives || []).filter((item) => item !== data.translation);
+      sourceEl.textContent =
+        (labels[data.source] || 'Tradução') +
+        (alternatives.length ? ` · alternativas: ${alternatives.join(' · ')}` : '');
     }
   } catch (error) {
-    if (state.pendingSelection && state.pendingSelection.term === term) {
-      input.placeholder = 'IA indisponível — escreva a tradução';
-      const sourceEl = $<HTMLParagraphElement>('selectionSource');
-      if (sourceEl) sourceEl.textContent = 'Não encontrada — edite manualmente';
-      toast('Não foi possível traduzir automaticamente. Edite a tradução manualmente.', 'info');
-    }
+    if (state.pendingSelection !== pending) return;
+    input.placeholder = 'IA indisponível — escreva a tradução';
+    const sourceEl = $<HTMLParagraphElement>('selectionSource');
+    if (sourceEl) sourceEl.textContent = 'Não encontrada — edite manualmente';
+    toast('Não foi possível traduzir automaticamente. Edite a tradução manualmente.', 'info');
   } finally {
-    input.classList.remove('is-loading');
+    if (state.pendingSelection === pending) input.classList.remove('is-loading');
   }
 }
 
 export function speakSelection() {
-  if (state.pendingSelection) readAloud(state.pendingSelection.term);
+  const pending = state.pendingSelection;
+  if (pending) readAloud(pending.term, pending.lang);
 }
 
 export async function saveSelection() {
@@ -286,8 +327,10 @@ export async function saveSelection() {
     });
     const existed = data.created === false;
     toast(existed ? 'Esse card já existia.' : 'Flashcard criado.', existed ? 'info' : 'success');
-    closeSelectionPopover();
-    if (!$<HTMLElement>('view-flashcards').hidden) loadFlashcards();
+    if (state.pendingSelection === pending) closeSelectionPopover();
+    if (document.getElementById('view-flashcards') && !$<HTMLElement>('view-flashcards').hidden) {
+      loadFlashcards();
+    }
   } catch (error) {
     toast(`Não foi possível salvar o card: ${(error as Error).message}`, 'error');
   } finally {
@@ -304,9 +347,14 @@ export function closeSelectionPopover() {
 }
 
 export async function saveSingleVocab(index, button) {
-  if (!state.currentReading) return;
-  const item = state.currentReading.reading.key_vocabulary[index];
+  const reading = state.currentReading;
+  if (!reading) return;
+  const lang = reading.lang || state.lang;
+  const level = reading.level;
+  const title = reading.reading.title;
+  const item = reading.reading.key_vocabulary[index];
   if (!item) return;
+  const isSameReading = () => state.currentReading === reading && state.lang === lang;
 
   button.disabled = true;
   try {
@@ -314,25 +362,32 @@ export async function saveSingleVocab(index, button) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        lang: state.lang,
-        level: state.currentReading.level,
+        lang,
+        level,
         term: item.term,
         translation: item.translation,
-        context_title: state.currentReading.reading.title,
+        context_title: title,
       }),
     });
+    if (!isSameReading()) return;
     button.textContent = 'Salvo';
     button.classList.remove('btn-primary');
     button.classList.add('is-saved');
   } catch (error) {
+    if (!isSameReading()) return;
     button.disabled = false;
     toast(`Não foi possível salvar o card: ${(error as Error).message}`, 'error');
   }
 }
 
 export async function saveAllVocab(button) {
-  if (!state.currentReading) return;
-  const vocabulary = state.currentReading.reading.key_vocabulary || [];
+  const reading = state.currentReading;
+  if (!reading) return;
+  const lang = reading.lang || state.lang;
+  const level = reading.level;
+  const title = reading.reading.title;
+  const vocabulary = [...(reading.reading.key_vocabulary || [])];
+  const isSameReading = () => state.currentReading === reading && state.lang === lang;
   button.disabled = true;
   button.textContent = 'Salvando…';
 
@@ -343,13 +398,14 @@ export async function saveAllVocab(button) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          lang: state.lang,
-          level: state.currentReading.level,
+          lang,
+          level,
           term: item.term,
           translation: item.translation,
-          context_title: state.currentReading.reading.title,
+          context_title: title,
         }),
       });
+      if (!isSameReading()) return;
       const cardButton = document.querySelector<HTMLButtonElement>(
         `[data-action="save-vocab"][data-index="${index}"]`
       );
@@ -360,9 +416,11 @@ export async function saveAllVocab(button) {
         cardButton.classList.add('is-saved');
       }
     }
+    if (!isSameReading()) return;
     button.textContent = 'Todos salvos';
     toast('Vocabulário salvo nos flashcards.', 'success');
   } catch (error) {
+    if (!isSameReading()) return;
     button.disabled = false;
     button.textContent = 'Salvar todos';
     toast(`Falha ao salvar vocabulário: ${(error as Error).message}`, 'error');
@@ -370,14 +428,21 @@ export async function saveAllVocab(button) {
 }
 
 export async function submitReadingAnswer(button) {
-  if (!state.currentReading) return;
-  const input = $<HTMLInputElement>('readingAnswerInput');
+  const reading = state.currentReading;
+  if (!reading) return;
+  const input = document.getElementById('readingAnswerInput') as HTMLInputElement | null;
+  if (!input) return;
   const answer = input.value.trim();
   if (!answer) {
     toast('Escreva uma resposta primeiro.', 'info');
     return;
   }
 
+  const seq = ++readingAnswerSeq;
+  const lang = reading.lang || state.lang;
+  const passageText = reading.reading.text;
+  const question = reading.reading.comprehension_question;
+  const isCurrent = () => seq === readingAnswerSeq && state.currentReading === reading && lang === state.lang;
   button.disabled = true;
   button.textContent = 'Avaliando…';
 
@@ -386,21 +451,24 @@ export async function submitReadingAnswer(button) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        lang: state.lang,
-        passage_text: state.currentReading.reading.text,
-        question: state.currentReading.reading.comprehension_question,
+        lang,
+        passage_text: passageText,
+        question,
         answer,
       }),
     });
-
+    if (!isCurrent()) return;
     state.lastFeedbackAudio = data.audio_base64;
     renderReadingFeedback(data);
     playBase64Wav(data.audio_base64, 'Feedback do tutor');
   } catch (error) {
+    if (!isCurrent()) return;
     toast(`Falha ao avaliar: ${(error as Error).message}`, 'error');
   } finally {
-    button.disabled = false;
-    button.textContent = 'Responder';
+    if (isCurrent()) {
+      button.disabled = false;
+      button.textContent = 'Responder';
+    }
   }
 }
 

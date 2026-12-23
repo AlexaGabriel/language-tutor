@@ -13,7 +13,7 @@ from pathlib import Path
 from app import database as db
 from app.modules.placement import domain
 from app.modules.placement.schemas import PlacementSubmitRequest, PlacementWritingEvaluation
-from app.shared.errors import NotFoundError, ValidationAppError
+from app.shared.errors import NotFoundError, OllamaServiceError, ValidationAppError
 from app.shared.normalization import normalize_answer
 
 SEED_PATH = Path(__file__).resolve().parents[2] / "placement_seed.json"
@@ -54,7 +54,7 @@ range, so they will naturally score low.
 Writing prompt shown to the student: "{prompt_target}"
 Student text:
 \"\"\"
-{str(text or '').strip()[:2000]}
+{str(text or '').strip()}
 \"\"\"
 
 Rules:
@@ -187,11 +187,14 @@ class PlacementService:
         if cache_key not in _audio_cache:
             try:
                 audio = self._tts(item.get("audio_text", ""), lang_code, item["level"])
-            except Exception:
-                audio = ""
-            if audio:
-                _audio_cache[cache_key] = audio
-        return {"question_id": question_id, "audio_base64": _audio_cache.get(cache_key, "")}
+            except Exception as error:
+                raise OllamaServiceError(
+                    "Serviço de áudio indisponível no momento."
+                ) from error
+            if not audio:
+                raise OllamaServiceError("Serviço de áudio indisponível no momento.")
+            _audio_cache[cache_key] = audio
+        return {"question_id": question_id, "audio_base64": _audio_cache[cache_key]}
 
     # -- envio/correção ------------------------------------------------------
     def submit_test(self, req: PlacementSubmitRequest) -> dict:
@@ -254,6 +257,10 @@ class PlacementService:
 
         # Escrita: juiz opcional, nunca bloqueia o resultado objetivo.
         writing_text = (req.writing or "").strip()
+        if len(writing_text) > 2000:
+            raise ValidationAppError(
+                "A escrita pode ter no máximo 2000 caracteres."
+            )
         writing_evaluation = None
         writing_level = None
         if writing_text:

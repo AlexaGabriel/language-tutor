@@ -106,19 +106,33 @@ export function renderCurriculum(data) {
     </div>
     ${groups}`;
 }
+let curriculumSeq = 0;
+let lessonContextSeq = 0;
+let lessonAudioSeq = 0;
+export function invalidateLessonRequests() {
+    lessonContextSeq += 1;
+    lessonAudioSeq += 1;
+    state.lessonLoading = false;
+}
 export async function loadCurriculum(silent = false) {
     const path = $('curriculumPath');
     if (!path)
         return;
+    const seq = ++curriculumSeq;
+    const lang = state.lang;
     if (!silent) {
         path.innerHTML =
             '<div class="skeleton-card"></div><div class="skeleton-card"></div>';
     }
     try {
-        const data = await api(`/api/curriculum/${state.lang}`);
+        const data = await api(`/api/curriculum/${lang}`);
+        if (seq !== curriculumSeq || lang !== state.lang)
+            return;
         renderCurriculum(data);
     }
     catch (error) {
+        if (seq !== curriculumSeq || lang !== state.lang)
+            return;
         if (!silent) {
             path.innerHTML = `<div class="empty-state empty-wide">
         <strong>Não foi possível carregar a trilha</strong>
@@ -155,6 +169,69 @@ export function resetLessonSessionState() {
     state.lessonHints = new Set();
     state.lessonReorder = [];
     state.lessonReorderIndex = -1;
+    state.lessonViewIndex = null;
+}
+export function lessonStepDotsMarkup(board, module, progress) {
+    const activities = board?.activities || [];
+    const total = Number(progress?.total ?? activities.length);
+    const serverIndex = Number(progress?.activity_index ?? 0);
+    const completed = module?.status === 'completed' || serverIndex >= total;
+    const results = lessonResultMap(progress);
+    const viewing = state.lessonViewIndex;
+    const viewedIndex = viewing != null && viewing >= 0 && viewing < total
+        ? viewing
+        : completed
+            ? -1
+            : Math.min(serverIndex, Math.max(total - 1, 0));
+    return activities
+        .map((activity, dotIndex) => {
+        const result = results[dotIndex];
+        const statusClass = result?.status === 'correct'
+            ? 'is-done'
+            : result?.status === 'revealed'
+                ? 'is-revealed'
+                : result?.status === 'wrong'
+                    ? 'is-wrong'
+                    : '';
+        const reachable = completed || Boolean(result) || dotIndex === serverIndex;
+        const currentClass = dotIndex === viewedIndex && !completed ? 'is-current' : '';
+        const viewingClass = dotIndex === viewedIndex && (completed || dotIndex !== serverIndex) ? 'is-viewing' : '';
+        const label = LESSON_KIND_LABELS[activity.kind] || activity.kind || '';
+        const title = reachable ? label : 'Atividade ainda não liberada';
+        return `<button type="button" class="lesson-step ${statusClass} ${currentClass} ${viewingClass}" data-action="lesson-open-step" data-index="${dotIndex}" ${reachable ? '' : 'disabled aria-disabled="true"'} title="${escapeHtml(title)}" aria-label="Atividade ${dotIndex + 1}${reachable ? '' : ' (bloqueada)'}">${dotIndex + 1}</button>`;
+    })
+        .join('');
+}
+function updateLessonDots() {
+    const track = document.querySelector('.lesson-step-track');
+    if (!track)
+        return;
+    track.innerHTML = lessonStepDotsMarkup(state.lessonBoard, state.activeLesson?.module, state.lessonProgress);
+}
+export function openLessonStep(index) {
+    const board = state.lessonBoard;
+    const module = state.activeLesson?.module;
+    const progress = state.lessonProgress;
+    const activities = board?.activities || [];
+    const total = Number(progress?.total ?? activities.length);
+    if (!total || index < 0 || index >= total)
+        return;
+    const serverIndex = Number(progress?.activity_index ?? 0);
+    const completed = module?.status === 'completed' || serverIndex >= total;
+    const results = lessonResultMap(progress);
+    const reachable = completed || Boolean(results[index]) || index === serverIndex;
+    if (!reachable) {
+        toast('Conclua as atividades anteriores para acessar esta.', 'info');
+        return;
+    }
+    state.lessonViewIndex = completed ? index : index === serverIndex ? null : index;
+    updateLessonDots();
+    renderLessonActivity();
+}
+export function exitLessonReview() {
+    state.lessonViewIndex = null;
+    updateLessonDots();
+    renderLessonActivity();
 }
 export function renderLessonBoard(board, module, progress) {
     const container = $('lessonBoard');
@@ -184,7 +261,6 @@ export function renderLessonBoard(board, module, progress) {
     const total = progress?.total ?? activities.length;
     const index = Number(progress?.activity_index ?? 0);
     const completed = module.status === 'completed' || index >= total;
-    const results = lessonResultMap(progress);
     const paragraphs = String(board.explanation_pt || '')
         .split(/\n+/)
         .filter((line) => line.trim())
@@ -202,20 +278,7 @@ export function renderLessonBoard(board, module, progress) {
         <p class="lesson-example-note">${escapeHtml(example.usage_note)}</p>
       </li>`)
         .join('');
-    const stepDots = activities
-        .map((activity, dotIndex) => {
-        const result = results[dotIndex];
-        const statusClass = result?.status === 'correct'
-            ? 'is-done'
-            : result?.status === 'revealed'
-                ? 'is-revealed'
-                : result?.status === 'wrong'
-                    ? 'is-wrong'
-                    : '';
-        const currentClass = dotIndex === Math.min(index, total - 1) && !completed ? 'is-current' : '';
-        return `<span class="lesson-step ${statusClass} ${currentClass}" title="${escapeHtml(LESSON_KIND_LABELS[activity.kind] || activity.kind || '')}">${dotIndex + 1}</span>`;
-    })
-        .join('');
+    const stepDots = lessonStepDotsMarkup(board, module, progress);
     container.className = `lesson-board module-type-${module.module_type}`;
     container.innerHTML = `
     <div class="lesson-board-top">
@@ -300,17 +363,60 @@ export function lessonFeedbackMarkup(feedback) {
     return `<div class="lesson-feedback ${tone}">
     <strong>${feedback.correct ? 'Correto!' : feedback.revealed ? 'Resposta revelada' : 'Quase!'}</strong>
     ${feedback.feedback ? `<p>${escapeHtml(feedback.feedback)}</p>` : ''}
-    ${feedback.answer ? `<p class="lesson-answer">Resposta: <strong>${escapeHtml(feedback.answer)}</strong></p>` : ''}
+    ${feedback.user_answer ? `<p class="lesson-answer">Sua resposta: <strong>${escapeHtml(feedback.user_answer)}</strong></p>` : ''}
+    ${!feedback.correct && feedback.answer ? `<p class="lesson-answer">Resposta: <strong>${escapeHtml(feedback.answer)}</strong></p>` : ''}
     ${feedback.explanation_pt ? `<p class="lesson-note">${escapeHtml(feedback.explanation_pt)}</p>` : ''}
   </div>`;
 }
-export function renderReorderPieces(activity, solved) {
+export function lessonFeedbackFromResult(result, activity) {
+    if (!result)
+        return null;
+    const answer = result.correct_answer || activity?.answer || '';
+    const explanation = result.explanation_pt || activity?.explanation_pt || '';
+    if (result.status === 'correct') {
+        return {
+            correct: true,
+            revealed: false,
+            feedback: '',
+            answer,
+            user_answer: result.answer || '',
+            explanation_pt: explanation,
+        };
+    }
+    if (result.status === 'wrong') {
+        return {
+            correct: false,
+            revealed: false,
+            feedback: '',
+            answer,
+            user_answer: result.answer || '',
+            explanation_pt: explanation,
+        };
+    }
+    if (result.status === 'revealed') {
+        return {
+            correct: false,
+            revealed: true,
+            feedback: 'Resposta revelada. Revise e siga para a próxima.',
+            answer,
+            user_answer: '',
+            explanation_pt: explanation,
+        };
+    }
+    return null;
+}
+export function renderReorderPieces(activity, solved, readOnly = false, userAnswer = '') {
     const answerBox = document.getElementById('lessonReorderAnswer');
     const bank = document.getElementById('lessonReorderBank');
     if (!answerBox || !bank)
         return;
     const options = activity.options || [];
-    const selected = state.lessonReorder;
+    const selected = readOnly ? [] : state.lessonReorder;
+    if (readOnly) {
+        answerBox.innerHTML = `<span class="lesson-reorder-empty">${escapeHtml(userAnswer || 'Sem resposta registrada.')}</span>`;
+        bank.innerHTML = '';
+        return;
+    }
     answerBox.innerHTML = selected.length
         ? selected
             .map((optionIndex) => `<button type="button" class="lesson-chip is-selected" data-action="lesson-reorder-remove" data-index="${optionIndex}" ${solved ? 'disabled' : ''}>${escapeHtml(options[optionIndex] || '')}</button>`)
@@ -331,13 +437,27 @@ export function renderLessonActivity() {
     const progress = state.lessonProgress;
     const activities = board?.activities || [];
     const total = activities.length;
-    const index = Number(progress?.activity_index ?? 0);
+    const serverIndex = Number(progress?.activity_index ?? 0);
     if (!lesson || !board || !total) {
         host.hidden = true;
         host.innerHTML = '';
         return;
     }
-    if (module?.status === 'completed' || index >= total) {
+    const results = lessonResultMap(progress);
+    const completed = module?.status === 'completed' || serverIndex >= total;
+    const viewCandidate = state.lessonViewIndex;
+    const reviewing = viewCandidate != null &&
+        viewCandidate >= 0 &&
+        viewCandidate < total &&
+        (completed || Boolean(results[viewCandidate]) || viewCandidate === serverIndex);
+    if (!reviewing && completed) {
+        host.hidden = true;
+        host.innerHTML = '';
+        renderLessonReview();
+        return;
+    }
+    const index = reviewing ? Number(viewCandidate) : serverIndex;
+    if (index < 0 || index >= total) {
         host.hidden = true;
         host.innerHTML = '';
         renderLessonReview();
@@ -346,15 +466,16 @@ export function renderLessonActivity() {
     review.hidden = true;
     review.innerHTML = '';
     host.hidden = false;
-    if (state.lessonReorderIndex !== index) {
+    const readOnly = completed || reviewing;
+    if (!readOnly && state.lessonReorderIndex !== index) {
         state.lessonReorderIndex = index;
         state.lessonReorder = [];
     }
     const activity = activities[index] || {};
-    const result = lessonResultMap(progress)[index];
-    const solved = Boolean(result && ['correct', 'revealed'].includes(result.status));
+    const result = results[index];
+    const solved = readOnly || Boolean(result && ['correct', 'revealed'].includes(result.status));
     const answered = Boolean(result);
-    const feedback = state.lessonFeedback[index];
+    const feedback = state.lessonFeedback[index] || lessonFeedbackFromResult(result, activity);
     const hintOpen = state.lessonHints.has(index);
     const kind = LESSON_KIND_LABELS[activity.kind] || activity.kind || 'Atividade';
     const phase = LESSON_PHASE_LABELS[activity.phase] || activity.phase || '';
@@ -379,16 +500,22 @@ export function renderLessonActivity() {
       <button type="submit" class="btn btn-primary" ${solved || state.lessonChecking ? 'disabled' : ''}>${state.lessonChecking ? '<span class="btn-spinner" aria-hidden="true"></span> Conferindo…' : 'Conferir'}</button>
     </form>`;
     }
+    const primaryAction = readOnly
+        ? `<button type="button" class="btn btn-primary" data-action="lesson-exit-review">${completed ? 'Voltar ao resultado' : 'Voltar para atividade atual'}</button>`
+        : answered
+            ? `<button type="button" class="btn btn-primary" data-action="lesson-advance" data-index="${index}">${index + 1 >= total ? 'Ver resultado' : 'Próxima atividade'}</button>`
+            : `<button type="button" class="btn btn-sm btn-ghost" data-action="lesson-reveal" data-index="${index}">Revelar resposta</button>`;
     host.innerHTML = `
     <div class="lesson-activity-top">
       <span class="mono-tag">${escapeHtml(phase)}</span>
       <span class="mono-tag">${escapeHtml(kind)}</span>
+      ${readOnly && !completed ? '<span class="mono-tag">REVISANDO</span>' : ''}
       <span class="mono">Atividade ${index + 1} de ${total}</span>
       <button type="button" class="audio-link" data-action="lesson-listen" data-index="${index}">Ouvir</button>
     </div>
     <h3 class="lesson-activity-instruction">${escapeHtml(activity.instruction_pt || '')}</h3>
     <p class="lesson-activity-prompt">${escapeHtml(activity.prompt || '')}</p>
-    ${state.lessonChecking ? `<span class="lesson-checking">Conferindo resposta…</span>` : ''}
+    ${state.lessonChecking && !readOnly ? `<span class="lesson-checking">Conferindo resposta…</span>` : ''}
     ${answerArea}
     ${hintOpen && activity.hint_pt ? `<p class="lesson-hint">Dica: ${escapeHtml(activity.hint_pt)}</p>` : ''}
     ${lessonFeedbackMarkup(feedback)}
@@ -396,12 +523,11 @@ export function renderLessonActivity() {
       ${activity.hint_pt
         ? `<button type="button" class="btn btn-sm btn-ghost" data-action="lesson-toggle-hint" data-index="${index}">${hintOpen ? 'Ocultar dica' : 'Dica'}</button>`
         : ''}
-      ${answered
-        ? `<button type="button" class="btn btn-primary" data-action="lesson-advance" data-index="${index}">${index + 1 >= total ? 'Ver resultado' : 'Próxima atividade'}</button>`
-        : `<button type="button" class="btn btn-sm btn-ghost" data-action="lesson-reveal" data-index="${index}">Revelar resposta</button>`}
+      ${primaryAction}
     </div>`;
-    if (activity.kind === 'reorder')
-        renderReorderPieces(activity, solved);
+    if (activity.kind === 'reorder') {
+        renderReorderPieces(activity, solved, readOnly, result?.answer || '');
+    }
 }
 export function renderLessonReview() {
     const host = $('lessonReview');
@@ -454,7 +580,11 @@ export function renderLessonSnapshot(snapshot) {
         updateLessonXp(snapshot.xp);
 }
 export async function startLesson(moduleId) {
+    const seq = ++lessonContextSeq;
+    lessonAudioSeq += 1;
     const data = await api(`/api/lessons/${moduleId}/start`, { method: 'POST' });
+    if (seq !== lessonContextSeq)
+        return;
     resetLessonSessionState();
     renderLessonSnapshot(data);
 }
@@ -466,6 +596,9 @@ export async function openLesson(moduleId) {
     const board = $('lessonBoard');
     const activity = $('lessonActivity');
     const review = $('lessonReview');
+    const seq = ++lessonContextSeq;
+    lessonAudioSeq += 1;
+    const lang = state.lang;
     stage.hidden = false;
     path.hidden = true;
     board.innerHTML = '<div class="skeleton-card"></div>';
@@ -476,15 +609,21 @@ export async function openLesson(moduleId) {
     state.lessonLoading = true;
     try {
         let data = await api(`/api/lessons/${moduleId}`);
+        if (seq !== lessonContextSeq || lang !== state.lang)
+            return;
         const needsStart = data.module.status !== 'completed' && !data.board;
         if (needsStart) {
             data = await api(`/api/lessons/${moduleId}/start`, { method: 'POST' });
+            if (seq !== lessonContextSeq || lang !== state.lang)
+                return;
         }
         state.lessonLoading = false;
         resetLessonSessionState();
         renderLessonSnapshot(data);
     }
     catch (error) {
+        if (seq !== lessonContextSeq || lang !== state.lang)
+            return;
         state.lessonLoading = false;
         board.innerHTML = `<div class="empty-state">
       <strong>Não foi possível abrir a aula</strong>
@@ -497,6 +636,9 @@ export function lessonCurrentIndex() {
     return Number(state.lessonProgress?.activity_index ?? 0);
 }
 export function applyLessonResult(data, wasCompleted) {
+    if (data.completed && !wasCompleted && data.activity_index != null) {
+        state.lessonViewIndex = Number(data.activity_index);
+    }
     renderLessonSnapshot(data);
     if (data.xp_total != null)
         updateLessonXp(data.xp_total);
@@ -551,6 +693,7 @@ export async function checkLessonAnswer(value) {
         toast('Escreva ou selecione uma resposta.', 'info');
         return;
     }
+    const seq = lessonContextSeq;
     const wasCompleted = lesson.module?.status === 'completed';
     state.lessonChecking = true;
     renderLessonActivity();
@@ -560,10 +703,13 @@ export async function checkLessonAnswer(value) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ activity_index: index, answer }),
         });
+        if (seq !== lessonContextSeq || state.activeLesson?.module?.id !== lesson.module.id)
+            return;
         state.lessonFeedback[index] = {
             correct: Boolean(data.correct),
             feedback: data.feedback || '',
             answer: data.answer || '',
+            user_answer: answer,
             explanation_pt: data.explanation_pt || '',
             revealed: false,
         };
@@ -575,23 +721,19 @@ export async function checkLessonAnswer(value) {
             recordLessonMistake(index, answer, data.answer, data.explanation_pt);
             toast('Errado! A resposta correta será mostrada.', 'error');
         }
+        state.lessonChecking = false;
         applyLessonResult(data, wasCompleted);
-        if (!data.correct) {
-            setTimeout(() => {
-                const lesson = state.activeLesson;
-                const total = lesson?.module?.total_activities ?? (state.lessonBoard?.activities || []).length;
-                const idx = lessonCurrentIndex();
-                if (idx + 1 < total) {
-                    advanceLesson();
-                }
-            }, 1500);
-        }
     }
     catch (error) {
+        if (seq !== lessonContextSeq || state.activeLesson?.module?.id !== lesson.module.id)
+            return;
+        state.lessonChecking = false;
         toast(`Não foi possível conferir: ${error.message}`, 'error');
+        renderLessonActivity();
     }
     finally {
-        state.lessonChecking = false;
+        if (seq === lessonContextSeq)
+            state.lessonChecking = false;
     }
 }
 export async function revealLessonAnswer() {
@@ -599,6 +741,7 @@ export async function revealLessonAnswer() {
     if (!lesson)
         return;
     const index = lessonCurrentIndex();
+    const seq = lessonContextSeq;
     const wasCompleted = lesson.module?.status === 'completed';
     try {
         const data = await api(`/api/lessons/${lesson.module.id}/reveal`, {
@@ -606,6 +749,8 @@ export async function revealLessonAnswer() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ activity_index: index }),
         });
+        if (seq !== lessonContextSeq || state.activeLesson?.module?.id !== lesson.module.id)
+            return;
         state.lessonFeedback[index] = {
             correct: false,
             revealed: true,
@@ -616,6 +761,8 @@ export async function revealLessonAnswer() {
         applyLessonResult(data, wasCompleted);
     }
     catch (error) {
+        if (seq !== lessonContextSeq || state.activeLesson?.module?.id !== lesson.module.id)
+            return;
         toast(`Não foi possível revelar: ${error.message}`, 'error');
     }
 }
@@ -624,6 +771,7 @@ export async function advanceLesson() {
     if (!lesson)
         return;
     const index = lessonCurrentIndex();
+    const seq = lessonContextSeq;
     const wasCompleted = lesson.module?.status === 'completed';
     try {
         const data = await api(`/api/lessons/${lesson.module.id}/advance`, {
@@ -631,11 +779,16 @@ export async function advanceLesson() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ activity_index: index }),
         });
+        if (seq !== lessonContextSeq || state.activeLesson?.module?.id !== lesson.module.id)
+            return;
         state.lessonReorder = [];
         state.lessonReorderIndex = -1;
+        state.lessonViewIndex = null;
         applyLessonResult(data, wasCompleted);
     }
     catch (error) {
+        if (seq !== lessonContextSeq || state.activeLesson?.module?.id !== lesson.module.id)
+            return;
         toast(`Não foi possível avançar: ${error.message}`, 'error');
     }
 }
@@ -656,11 +809,17 @@ export async function loadLessonActivityAudio(index) {
     const lesson = state.activeLesson;
     if (!lesson)
         return;
+    const seq = ++lessonAudioSeq;
+    const contextSeq = lessonContextSeq;
     try {
         const data = await api(`/api/lessons/${lesson.module.id}/activity/${index}/audio`);
+        if (seq !== lessonAudioSeq || contextSeq !== lessonContextSeq)
+            return;
         playBase64Wav(data.audio_base64, 'Atividade');
     }
     catch (error) {
+        if (seq !== lessonAudioSeq || contextSeq !== lessonContextSeq)
+            return;
         toast(`Áudio indisponível: ${error.message}`, 'error');
     }
 }
@@ -695,20 +854,27 @@ export async function resetLessonPractice(moduleId) {
     }
     const board = $('lessonBoard');
     const previous = board.innerHTML;
+    const seq = ++lessonContextSeq;
+    lessonAudioSeq += 1;
     board.innerHTML = '<div class="skeleton-card"></div>';
     try {
         const data = await api(`/api/lessons/${moduleId}/reset`, { method: 'POST' });
+        if (seq !== lessonContextSeq)
+            return;
         resetLessonSessionState();
         renderLessonSnapshot(data);
         toast('Aula reiniciada.', 'success');
         loadCurriculum(true);
     }
     catch (error) {
+        if (seq !== lessonContextSeq)
+            return;
         board.innerHTML = previous;
         toast(`Falha ao reiniciar: ${error.message}`, 'error');
     }
 }
 export function closeLesson() {
+    invalidateLessonRequests();
     state.activeLesson = null;
     state.lessonBoard = null;
     state.lessonProgress = null;

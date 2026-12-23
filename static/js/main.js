@@ -2,21 +2,22 @@
 // Editar aqui e rodar `npm run build` em front/ (saída em static/js/).
 import { toast } from './components/Toast.js';
 import { api } from './core/api.js';
-import { playBase64Wav, readAloud, stopAudio, toggleRate, toggleRecording, updateRateLabel } from './core/audio.js';
+import { cancelRecording, playBase64Wav, readAloud, stopAudio, toggleRate, toggleRecording, updateRateLabel } from './core/audio.js';
 import { $ } from './core/dom.js';
 import { state } from './core/state.js';
 import { initTheme } from './core/theme.js';
 import { initSession, sendText, updateChatMeta } from './features/chat.js';
-import { checkStudy, closeFlashcardEditor, deleteCard, exitStudy, gradeCard, gradeStudyCard, loadFlashcards, openFlashcardEditor, restartStudy, revealStudy, saveFlashcardEditor, startStudy } from './features/flashcards.js';
-import { advanceLesson, checkLessonAnswer, checkLessonReorder, closeLesson, lessonCurrentIndex, loadCurriculum, loadLessonActivityAudio, openLesson, renderLessonActivity, renderReorderPieces, resetLessonPractice, resetLessonSessionState, revealLessonAnswer, saveLessonCard } from './features/lesson.js';
+import { cancelStudy, checkStudy, closeFlashcardEditor, deleteCard, exitStudy, gradeCard, gradeStudyCard, loadFlashcards, openFlashcardEditor, restartStudy, revealStudy, saveFlashcardEditor, startStudy } from './features/flashcards.js';
+import { advanceLesson, checkLessonAnswer, checkLessonReorder, closeLesson, exitLessonReview, invalidateLessonRequests, lessonCurrentIndex, loadCurriculum, loadLessonActivityAudio, openLesson, openLessonStep, renderLessonActivity, renderReorderPieces, resetLessonPractice, resetLessonSessionState, revealLessonAnswer, saveLessonCard } from './features/lesson.js';
 import { clearMemory, deleteMemory, loadMemory, refreshMemory } from './features/memory.js';
-import { closeSelectionPopover, generateReading, handlePassageSelection, saveAllVocab, saveSelection, saveSingleVocab, selectionScopeFor, speakSelection, submitReadingAnswer } from './features/reading.js';
+import { clearReadingStage, closeSelectionPopover, generateReading, handlePassageSelection, saveAllVocab, saveSelection, saveSingleVocab, selectionScopeFor, speakSelection, submitReadingAnswer } from './features/reading.js';
 import { loadReviews, markReviewDone } from './features/review.js';
 import { loadStats } from './features/stats.js';
 import { clearTranslationStage, generateTranslation, handleTranslationDirectionChange } from './features/translation.js';
+import { clearWritingStage, generateWritingPrompt, playWritingCorrected } from './features/writing.js';
 import { loadToday } from './features/today.js';
 import { clearPlacementStage, loadPlacement } from './features/placement.js';
-export function showTab(tab) {
+export function showTab(tab, options = {}) {
     document.querySelectorAll('.tab').forEach((button) => {
         const active = button.dataset.tab === tab;
         button.classList.toggle('is-active', active);
@@ -30,6 +31,8 @@ export function showTab(tab) {
         view.hidden = !active;
         view.classList.toggle('is-active', active);
     });
+    if (options.skipLoad)
+        return;
     if (tab === 'today')
         loadToday();
     if (tab === 'placement')
@@ -38,6 +41,8 @@ export function showTab(tab) {
         loadCurriculum();
     if (tab === 'flashcards')
         loadFlashcards();
+    if (tab === 'write' && !state.currentWriting)
+        generateWritingPrompt(true);
     if (tab === 'review')
         loadReviews();
     if (tab === 'stats') {
@@ -50,6 +55,7 @@ export function showTab(tab) {
     }
 }
 export function clearLessonStage() {
+    invalidateLessonRequests();
     state.activeLesson = null;
     state.lessonBoard = null;
     state.lessonProgress = null;
@@ -65,18 +71,18 @@ export function reloadCurriculumTab() {
     clearLessonStage();
     loadCurriculum();
 }
+let levelChangeSeq = 0;
 export async function onLanguageChange() {
     state.lang = $('langSelect').value;
+    levelChangeSeq += 1;
     state.memory = null;
-    if (state.study.active) {
-        state.study.active = false;
-        const stage = $('studyStage');
-        if (stage)
-            stage.hidden = true;
-        $('flashcardsGrid').hidden = false;
-    }
+    cancelRecording();
+    cancelStudy();
+    state.flashcards = [];
     clearLessonStage();
+    clearReadingStage();
     clearTranslationStage();
+    clearWritingStage();
     clearPlacementStage();
     stopAudio();
     await initSession();
@@ -94,43 +100,80 @@ export async function onLanguageChange() {
         loadStats();
         loadMemory();
     }
+    if (!$('view-write').hidden)
+        generateWritingPrompt(true);
 }
 export async function onLevelChange() {
-    const level = $('levelSelect').value;
+    const select = $('levelSelect');
+    const level = select.value;
+    const previous = state.level;
+    const lang = state.lang;
+    const seq = ++levelChangeSeq;
+    cancelRecording();
+    stopAudio();
     try {
         await api('/api/level', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ lang: state.lang, level }),
+            body: JSON.stringify({ lang, level }),
         });
+        if (seq !== levelChangeSeq || lang !== state.lang)
+            return false;
         state.level = level;
         clearLessonStage();
+        clearReadingStage();
+        clearWritingStage();
         updateChatMeta();
         await initSession();
+        if (seq !== levelChangeSeq || lang !== state.lang)
+            return false;
         if (!$('view-lesson').hidden)
             loadCurriculum();
+        if (!$('view-write').hidden)
+            generateWritingPrompt(true);
         if (!$('view-stats').hidden)
             loadStats();
+        if (!$('view-today').hidden)
+            loadToday();
         toast(`Nível atualizado para ${level}.`, 'success');
+        return true;
     }
     catch (error) {
-        toast(`Falha ao atualizar o nível: ${error.message}`, 'error');
+        if (seq === levelChangeSeq && lang === state.lang) {
+            if (select.value === level)
+                select.value = previous;
+            toast(`Falha ao atualizar o nível: ${error.message}`, 'error');
+        }
+        return false;
     }
 }
 export async function onScenarioChange() {
     const scenario = $('scenarioSelect').value;
+    const lang = state.lang;
+    const previous = state.scenario;
+    cancelRecording();
+    stopAudio();
     try {
         await api('/api/scenario', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ lang: state.lang, scenario }),
+            body: JSON.stringify({ lang, scenario }),
         });
+        if (lang !== state.lang)
+            return;
         state.scenario = scenario;
         updateChatMeta();
         await initSession();
+        if (lang !== state.lang)
+            return;
         toast('Cenário atualizado.', 'success');
     }
     catch (error) {
+        if (lang !== state.lang)
+            return;
+        const select = $('scenarioSelect');
+        if (select.value === scenario)
+            select.value = previous;
         toast(`Falha ao atualizar o cenário: ${error.message}`, 'error');
     }
 }
@@ -138,15 +181,21 @@ export async function resetConversation() {
     if (!window.confirm('Salvar a memória deste papo e iniciar uma nova conversa?'))
         return;
     const button = $('resetBtn');
+    const lang = state.lang;
     button.disabled = true;
     button.textContent = 'Salvando…';
+    cancelRecording();
+    stopAudio();
     try {
-        await api(`/api/chat/reset/${state.lang}`, { method: 'POST' });
+        await api(`/api/chat/reset/${lang}`, { method: 'POST' });
+        if (lang !== state.lang)
+            return;
         toast('Novo papo iniciado.', 'success');
         await initSession();
     }
     catch (error) {
-        toast(`Falha ao reiniciar: ${error.message}`, 'error');
+        if (lang === state.lang)
+            toast(`Falha ao reiniciar: ${error.message}`, 'error');
     }
     finally {
         button.disabled = false;
@@ -161,12 +210,24 @@ export function handleActionClick(event) {
     if (!button)
         return;
     switch (button.dataset.action) {
-        case 'speak':
-            readAloud(button.dataset.text || '');
+        case 'speak': {
+            let sourceLang = state.lang;
+            if (button.closest('.reading-paper') && state.currentReading) {
+                sourceLang = state.currentReading.lang || state.lang;
+            }
+            else if (button.closest('.lesson-board') && state.activeLesson?.module) {
+                sourceLang = state.activeLesson.module.language || state.lang;
+            }
+            else if (button.closest('.flashcard') || button.closest('.review-card')) {
+                sourceLang = state.lang;
+            }
+            readAloud(button.dataset.text || '', sourceLang);
             break;
+        }
         case 'play-reading-text':
-            if (state.currentReading)
-                readAloud(state.currentReading.reading.text);
+            if (state.currentReading) {
+                readAloud(state.currentReading.reading.text, state.currentReading.lang || state.lang);
+            }
             break;
         case 'play-reading-question':
             if (state.currentReading) {
@@ -175,6 +236,12 @@ export function handleActionClick(event) {
             break;
         case 'play-feedback':
             playBase64Wav(state.lastFeedbackAudio, 'Feedback do tutor');
+            break;
+        case 'another-writing-topic':
+            generateWritingPrompt(true);
+            break;
+        case 'play-writing-corrected':
+            playWritingCorrected();
             break;
         case 'save-vocab':
             saveSingleVocab(Number(button.dataset.index), button);
@@ -236,6 +303,12 @@ export function handleActionClick(event) {
             break;
         case 'lesson-advance':
             advanceLesson();
+            break;
+        case 'lesson-open-step':
+            openLessonStep(Number(button.dataset.index));
+            break;
+        case 'lesson-exit-review':
+            exitLessonReview();
             break;
         case 'lesson-toggle-hint': {
             const hintIndex = Number(button.dataset.index);
@@ -341,6 +414,11 @@ export function init() {
         generateTranslation();
     });
     $('translationDirection').addEventListener('change', handleTranslationDirectionChange);
+    $('writingForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        generateWritingPrompt(false);
+    });
+    $('btnRandomWriting').addEventListener('click', () => generateWritingPrompt(true));
     document.addEventListener('submit', (event) => {
         const target = event.target;
         if (target.id === 'readingAnswerForm') {
@@ -396,7 +474,7 @@ export function init() {
     document.addEventListener('click', handleActionClick);
     window.addEventListener('hashchange', () => {
         const tab = window.location.hash.replace('#', '');
-        if (['today', 'placement', 'chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(tab)) {
+        if (['today', 'placement', 'chat', 'lesson', 'read', 'translate', 'write', 'flashcards', 'review', 'stats'].includes(tab)) {
             showTab(tab);
         }
     });
@@ -404,7 +482,7 @@ export function init() {
     updateRateLabel();
     initSession();
     const initialTab = window.location.hash.replace('#', '');
-    if (['today', 'placement', 'chat', 'lesson', 'read', 'translate', 'flashcards', 'review', 'stats'].includes(initialTab)) {
+    if (['today', 'placement', 'chat', 'lesson', 'read', 'translate', 'write', 'flashcards', 'review', 'stats'].includes(initialTab)) {
         showTab(initialTab);
         return;
     }

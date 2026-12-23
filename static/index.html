@@ -71,9 +71,10 @@
   <link rel="stylesheet" href="/static/css/features/study.css" />
   <link rel="stylesheet" href="/static/css/features/lesson-activities.css" />
   <link rel="stylesheet" href="/static/css/features/translation.css" />
+  <link rel="stylesheet" href="/static/css/features/writing.css" />
   <link rel="stylesheet" href="/static/css/features/today.css" />
   <link rel="stylesheet" href="/static/css/features/placement.css" />
-  <script type="module" src="/static/js/main.js"></script>
+  <script type="module" src="/static/js/main.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -185,6 +186,17 @@
       aria-controls="view-translate"
     >
       Tradução
+    </button>
+    <button
+      type="button"
+      id="tab-write"
+      class="tab"
+      data-tab="write"
+      role="tab"
+      aria-selected="false"
+      aria-controls="view-write"
+    >
+      Escrita
     </button>
     <button
       type="button"
@@ -380,6 +392,34 @@
       </div>
 
       <div id="translationResult" class="translation-result" hidden></div>
+    </section>
+
+    <!-- Escrita -->
+    <section id="view-write" class="view" role="tabpanel" aria-labelledby="tab-write" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Escrita guiada</h2>
+            <p class="panel-subtitle">
+              Receba um tema aleatório, escreva seu texto no idioma alvo e veja como melhorar.
+            </p>
+          </div>
+        </div>
+
+        <form id="writingForm" class="inline-form">
+          <input
+            id="writingTopic"
+            class="text-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Tema próprio (opcional) — deixe vazio para sortear..."
+          />
+          <button type="button" id="btnRandomWriting" class="btn btn-ghost">Tema aleatório</button>
+          <button type="submit" id="btnGenWriting" class="btn btn-primary">Gerar tema</button>
+        </form>
+      </div>
+
+      <div id="writingResult" class="writing-result" hidden></div>
     </section>
 
     <!-- Flashcards -->

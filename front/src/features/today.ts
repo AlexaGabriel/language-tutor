@@ -11,6 +11,10 @@ import { showTab } from '../main.js';
 
 const COMPLETED_KEY = (lang: string, date: string) => `today|${lang}|${date}`;
 
+let currentCompleted = new Set<string>();
+let lastTodayData: any = null;
+let todaySeq = 0;
+
 function getCompletedToday(lang: string, date: string): Set<string> {
   try {
     const raw = localStorage.getItem(COMPLETED_KEY(lang, date));
@@ -36,11 +40,15 @@ function itemKey(item): string {
 export async function loadToday(): Promise<void> {
   const host = document.getElementById('todayResult');
   if (!host) return;
+  const seq = ++todaySeq;
+  const lang = state.lang;
   host.innerHTML = '<div class="skeleton-card"></div><div class="skeleton-card"></div>';
   try {
-    const data = await api(`/api/today/${state.lang}`);
+    const data = await api(`/api/today/${lang}`);
+    if (seq !== todaySeq || lang !== state.lang) return;
     renderToday(data);
   } catch (error) {
+    if (seq !== todaySeq || lang !== state.lang) return;
     renderTodayError(host, error);
   }
 }
@@ -62,7 +70,7 @@ function planItemMarkup(item, completed: Set<string>): string {
   const checked = done ? 'checked' : '';
   return `
     <div class="today-plan-item ${doneCls}">
-      <input type="checkbox" class="today-checkbox" data-today-checkbox="${escapeHtml(key)}" ${checked} />
+      <input type="checkbox" class="today-checkbox" data-today-checkbox="${escapeHtml(key)}" aria-label="Marcar ${escapeHtml(item.title || 'atividade')} como feito" ${checked} />
       <div>
         <strong class="${doneCls ? 'is-done' : ''}">${escapeHtml(item.title || '')}</strong>
         <span class="${doneCls ? 'is-done' : ''}">${escapeHtml(item.detail || '')}</span>
@@ -85,11 +93,17 @@ export function renderToday(data): void {
   }
 
   const today = data.today || {};
+  const lang = data.lang || state.lang;
   const goal = Number(data.daily_goal || 5);
   const plan = Array.isArray(data.plan) ? data.plan : [];
   const weaknesses = Array.isArray(data.weaknesses) ? data.weaknesses : [];
-  const completed = getCompletedToday(state.lang, data.date);
-  const done = completed.size;
+  const planKeys = plan.map(itemKey);
+  const validKeys = new Set(planKeys);
+  const stored = getCompletedToday(lang, data.date);
+  currentCompleted = new Set([...stored].filter((key) => validKeys.has(key)));
+  lastTodayData = data;
+  const completed = currentCompleted;
+  const done = planKeys.filter((key) => completed.has(key)).length;
   const pct = goal > 0 ? Math.min(100, Math.round((done / goal) * 100)) : 0;
   const streak = Number(data.streak_days || 0);
 
@@ -141,10 +155,15 @@ export function renderToday(data): void {
     checkbox.addEventListener('change', (event) => {
       const target = event.target as HTMLInputElement;
       const key = target.dataset.todayCheckbox || '';
-      const next = new Set(completed);
-      if (target.checked) next.add(key); else next.delete(key);
-      saveCompletedToday(state.lang, data.date, next);
-      void loadToday();
+      if (target.checked) currentCompleted.add(key); else currentCompleted.delete(key);
+      saveCompletedToday(lang, data.date, currentCompleted);
+      if (lastTodayData === data) {
+        renderToday(lastTodayData);
+        const next = Array.from(
+          host.querySelectorAll<HTMLInputElement>('[data-today-checkbox]')
+        ).find((item) => item.dataset.todayCheckbox === key);
+        next?.focus();
+      }
     });
   });
 }
@@ -171,6 +190,10 @@ export async function runTodayAction(button: HTMLElement): Promise<void> {
     showTab('read');
     return;
   }
+  if (action === 'writing') {
+    showTab('write');
+    return;
+  }
   if (action === 'chat') {
     showTab('chat');
   }
@@ -178,13 +201,15 @@ export async function runTodayAction(button: HTMLElement): Promise<void> {
 
 async function openTodayLesson(moduleId: number): Promise<void> {
   if (!moduleId) return;
-  showTab('lesson');
+  showTab('lesson', { skipLoad: true });
   await loadCurriculum(true);
   await openLesson(moduleId);
 }
 
 async function openTodayStudy(): Promise<void> {
-  showTab('flashcards');
-  await loadFlashcards();
+  const lang = state.lang;
+  showTab('flashcards', { skipLoad: true });
+  const loaded = await loadFlashcards();
+  if (!loaded || lang !== state.lang) return;
   startStudy();
 }

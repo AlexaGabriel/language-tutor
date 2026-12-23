@@ -591,6 +591,134 @@ def update_module_progress(
     return get_module(module_id)
 
 
+def persist_lesson_progress(
+    module_id: int,
+    board: dict,
+    results: list[dict],
+    activity_index: int,
+) -> dict:
+    """Atualiza aula, XP e evento de estudo na mesma transação serializada."""
+    from app.modules.lessons.domain import (
+        compute_score,
+        is_lesson_complete,
+        mastered_from_results,
+        xp_award,
+    )
+
+    conn = get_connection()
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute(
+            "SELECT * FROM curriculum_modules WHERE id = ?", (module_id,)
+        ).fetchone()
+        if row is None:
+            raise ValueError("Módulo não encontrado.")
+        module = _row_to_module(row)
+        language = module["language"]
+        total = len(board.get("activities") or [])
+        score = compute_score(results, total)
+        completed = is_lesson_complete(results, total)
+        status = "completed" if completed else "in_progress"
+        xp_total_module, xp_earned = xp_award(
+            score, completed, module.get("xp_awarded")
+        )
+        next_index = (
+            total if completed
+            else max(0, min(int(activity_index), max(total - 1, 0)))
+        )
+        stamp = _now()
+
+        sets = [
+            "score = ?",
+            "mastered_concepts = ?",
+            "status = ?",
+            "xp_awarded = ?",
+            "activity_index = ?",
+            "activity_results = ?",
+        ]
+        params = [
+            score,
+            json.dumps(mastered_from_results(results), ensure_ascii=False),
+            status,
+            xp_total_module,
+            next_index,
+            json.dumps(results, ensure_ascii=False),
+        ]
+        if completed:
+            sets.append("completed_at = ?")
+            params.append(stamp)
+        params.append(module_id)
+        conn.execute(
+            f"UPDATE curriculum_modules SET {', '.join(sets)} WHERE id = ?",
+            params,
+        )
+
+        next_module = None
+        if completed:
+            next_row = conn.execute(
+                """SELECT * FROM curriculum_modules
+                   WHERE language = ? AND order_index > ?
+                   ORDER BY order_index LIMIT 1""",
+                (language, module["order_index"]),
+            ).fetchone()
+            if next_row is not None:
+                if next_row["status"] == "locked":
+                    conn.execute(
+                        "UPDATE curriculum_modules SET status = 'available' WHERE id = ?",
+                        (next_row["id"],),
+                    )
+                    next_row = conn.execute(
+                        "SELECT * FROM curriculum_modules WHERE id = ?",
+                        (next_row["id"],),
+                    ).fetchone()
+                next_module = _row_to_module(next_row)
+
+        conn.execute(
+            "INSERT OR IGNORE INTO student_progress (language, xp, updated_at) VALUES (?, 0, ?)",
+            (language, stamp),
+        )
+        if xp_earned:
+            conn.execute(
+                "UPDATE student_progress SET xp = xp + ?, updated_at = ? WHERE language = ?",
+                (xp_earned, stamp, language),
+            )
+        xp_row = conn.execute(
+            "SELECT xp FROM student_progress WHERE language = ?", (language,)
+        ).fetchone()
+        xp_total = xp_row["xp"] if xp_row else 0
+
+        was_completed = module.get("status") == "completed"
+        if completed and not was_completed:
+            conn.execute(
+                "INSERT INTO study_events (language, kind, xp_delta, created_at) VALUES (?, ?, ?, ?)",
+                (language, "lesson_completed", xp_earned, stamp),
+            )
+        elif xp_earned > 0:
+            conn.execute(
+                "INSERT INTO study_events (language, kind, xp_delta, created_at) VALUES (?, ?, ?, ?)",
+                (language, "lesson_progress", xp_earned, stamp),
+            )
+
+        conn.commit()
+        updated = _row_to_module(
+            conn.execute(
+                "SELECT * FROM curriculum_modules WHERE id = ?", (module_id,)
+            ).fetchone()
+        )
+        return {
+            "module": updated,
+            "completed": completed,
+            "xp_earned": xp_earned,
+            "xp_total": xp_total,
+            "next_module": next_module,
+        }
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 def unlock_next_module(module_id: int) -> dict | None:
     current = get_module(module_id)
     if current is None:
@@ -863,11 +991,15 @@ def get_review_items(lang_code: str, limit: int = 5) -> list[dict]:
     return [dict(r) for r in rows]
 
 
-def increment_review(mistake_id: int):
+def increment_review(mistake_id: int) -> bool:
     conn = get_connection()
-    conn.execute("UPDATE mistakes SET reviewed_count = reviewed_count + 1 WHERE id = ?", (mistake_id,))
+    cursor = conn.execute(
+        "UPDATE mistakes SET reviewed_count = reviewed_count + 1 WHERE id = ?",
+        (mistake_id,),
+    )
     conn.commit()
     conn.close()
+    return cursor.rowcount > 0
 
 
 def get_stats() -> dict:
@@ -1098,6 +1230,15 @@ def get_lesson_judgement(module_key: str, activity_index: int, answer_norm: str)
         "corrected": row["corrected"] or "",
         "explanation_pt": row["explanation_pt"] or "",
     }
+
+
+def delete_lesson_judgements(module_key: str) -> None:
+    conn = get_connection()
+    conn.execute(
+        "DELETE FROM lesson_judgements WHERE module_key = ?", (module_key,)
+    )
+    conn.commit()
+    conn.close()
 
 
 def set_lesson_judgement(
@@ -1616,6 +1757,12 @@ def _build_today_plan(current_module, due_flashcards: int, pending_mistakes: int
         "title": "Leitura guiada",
         "detail": "Leia e responda à pergunta de compreensão",
         "cta": "Ler",
+    })
+    plan.append({
+        "type": "writing",
+        "title": "Escrita guiada",
+        "detail": "Escreva um texto curto e receba correções",
+        "cta": "Escrever",
     })
     plan.append({
         "type": "chat",

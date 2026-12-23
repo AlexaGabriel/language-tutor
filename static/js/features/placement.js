@@ -27,7 +27,11 @@ let answers = {};
 let plays = {};
 let appliedLevel = false;
 let loadSeq = 0;
+let startSeq = 0;
+let submitSeq = 0;
+let audioSeq = 0;
 let starting = false;
+let writingDraft = '';
 function host() {
     return $('placementResult');
 }
@@ -129,14 +133,20 @@ function renderIntro(attempts = []) {
 async function startPlacement() {
     if (starting)
         return;
+    const seq = ++startSeq;
+    const lang = state.lang;
     starting = true;
+    stopAudio();
+    audioSeq += 1;
     renderLoading('Preparando seu teste…');
     try {
         const data = await api('/api/placement/start', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ lang: state.lang }),
+            body: JSON.stringify({ lang }),
         });
+        if (seq !== startSeq || lang !== state.lang)
+            return;
         testData = data;
         lastResult = null;
         currentIndex = 0;
@@ -144,16 +154,20 @@ async function startPlacement() {
         answers = {};
         plays = {};
         appliedLevel = false;
+        writingDraft = '';
         renderQuestion();
     }
     catch (error) {
+        if (seq !== startSeq || lang !== state.lang)
+            return;
         toast(`Falha ao iniciar o teste: ${error.message}`, 'error');
         renderLoadError(`Não foi possível preparar o teste: ${error.message}`, () => {
             void startPlacement();
         });
     }
     finally {
-        starting = false;
+        if (seq === startSeq)
+            starting = false;
     }
 }
 function totalSteps() {
@@ -168,6 +182,7 @@ function progressMarkup(stepNumber) {
 function renderQuestion() {
     if (!testData)
         return;
+    audioSeq += 1;
     const question = testData.questions[currentIndex];
     if (!question) {
         renderWritingStep();
@@ -221,6 +236,10 @@ function renderQuestion() {
             const currentPlays = plays[question.id] || 0;
             if (currentPlays >= maxPlays)
                 return;
+            const seq = ++audioSeq;
+            const lang = testData.lang || state.lang;
+            const attemptId = testData.attempt_id;
+            const questionId = question.id;
             playBtn.disabled = true;
             if (!question.audio_base64) {
                 playBtn.textContent = 'Gerando áudio…';
@@ -229,17 +248,21 @@ function renderQuestion() {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            lang: state.lang,
-                            attempt_id: testData.attempt_id,
-                            question_id: question.id,
+                            lang,
+                            attempt_id: attemptId,
+                            question_id: questionId,
                         }),
                     });
                     question.audio_base64 = data.audio_base64 || '';
                 }
                 catch (error) {
+                    if (seq !== audioSeq)
+                        return;
                     toast(`Falha ao gerar o áudio: ${error.message}`, 'error');
                 }
             }
+            if (seq !== audioSeq || !testData || testData.attempt_id !== attemptId)
+                return;
             if (!question.audio_base64) {
                 playBtn.textContent = `Ouvir áudio (${currentPlays}/${maxPlays})`;
                 playBtn.disabled = false;
@@ -272,6 +295,7 @@ function renderQuestion() {
 function renderWritingStep() {
     if (!testData)
         return;
+    audioSeq += 1;
     onWritingStep = true;
     const prompt = testData.writing_prompt || {};
     const isSpanish = (testData.lang || state.lang) === 'es';
@@ -297,24 +321,42 @@ function renderWritingStep() {
         const words = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
         counter.textContent = `${words} palavras — mire entre 80 e 120, mas escreva o que conseguir.`;
     };
-    textarea.addEventListener('input', updateCount);
+    textarea.value = writingDraft;
+    updateCount();
+    textarea.addEventListener('input', () => {
+        writingDraft = textarea.value;
+        updateCount();
+    });
     textarea.focus();
     $('btnPlacementBackToQuestions').addEventListener('click', () => {
+        if (!testData)
+            return;
+        writingDraft = textarea.value;
         onWritingStep = false;
         currentIndex = testData.questions.length - 1;
         renderQuestion();
     });
     $('btnSubmitPlacement').addEventListener('click', () => {
+        writingDraft = textarea.value;
         void submitPlacement();
     });
 }
 async function submitPlacement() {
+    if (!testData)
+        return;
     const missing = (testData.questions || []).filter((question) => !String(answers[question.id] || '').trim());
     if (missing.length && !window.confirm(`Você ainda não respondeu ${missing.length} questão(ões). Enviar mesmo assim?`)) {
         return;
     }
-    const btn = $('btnSubmitPlacement');
-    const writing = $('placementWriting').value;
+    const btn = document.getElementById('btnSubmitPlacement');
+    if (!btn)
+        return;
+    const seq = ++submitSeq;
+    const lang = testData.lang || state.lang;
+    const attemptId = testData.attempt_id;
+    const writingPromptId = testData.writing_prompt?.id || '';
+    const answersSnapshot = Object.entries(answers).map(([id, answer]) => ({ id, answer }));
+    const writing = writingDraft;
     btn.disabled = true;
     btn.textContent = 'Corrigindo… (a escrita leva alguns segundos)';
     try {
@@ -322,21 +364,26 @@ async function submitPlacement() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                lang: state.lang,
-                attempt_id: testData.attempt_id,
-                answers: Object.entries(answers).map(([id, answer]) => ({ id, answer })),
-                writing_prompt_id: testData.writing_prompt?.id || '',
+                lang,
+                attempt_id: attemptId,
+                answers: answersSnapshot,
+                writing_prompt_id: writingPromptId,
                 writing,
             }),
         });
+        if (seq !== submitSeq || lang !== state.lang)
+            return;
         lastResult = data;
         testData = null;
         onWritingStep = false;
         appliedLevel = false;
+        writingDraft = '';
         renderResult();
         host().scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     catch (error) {
+        if (seq !== submitSeq || lang !== state.lang)
+            return;
         toast(`Falha ao enviar o teste: ${error.message}`, 'error');
         btn.disabled = false;
         btn.textContent = 'Enviar teste';
@@ -473,10 +520,22 @@ function renderResult() {
     const applyBtn = document.getElementById('btnApplyPlacementLevel');
     if (applyBtn) {
         applyBtn.addEventListener('click', async () => {
+            const currentResult = result;
+            const select = $('levelSelect');
+            const previousSelectValue = select.value;
             applyBtn.disabled = true;
             applyBtn.textContent = 'Aplicando…';
-            $('levelSelect').value = result.estimated_level;
-            await onLevelChange();
+            select.value = result.estimated_level;
+            const ok = await onLevelChange();
+            if (lastResult !== currentResult)
+                return;
+            if (!ok) {
+                if (select.value === result.estimated_level)
+                    select.value = previousSelectValue;
+                appliedLevel = false;
+                renderResult();
+                return;
+            }
             appliedLevel = true;
             renderResult();
         });
@@ -490,6 +549,10 @@ function renderResult() {
 }
 export function clearPlacementStage() {
     loadSeq += 1;
+    startSeq += 1;
+    submitSeq += 1;
+    audioSeq += 1;
+    starting = false;
     stopAudio();
     testData = null;
     lastResult = null;
@@ -498,6 +561,7 @@ export function clearPlacementStage() {
     answers = {};
     plays = {};
     appliedLevel = false;
+    writingDraft = '';
     const result = document.getElementById('placementResult');
     if (result)
         result.innerHTML = '';

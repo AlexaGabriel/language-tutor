@@ -993,6 +993,138 @@ class TranslationModeTests(unittest.TestCase):
         self.assertIn("I traveled to Madrid.", prompt)
 
 
+class WritingModeTests(unittest.TestCase):
+    """Modo Escrita: XP persistido, erro de validação e um erro por envio."""
+
+    def setUp(self):
+        import app.main as main_module
+
+        self._main = main_module
+        self._tmp = tempfile.TemporaryDirectory()
+        self._prev_db_path = database.DB_PATH
+        database.DB_PATH = os.path.join(self._tmp.name, "study.db")
+        database.LESSONS_CACHE = None
+        database.init_db()
+
+    def tearDown(self):
+        database.DB_PATH = self._prev_db_path
+        self._tmp.cleanup()
+
+    def _client(self):
+        from fastapi.testclient import TestClient
+
+        return TestClient(self._main.app, raise_server_exceptions=False)
+
+    @staticmethod
+    def _evaluation(corrections=None):
+        from app.modules.writing.schemas import WritingCorrection, WritingEvaluation
+
+        return WritingEvaluation(
+            corrected_text="I have a dog.",
+            overall_feedback_pt="Bom texto.",
+            strengths=["Clareza"],
+            corrections=corrections or [],
+            next_step_pt="Revise o present simple.",
+            grammar_topic="present simple" if corrections else "",
+        )
+
+    def test_check_clean_text_persists_xp(self):
+        with patch.object(self._main, "evaluate_writing", return_value=self._evaluation()):
+            response = self._client().post(
+                "/api/writing/check",
+                json={"lang": "en", "topic": "pets", "text": "I have a dog."},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(database.get_student_progress("en")["xp"], 5)
+
+    def test_check_logs_only_one_mistake_per_submission(self):
+        from app.modules.writing.schemas import WritingCorrection
+
+        corrections = [
+            WritingCorrection(
+                original="I has", suggestion="I have", explanation_pt="Use have com I."
+            ),
+            WritingCorrection(
+                original="a dogs", suggestion="a dog", explanation_pt="Singular."
+            ),
+        ]
+        with patch.object(
+            self._main, "evaluate_writing", return_value=self._evaluation(corrections)
+        ):
+            response = self._client().post(
+                "/api/writing/check",
+                json={"lang": "en", "topic": "pets", "text": "I has a dogs."},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(database.get_review_items("en")), 1)
+        self.assertEqual(database.get_student_progress("en")["xp"], 0)
+
+    def test_tts_validates_text_and_reports_unavailable_voice(self):
+        client = self._client()
+        self.assertEqual(
+            client.post("/api/tts", json={"lang": "en", "text": "  "}).status_code, 400
+        )
+        with patch.object(self._main, "synthesize_base64_wav", return_value=""):
+            response = client.post("/api/tts", json={"lang": "en", "text": "Hello"})
+        self.assertEqual(response.status_code, 503)
+
+
+class LessonPayloadEnrichmentTests(unittest.TestCase):
+    """Respostas já respondidas recebem gabarito; as futuras continuam ocultas."""
+
+    def setUp(self):
+        import app.main as main_module
+
+        self._main = main_module
+        self._tmp = tempfile.TemporaryDirectory()
+        self._prev_db_path = database.DB_PATH
+        database.DB_PATH = os.path.join(self._tmp.name, "study.db")
+        database.LESSONS_CACHE = None
+        database.init_db()
+
+    def tearDown(self):
+        database.DB_PATH = self._prev_db_path
+        self._tmp.cleanup()
+
+    def test_payload_enriches_only_answered_results(self):
+        snapshot = {
+            "module": {
+                "id": 1, "language": "en", "level": "B1", "status": "in_progress",
+                "score": 50, "activity_index": 1,
+            },
+            "board": {
+                "title": "Lesson",
+                "activities": [
+                    {
+                        "kind": "fill_blank", "phase": "practice", "prompt": "I ___ a dev.",
+                        "instruction_pt": "Complete.", "answer": "am",
+                        "explanation_pt": "am = sou.",
+                    },
+                    {
+                        "kind": "fill_blank", "phase": "practice", "prompt": "She ___ a teacher.",
+                        "instruction_pt": "Complete.", "answer": "is",
+                        "explanation_pt": "is = é.",
+                    },
+                ],
+            },
+            "progress": {
+                "activity_index": 1,
+                "activity_results": [
+                    {"index": 0, "status": "correct", "answer": "am"},
+                ],
+                "total": 2,
+                "correct": 1,
+                "score": 50,
+            },
+        }
+        with patch.object(self._main, "get_lesson_snapshot", return_value=snapshot):
+            payload = self._main._lesson_payload(1)
+        result = payload["progress"]["activity_results"][0]
+        self.assertEqual(result["correct_answer"], "am")
+        self.assertEqual(result["explanation_pt"], "am = sou.")
+        self.assertNotIn("answer", payload["board"]["activities"][0])
+
+
 class TodayDashboardTests(unittest.TestCase):
     """Hoje: eventos de estudo, streak, meta diária e plano do dia."""
 
@@ -1053,7 +1185,7 @@ class TodayDashboardTests(unittest.TestCase):
         self.assertGreaterEqual(dashboard["pending_mistakes"], 1)
         plan_types = {item["type"] for item in dashboard["plan"]}
         self.assertTrue(
-            {"review_flashcards", "review_mistakes", "translation", "reading", "chat"}
+            {"review_flashcards", "review_mistakes", "translation", "reading", "writing", "chat"}
             <= plan_types
         )
         self.assertIn("continue_lesson", plan_types)

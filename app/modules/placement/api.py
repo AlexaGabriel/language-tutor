@@ -8,7 +8,7 @@ from app.modules.placement.schemas import (
     PlacementSubmitRequest,
 )
 from app.modules.placement.service import PlacementService
-from app.shared.errors import NotFoundError, ValidationAppError
+from app.shared.errors import NotFoundError, OllamaServiceError, ValidationAppError
 
 router = APIRouter(prefix="/api/placement", tags=["placement"])
 
@@ -33,6 +33,8 @@ def placement_audio(req: PlacementAudioRequest, service: PlacementService = Depe
         raise HTTPException(status_code=404, detail=str(error))
     except ValidationAppError as error:
         raise HTTPException(status_code=400, detail=str(error))
+    except OllamaServiceError as error:
+        raise HTTPException(status_code=503, detail=str(error))
 
 
 @router.post("/submit")

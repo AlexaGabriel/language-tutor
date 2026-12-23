@@ -60,13 +60,19 @@ export function cardIsDue(card) {
 export function cardIsConsolidated(card) {
     return (card.mastered_count || 0) >= 3 || (card.interval_days || 0) >= 30;
 }
+let flashcardsSeq = 0;
 export async function loadFlashcards() {
     const grid = $('flashcardsGrid');
     const counter = $('cardsCount');
     const dueCounter = $('dueCount');
+    const seq = ++flashcardsSeq;
+    const lang = state.lang;
+    state.flashcards = [];
     grid.innerHTML = '<div class="skeleton-card"></div><div class="skeleton-card"></div>';
     try {
-        const data = await api(`/api/flashcards/${state.lang}`);
+        const data = await api(`/api/flashcards/${lang}`);
+        if (seq !== flashcardsSeq || lang !== state.lang)
+            return false;
         state.flashcards = data.cards;
         const total = data.cards.length;
         const due = data.cards.filter(cardIsDue).length;
@@ -80,14 +86,18 @@ export async function loadFlashcards() {
         <strong>Nenhum flashcard ainda</strong>
         <span>Gere um texto na aba Leitura, selecione uma palavra e salve o card.</span>
       </div>`;
-            return;
+            return true;
         }
         grid.innerHTML = data.cards.map(flashcardTemplate).join('');
+        return true;
     }
     catch (error) {
+        if (seq !== flashcardsSeq || lang !== state.lang)
+            return false;
         grid.innerHTML =
             '<div class="empty-state empty-wide"><strong>Não foi possível carregar os flashcards</strong></div>';
         toast(error.message, 'error');
+        return false;
     }
 }
 export async function gradeCard(id, grade, button) {
@@ -201,7 +211,24 @@ const STUDY_MODE_META = {
     translation: { tag: 'TRADUÇÃO', label: 'Tradução → termo' },
     audio: { tag: 'ÁUDIO', label: 'Ouvir → termo' },
 };
+let studySeq = 0;
+let studyGrading = false;
+export function cancelStudy() {
+    studySeq += 1;
+    studyGrading = false;
+    state.study.active = false;
+    const stage = $('studyStage');
+    if (stage) {
+        stage.hidden = true;
+        stage.innerHTML = '';
+    }
+    const grid = document.getElementById('flashcardsGrid');
+    if (grid)
+        grid.hidden = false;
+}
 export function startStudy() {
+    studySeq += 1;
+    studyGrading = false;
     const cards = state.flashcards || [];
     if (!cards.length) {
         toast('Crie alguns flashcards primeiro.', 'info');
@@ -238,13 +265,7 @@ export function startStudy() {
     renderStudyCard();
 }
 export function exitStudy() {
-    state.study.active = false;
-    const stage = $('studyStage');
-    if (stage) {
-        stage.hidden = true;
-        stage.innerHTML = '';
-    }
-    $('flashcardsGrid').hidden = false;
+    cancelStudy();
     loadFlashcards();
 }
 export function renderStudyCard() {
@@ -357,8 +378,15 @@ export function checkStudy() {
 export async function gradeStudyCard(grade, button) {
     const study = state.study;
     const card = study.queue[study.index];
-    if (!card)
+    if (!card || studyGrading)
         return;
+    const session = studySeq;
+    const studyRef = study;
+    studyGrading = true;
+    const gradeButtons = document.querySelectorAll('.study-grades button');
+    gradeButtons.forEach((item) => {
+        item.disabled = true;
+    });
     if (button)
         button.disabled = true;
     try {
@@ -367,6 +395,8 @@ export async function gradeStudyCard(grade, button) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ grade }),
         });
+        if (session !== studySeq || state.study !== studyRef)
+            return;
         if (grade === 'again')
             card.mastered_count = 0;
         else if (grade === 'hard')
@@ -378,9 +408,16 @@ export async function gradeStudyCard(grade, button) {
         study.revealed = false;
         study.answered = null;
         study.userAnswer = '';
+        studyGrading = false;
         renderStudyCard();
     }
     catch (error) {
+        if (session !== studySeq || state.study !== studyRef)
+            return;
+        studyGrading = false;
+        document.querySelectorAll('.study-grades button').forEach((item) => {
+            item.disabled = false;
+        });
         if (button)
             button.disabled = false;
         toast(`Falha ao atualizar o card: ${error.message}`, 'error');
@@ -406,7 +443,10 @@ export function renderStudySummary() {
     </article>`;
 }
 export async function restartStudy() {
-    await loadFlashcards();
+    const lang = state.lang;
+    const loaded = await loadFlashcards();
+    if (!loaded || lang !== state.lang)
+        return;
     startStudy();
 }
 /* --------------------------------------------------------------------------

@@ -9,6 +9,7 @@ import base64
 import io
 import threading
 import wave
+from collections import OrderedDict
 
 import ctranslate2
 import numpy as np
@@ -27,6 +28,10 @@ _whisper_model = None
 _voices: dict = {}
 _whisper_lock = threading.Lock()
 _voices_lock = threading.Lock()
+
+_TTS_CACHE_MAX = 128
+_tts_cache: OrderedDict[tuple, str] = OrderedDict()
+_tts_cache_lock = threading.Lock()
 
 device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
 compute_type = "float16" if device == "cuda" else "int8"
@@ -86,6 +91,12 @@ class WhisperSpeechToText:
 
 class PiperTextToSpeech:
     def synthesize(self, text: str, lang_code: str, speed_scale: float) -> str:
+        key = (lang_code, round(float(speed_scale), 3), text)
+        with _tts_cache_lock:
+            cached = _tts_cache.get(key)
+            if cached is not None:
+                _tts_cache.move_to_end(key)
+                return cached
         voice = _get_voice(lang_code)
         syn_config = SynthesisConfig(length_scale=speed_scale)
         chunks = list(voice.synthesize(text, syn_config=syn_config))
@@ -99,4 +110,10 @@ class PiperTextToSpeech:
             wf.setsampwidth(2)
             wf.setframerate(sample_rate)
             wf.writeframes(audio_data.tobytes())
-        return base64.b64encode(buf.getvalue()).decode("utf-8")
+        result = base64.b64encode(buf.getvalue()).decode("utf-8")
+        with _tts_cache_lock:
+            _tts_cache[key] = result
+            _tts_cache.move_to_end(key)
+            while len(_tts_cache) > _TTS_CACHE_MAX:
+                _tts_cache.popitem(last=False)
+        return result

@@ -51,7 +51,8 @@ class FlashcardService:
         if card is None:
             raise NotFoundError("Flashcard", card_id)
         result = apply_grade(card.interval_days, card.ease, card.reps, grade, now())
-        self._repo.save_grade(card_id, result)
+        if not self._repo.save_grade(card_id, result):
+            raise NotFoundError("Flashcard", card_id)
         db.record_study_event(card.language, "flashcard_graded")
 
     def master(self, card_id) -> None:

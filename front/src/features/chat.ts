@@ -110,24 +110,44 @@ export function updateChatMeta() {
   if (hint) hint.textContent = `Nível ${state.level}`;
 }
 
-export function setComposerBusy(busy) {
-  const input = $<HTMLInputElement>('textInput');
-  const send = $<HTMLButtonElement>('sendBtn');
-  const mic = $<HTMLButtonElement>('micBtn');
+let sessionSeq = 0;
+let sendSeq = 0;
+let sessionLoading = false;
+let composerBusy = false;
+
+function applyComposerState() {
+  const input = document.getElementById('textInput') as HTMLInputElement | null;
+  const send = document.getElementById('sendBtn') as HTMLButtonElement | null;
+  const mic = document.getElementById('micBtn') as HTMLButtonElement | null;
+  if (!input || !send || !mic) return;
+  const busy = composerBusy || sessionLoading;
   input.disabled = busy || state.recording;
   send.disabled = busy || state.recording;
   mic.disabled = busy;
-  send.textContent = busy ? 'Enviando…' : 'Enviar';
+  send.textContent = composerBusy ? 'Enviando…' : 'Enviar';
+}
+
+export function setComposerBusy(busy) {
+  composerBusy = Boolean(busy);
+  applyComposerState();
 }
 
 export async function initSession() {
   const box = $<HTMLDivElement>('chatBox');
+  const seq = ++sessionSeq;
+  const lang = state.lang;
+  sendSeq += 1;
+  composerBusy = false;
+  sessionLoading = true;
+  hideTyping();
+  applyComposerState();
   box.innerHTML =
     '<div class="chat-loading"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div>';
   state.history = [];
 
   try {
-    const data = await api(`/api/init/${state.lang}`);
+    const data = await api(`/api/init/${lang}`);
+    if (seq !== sessionSeq || lang !== state.lang) return;
     state.level = data.level;
     state.scenario = data.scenario;
 
@@ -155,14 +175,21 @@ export async function initSession() {
       playBase64Wav(data.audio_base64, 'Abertura do tutor', { silent: true });
     }
   } catch (error) {
+    if (seq !== sessionSeq || lang !== state.lang) return;
     box.innerHTML = `<div class="empty-state"><strong>Não foi possível carregar a sessão</strong><span>Verifique se o servidor e o Ollama estão rodando.</span><span class="mono">${escapeHtml(
       (error as Error).message
     )}</span></div>`;
     toast('Falha ao iniciar a sessão.', 'error');
+  } finally {
+    if (seq === sessionSeq) {
+      sessionLoading = false;
+      applyComposerState();
+    }
   }
 }
 
 export async function sendText() {
+  if (sessionLoading || composerBusy) return;
   const input = $<HTMLInputElement>('textInput');
   const message = input.value.trim();
   if (!message) return;
@@ -171,8 +198,16 @@ export async function sendText() {
     return;
   }
 
+  const seq = ++sendSeq;
+  const lang = state.lang;
+  const session = sessionSeq;
+  const box = $<HTMLDivElement>('chatBox');
+  const historyRef = state.history;
+  const current = () => seq === sendSeq && lang === state.lang && session === sessionSeq && historyRef === state.history;
+
   input.value = '';
   appendMessage('user', message);
+  const optimistic = box.lastElementChild;
   state.history.push({ role: 'user', content: message });
   showTyping();
   setComposerBusy(true);
@@ -181,9 +216,9 @@ export async function sendText() {
     const data = await api('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: state.lang, message, history: state.history }),
+      body: JSON.stringify({ lang, message, history: state.history }),
     });
-
+    if (!current()) return;
     hideTyping();
     state.history.push({ role: 'assistant', content: data.tutor.spoken_reply });
     appendMessage('assistant', data.tutor.spoken_reply, data.tutor, data.audio_base64, {
@@ -191,11 +226,19 @@ export async function sendText() {
     });
     playBase64Wav(data.audio_base64, 'Resposta do tutor');
   } catch (error) {
+    if (!current()) return;
     hideTyping();
+    if (optimistic && optimistic.isConnected) optimistic.remove();
+    if (historyRef.length && historyRef[historyRef.length - 1]?.role === 'user') {
+      historyRef.pop();
+    }
+    if (!input.value.trim()) input.value = message;
     toast(`Não foi possível enviar: ${(error as Error).message}`, 'error');
   } finally {
-    setComposerBusy(false);
-    input.focus();
+    if (current()) {
+      setComposerBusy(false);
+      input.focus();
+    }
   }
 }
 
@@ -210,6 +253,7 @@ export async function translateMessage(button, text, host) {
     return;
   }
 
+  const lang = state.lang;
   const original = button.textContent;
   button.disabled = true;
   button.textContent = 'Traduzindo…';
@@ -217,16 +261,20 @@ export async function translateMessage(button, text, host) {
     const data = await api('/api/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: state.lang, term: text, context: '', mode: 'text' }),
+      body: JSON.stringify({ lang, term: text, context: '', mode: 'text' }),
     });
+    if (!host.isConnected || lang !== state.lang) return;
     const note = document.createElement('p');
     note.className = 'bubble-translation';
     note.textContent = data.translation;
     host.appendChild(note);
   } catch (error) {
+    if (!host.isConnected || lang !== state.lang) return;
     toast(`Não foi possível traduzir a mensagem: ${(error as Error).message}`, 'error');
   } finally {
-    button.disabled = false;
-    button.textContent = original;
+    if (button.isConnected && lang === state.lang) {
+      button.disabled = false;
+      button.textContent = original;
+    }
   }
 }

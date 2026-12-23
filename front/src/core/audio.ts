@@ -14,46 +14,221 @@ let scriptProcessor: any = null;
 let micStream: MediaStream | null = null;
 let pcmChunks: Float32Array[] = [];
 
-export function playBase64Wav(base64: string | null, label = 'Resposta do tutor', options: { silent?: boolean } = {}): void {
-  if (!base64) {
-    if (!options.silent) toast('Áudio indisponível para esta mensagem.', 'info');
-    return;
-  }
+// Player de TTS: um AudioContext desbloqueado no primeiro gesto evita o
+// bloqueio de autoplay depois do await (síntese Piper pode levar segundos).
+let playbackContext: any = null;
+let currentSource: any = null;
+let currentHtmlAudio: HTMLAudioElement | null = null;
+let playSequence = 0;
+let readSequence = 0;
+let pendingPlay: (() => void) | null = null;
 
-  stopAudio();
-
-  const audio = new Audio('data:audio/wav;base64,' + base64);
-  audio.playbackRate = state.audio.rate;
-  state.audio.current = audio;
-
-  const dock = $<HTMLDivElement>('audioDock');
-  $<HTMLSpanElement>('audioLabel').textContent = label;
-  updateRateLabel();
-  dock.hidden = false;
-  dock.classList.add('is-playing');
-
-  audio.onended = stopAudio;
-  audio.onerror = () => {
-    if (!options.silent) toast('Não foi possível reproduzir o áudio.', 'error');
-    stopAudio();
-  };
-
-  audio.play().catch(() => {
-    if (!options.silent) toast('Clique em "Ouvir" para reproduzir o áudio.', 'info');
-    stopAudio();
-  });
+function playbackCtor(): any {
+  if (typeof window === 'undefined') return null;
+  return (window as any).AudioContext || (window as any).webkitAudioContext || null;
 }
 
-export function stopAudio() {
-  if (state.audio.current) {
-    state.audio.current.pause();
-    state.audio.current = null;
+function ensurePlaybackContext(): any {
+  if (!playbackContext) {
+    const Ctor = playbackCtor();
+    if (!Ctor) return null;
+    try {
+      playbackContext = new Ctor();
+    } catch {
+      playbackContext = null;
+    }
   }
+  return playbackContext;
+}
+
+export function unlockAudio(): void {
+  const ctx = ensurePlaybackContext();
+  if (!ctx) return;
+  const retry = () => {
+    if (ctx.state === 'running' && pendingPlay) {
+      const action = pendingPlay;
+      pendingPlay = null;
+      action();
+    }
+  };
+  if (ctx.state === 'suspended') {
+    ctx.resume().then(retry).catch(() => {});
+  } else {
+    retry();
+  }
+}
+
+if (typeof document !== 'undefined') {
+  const onGesture = () => unlockAudio();
+  document.addEventListener('pointerdown', onGesture, { capture: true, passive: true });
+  document.addEventListener('keydown', onGesture, { capture: true, passive: true });
+  document.addEventListener('click', onGesture, { capture: true, passive: true });
+}
+
+function decodeBase64(base64: string): ArrayBuffer | null {
+  try {
+    const payload = String(base64).replace(/^data:audio\/[^;]+;base64,/, '');
+    const binary = atob(payload);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes.buffer;
+  } catch {
+    return null;
+  }
+}
+
+function showAudioDock(label: string): void {
+  const dock = $<HTMLDivElement>('audioDock');
+  const labelNode = $<HTMLSpanElement>('audioLabel');
+  if (labelNode) labelNode.textContent = label;
+  updateRateLabel();
+  if (dock) {
+    dock.hidden = false;
+    dock.classList.add('is-playing');
+  }
+}
+
+function hideAudioDock(): void {
   const dock = $<HTMLDivElement>('audioDock');
   if (dock) {
     dock.classList.remove('is-playing');
     dock.hidden = true;
   }
+}
+
+function clearPlayback(): void {
+  if (currentSource) {
+    try {
+      currentSource.onended = null;
+      currentSource.stop();
+    } catch {
+      // fonte já finalizada
+    }
+    currentSource = null;
+  }
+  if (currentHtmlAudio) {
+    const audio = currentHtmlAudio;
+    currentHtmlAudio = null;
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+  }
+  if (state.audio.current) {
+    state.audio.current = null;
+  }
+  hideAudioDock();
+}
+
+export function playBase64Wav(
+  base64: string | null,
+  label = 'Resposta do tutor',
+  options: { silent?: boolean } = {}
+): void {
+  if (!base64) {
+    if (!options.silent) toast('Áudio indisponível para esta mensagem.', 'info');
+    return;
+  }
+
+  const token = ++playSequence;
+  readSequence += 1;
+  pendingPlay = null;
+  clearPlayback();
+  showAudioDock(label);
+
+  const startHtml = () => {
+    if (token !== playSequence) return;
+    const audio = new Audio('data:audio/wav;base64,' + base64);
+    audio.playbackRate = state.audio.rate;
+    currentHtmlAudio = audio;
+    state.audio.current = audio as any;
+    audio.onended = () => {
+      if (currentHtmlAudio !== audio) return;
+      currentHtmlAudio = null;
+      state.audio.current = null;
+      hideAudioDock();
+    };
+    audio.onerror = () => {
+      if (currentHtmlAudio !== audio) return;
+      if (!options.silent) toast('Não foi possível reproduzir o áudio.', 'error');
+      if (token === playSequence) {
+        currentHtmlAudio = null;
+        state.audio.current = null;
+        hideAudioDock();
+      }
+    };
+    audio.play().catch((error: any) => {
+      if (currentHtmlAudio !== audio) return;
+      currentHtmlAudio = null;
+      state.audio.current = null;
+      if (error?.name === 'NotAllowedError' && !options.silent) {
+        hideAudioDock();
+        pendingPlay = () => playBase64Wav(base64, label, options);
+        toast('Clique em "Ouvir" para reproduzir o áudio.', 'info');
+        return;
+      }
+      if (!options.silent) toast('Não foi possível reproduzir o áudio.', 'error');
+      hideAudioDock();
+    });
+  };
+
+  const playingCtx = ensurePlaybackContext();
+  const buffer = decodeBase64(base64);
+  if (!playingCtx || !buffer) {
+    startHtml();
+    return;
+  }
+
+  const startBuffer = (decoded: AudioBuffer) => {
+    if (token !== playSequence) return;
+    if (playingCtx.state !== 'running') {
+      startHtml();
+      return;
+    }
+    try {
+      const source = playingCtx.createBufferSource();
+      source.buffer = decoded;
+      source.playbackRate.value = state.audio.rate;
+      source.connect(playingCtx.destination);
+      currentSource = source;
+      state.audio.current = source;
+      source.onended = () => {
+        if (currentSource !== source) return;
+        currentSource = null;
+        state.audio.current = null;
+        hideAudioDock();
+      };
+      source.start(0);
+    } catch {
+      currentSource = null;
+      state.audio.current = null;
+      startHtml();
+    }
+  };
+
+  const decode = () => {
+    if (token !== playSequence) return;
+    const copy = buffer.slice(0);
+    playingCtx.decodeAudioData(copy).then(startBuffer).catch(() => {
+      if (token !== playSequence) return;
+      startHtml();
+    });
+  };
+
+  if (playingCtx.state === 'suspended') {
+    playingCtx.resume().then(decode).catch(() => {
+      if (token !== playSequence) return;
+      startHtml();
+    });
+  } else {
+    decode();
+  }
+}
+
+export function stopAudio() {
+  readSequence += 1;
+  playSequence += 1;
+  pendingPlay = null;
+  clearPlayback();
 }
 
 export function updateRateLabel() {
@@ -66,20 +241,34 @@ export function updateRateLabel() {
 
 export function toggleRate() {
   state.audio.rate = state.audio.rate === 1 ? 0.85 : 1;
-  if (state.audio.current) state.audio.current.playbackRate = state.audio.rate;
+  if (currentSource) {
+    try {
+      currentSource.playbackRate.value = state.audio.rate;
+    } catch {
+      // fonte encerrada
+    }
+  }
+  if (currentHtmlAudio) currentHtmlAudio.playbackRate = state.audio.rate;
   updateRateLabel();
 }
 
-export async function readAloud(text) {
+export async function readAloud(text, lang = state.lang) {
   if (!text) return;
+  const token = ++readSequence;
   try {
     const data = await api('/api/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lang: state.lang, text }),
+      body: JSON.stringify({ lang, text }),
     });
+    if (token !== readSequence) return;
+    if (!data.audio_base64) {
+      toast('Áudio indisponível para este texto.', 'info');
+      return;
+    }
     playBase64Wav(data.audio_base64, text.length > 42 ? `${text.slice(0, 42)}…` : text);
   } catch (error) {
+    if (token !== readSequence) return;
     toast(`Não foi possível gerar o áudio: ${(error as Error).message}`, 'error');
   }
 }
@@ -118,6 +307,10 @@ export function encodeWAV(samples, sampleRate) {
   return new Blob([view], { type: 'audio/wav' });
 }
 
+let recordingSeq = 0;
+let transcriptionSeq = 0;
+let recordingStarting = false;
+
 export function recordingElements() {
   return {
     mic: $<HTMLButtonElement>('micBtn'),
@@ -133,9 +326,40 @@ export function resetRecordingUI() {
   mic.classList.remove('is-recording');
   mic.setAttribute('aria-pressed', 'false');
   mic.disabled = false;
-  label.textContent = 'Falar';
+  if (label) label.textContent = 'Falar';
   if (input) input.disabled = false;
   if (send) send.disabled = false;
+}
+
+export function cancelRecording() {
+  recordingSeq += 1;
+  transcriptionSeq += 1;
+  recordingStarting = false;
+  const stream = micStream;
+  const ctx = audioContext;
+  const processor = scriptProcessor;
+  micStream = null;
+  audioContext = null;
+  scriptProcessor = null;
+  pcmChunks = [];
+  try {
+    processor?.disconnect();
+  } catch {
+    // já desconectado
+  }
+  try {
+    stream?.getTracks().forEach((track) => track.stop());
+  } catch {
+    // stream encerrado
+  }
+  try {
+    ctx?.close().catch(() => {});
+  } catch {
+    // contexto já fechado
+  }
+  state.recording = false;
+  state.recordingTarget = 'chat';
+  resetRecordingUI();
 }
 
 export async function toggleRecording(target = 'chat') {
@@ -143,33 +367,65 @@ export async function toggleRecording(target = 'chat') {
     await stopRecording();
     return;
   }
-  state.recordingTarget = target;
+  if (recordingStarting) return;
   const { mic, label, input, send } = recordingElements();
   if (!mic) return;
 
-  try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    audioContext = new AudioContext({ sampleRate: 16000 });
-    const source = audioContext.createMediaStreamSource(micStream);
-    scriptProcessor = audioContext.createScriptProcessor(4096, 1, 1);
-    pcmChunks = [];
+  recordingStarting = true;
+  const seq = ++recordingSeq;
+  const lang = state.lang;
+  state.recordingTarget = target;
+  mic.disabled = true;
+  if (label) label.textContent = 'Preparando…';
 
-    scriptProcessor.onaudioprocess = (event) => {
-      pcmChunks.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+  let stream: MediaStream | null = null;
+  let ctx: AudioContext | null = null;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (seq !== recordingSeq || lang !== state.lang) {
+      stream.getTracks().forEach((track) => track.stop());
+      return;
+    }
+    ctx = new AudioContext({ sampleRate: 16000 });
+    const source = ctx.createMediaStreamSource(stream);
+    const processor = ctx.createScriptProcessor(4096, 1, 1);
+    const chunks: Float32Array[] = [];
+
+    processor.onaudioprocess = (event) => {
+      chunks.push(new Float32Array(event.inputBuffer.getChannelData(0)));
     };
 
-    source.connect(scriptProcessor);
-    scriptProcessor.connect(audioContext.destination);
+    source.connect(processor);
+    processor.connect(ctx.destination);
 
+    micStream = stream;
+    audioContext = ctx;
+    scriptProcessor = processor;
+    pcmChunks = chunks;
     state.recording = true;
+    mic.disabled = false;
     mic.classList.add('is-recording');
     mic.setAttribute('aria-pressed', 'true');
-    label.textContent = 'Parar';
+    if (label) label.textContent = 'Parar';
     if (input) input.disabled = true;
     if (send) send.disabled = true;
   } catch (_) {
-    toast('Não foi possível acessar o microfone. Verifique as permissões do navegador.', 'error');
-    resetRecordingUI();
+    try {
+      stream?.getTracks().forEach((track) => track.stop());
+    } catch {
+      // stream encerrado
+    }
+    try {
+      ctx?.close().catch(() => {});
+    } catch {
+      // contexto já fechado
+    }
+    if (seq === recordingSeq && lang === state.lang) {
+      toast('Não foi possível acessar o microfone. Verifique as permissões do navegador.', 'error');
+      resetRecordingUI();
+    }
+  } finally {
+    if (seq === recordingSeq) recordingStarting = false;
   }
 }
 
@@ -177,25 +433,49 @@ export async function stopRecording() {
   if (!state.recording) return;
 
   const { mic, label } = recordingElements();
+  const seq = ++transcriptionSeq;
+  const lang = state.lang;
+  const history = [...state.history];
+  const stream = micStream;
+  const ctx = audioContext;
+  const processor = scriptProcessor;
+  const chunks = pcmChunks;
+  micStream = null;
+  audioContext = null;
+  scriptProcessor = null;
+  pcmChunks = [];
+  state.recording = false;
 
-  scriptProcessor.disconnect();
-  micStream?.getTracks().forEach((track) => track.stop());
+  try {
+    processor?.disconnect();
+  } catch {
+    // já desconectado
+  }
+  try {
+    stream?.getTracks().forEach((track) => track.stop());
+  } catch {
+    // stream encerrado
+  }
 
-  const totalLength = pcmChunks.reduce((acc, chunk) => acc + chunk.length, 0);
+  const totalLength = chunks.reduce((acc, chunk) => acc + chunk.length, 0);
   const merged = new Float32Array(totalLength);
   let offset = 0;
-  for (const chunk of pcmChunks) {
+  for (const chunk of chunks) {
     merged.set(chunk, offset);
     offset += chunk.length;
   }
 
-  const sampleRate = audioContext.sampleRate;
-  await audioContext.close();
+  const sampleRate = ctx?.sampleRate || 16000;
+  try {
+    await ctx?.close();
+  } catch {
+    // contexto já fechado
+  }
+  if (seq !== transcriptionSeq || lang !== state.lang) return;
 
-  state.recording = false;
   mic.classList.remove('is-recording');
   mic.setAttribute('aria-pressed', 'false');
-  label.textContent = 'Transcrevendo…';
+  if (label) label.textContent = 'Transcrevendo…';
   mic.disabled = true;
 
   if (!totalLength) {
@@ -208,11 +488,12 @@ export async function stopRecording() {
 
   try {
     const formData = new FormData();
-    formData.append('lang', state.lang);
-    formData.append('history', JSON.stringify(state.history));
+    formData.append('lang', lang);
+    formData.append('history', JSON.stringify(history));
     formData.append('audio', wavBlob, 'speech.wav');
 
     const data = await api('/api/audio', { method: 'POST', body: formData });
+    if (seq !== transcriptionSeq || lang !== state.lang) return;
 
     if (data.empty) {
       toast('Não entendi o áudio. Tente falar mais perto do microfone.', 'info');
@@ -227,9 +508,10 @@ export async function stopRecording() {
     });
     playBase64Wav(data.audio_base64, 'Resposta do tutor');
   } catch (error) {
+    if (seq !== transcriptionSeq || lang !== state.lang) return;
     toast(`Falha ao transcrever: ${(error as Error).message}`, 'error');
   } finally {
-    resetRecordingUI();
+    if (seq === transcriptionSeq && lang === state.lang) resetRecordingUI();
   }
 }
 

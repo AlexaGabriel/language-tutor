@@ -1,0 +1,234 @@
+/* Modo Escrita — folha da feature (segue o visual de papel da Leitura/Tradução). */
+
+.writing-result {
+  margin-top: 16px;
+}
+
+.writing-paper {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 28px;
+}
+
+.writing-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.writing-title {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.writing-prompt {
+  max-width: 65ch;
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.writing-prompts-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.writing-answer {
+  width: 100%;
+  min-height: 180px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 12px;
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.writing-answer:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.writing-answer:disabled {
+  opacity: 0.65;
+}
+
+.writing-word-count {
+  margin: 6px 0 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+
+.writing-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.writing-feedback {
+  margin-top: 16px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 14px;
+}
+
+.writing-feedback.is-ok {
+  border-color: var(--success);
+}
+
+.writing-feedback.is-has-issues {
+  border-color: var(--orange);
+}
+
+.writing-verdict {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.writing-feedback.is-ok .writing-verdict {
+  color: var(--success);
+}
+
+.writing-feedback.is-has-issues .writing-verdict {
+  color: var(--orange);
+}
+
+.writing-corrected {
+  margin-top: 10px;
+  background: var(--vocab-bg);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 12px;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+.writing-corrected-label,
+.writing-section-title {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.writing-feedback > p:not(.writing-verdict):not(.writing-next-step) {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.writing-block {
+  margin-top: 16px;
+}
+
+.writing-strengths {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-strengths li {
+  background: var(--card-2);
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  padding: 4px 8px;
+  font-size: 0.82rem;
+}
+
+.writing-corrections {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-correction {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 10px;
+}
+
+.writing-correction-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.writing-correction-original {
+  text-decoration: line-through;
+  color: var(--orange);
+  text-decoration-color: var(--orange);
+}
+
+.writing-correction-arrow {
+  color: var(--text-2);
+}
+
+.writing-correction-suggestion {
+  font-weight: 700;
+  color: var(--success);
+}
+
+.writing-correction-note {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-2);
+}
+
+.writing-next-step {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--card-2);
+  border-left: 4px solid var(--cyan);
+  border-radius: var(--radius-btn);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.writing-topic {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--card-2);
+  border: var(--border);
+  border-radius: var(--radius-badge);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}

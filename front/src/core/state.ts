@@ -12,7 +12,7 @@ export interface StudyState {
 
 export interface FrontState {
   lang: string; level: string; scenario: string;
-  history: any[]; currentReading: any; flashcards: any[];
+  history: any[]; currentReading: any; currentWriting: any; flashcards: any[];
   editingCardId: number | null; pendingSelection: any;
   study: StudyState; lastFeedbackAudio: string;
   recording: boolean; recordingTarget: string;
@@ -20,6 +20,7 @@ export interface FrontState {
   curriculum: any; activeLesson: any; lessonBoard: any; lessonProgress: any;
   lessonFeedback: Record<string, any>; lessonMistakes: any[];
   lessonHints: Set<number>; lessonReorder: number[]; lessonReorderIndex: number;
+  lessonViewIndex: number | null;
   lessonLoading: boolean; lessonChecking: boolean; memory: any;
 }
 
@@ -29,6 +30,7 @@ export const state: FrontState = {
   scenario: 'daily',
   history: [],
   currentReading: null,
+  currentWriting: null,
   flashcards: [],
   editingCardId: null,
   pendingSelection: null,
@@ -55,6 +57,7 @@ export const state: FrontState = {
   lessonHints: new Set(),
   lessonReorder: [],
   lessonReorderIndex: -1,
+  lessonViewIndex: null,
   lessonLoading: false,
   lessonChecking: false,
   memory: null,

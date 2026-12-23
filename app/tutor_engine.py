@@ -80,6 +80,11 @@ from app.modules.lessons.schemas import (  # noqa: F401,E402
 from app.modules.memory.schemas import MemoryExtraction, MemoryItem  # noqa: F401,E402
 from app.modules.reading.schemas import ReadingExercise, VocabularyItem  # noqa: F401,E402
 from app.modules.translation.schemas import TranslationEvaluation, TranslationExercise  # noqa: F401,E402
+from app.modules.writing.schemas import (  # noqa: F401,E402
+    WritingCorrection,
+    WritingEvaluation,
+    WritingPrompt,
+)
 
 # --- Configurações Pedagógicas e Cenários ---
 LEVEL_CONFIGS = {
@@ -304,6 +309,38 @@ SCENARIOS = {
             ],
         },
     }
+}
+
+# --- Escrita: temas sorteados e guia de tamanho por nível ---
+WRITING_TOPICS = [
+    {"title": "Um dia inesquecível", "hint": "Conte a história de um dia que você nunca esqueceu."},
+    {"title": "Seu filme ou série favorita", "hint": "Fale sobre um filme ou série que você gosta e explique por quê."},
+    {"title": "Planos para as próximas férias", "hint": "Descreva o que você pretende fazer nas suas próximas férias."},
+    {"title": "Uma comida que você adora", "hint": "Descreva um prato que você adora e quando costuma comer."},
+    {"title": "Seu lugar favorito na cidade", "hint": "Fale sobre um lugar da sua cidade que você gosta de visitar."},
+    {"title": "Um hábito que mudou sua rotina", "hint": "Conte sobre um hábito que mudou a sua rotina e como foi."},
+    {"title": "A tecnologia no seu dia a dia", "hint": "Explique como a tecnologia está presente na sua rotina."},
+    {"title": "Uma pessoa que te inspira", "hint": "Fale sobre alguém que te inspira e explique o motivo."},
+    {"title": "Morar em outro país", "hint": "Imagine que você vai morar em outro país: conte como seria."},
+    {"title": "Um trabalho dos sonhos", "hint": "Descreva o trabalho dos seus sonhos e o que você faria nele."},
+    {"title": "Como você cuida da saúde", "hint": "Conte o que você faz para cuidar da sua saúde no dia a dia."},
+    {"title": "Uma viagem que deu errado", "hint": "Conte uma história sobre uma viagem que não saiu como o esperado."},
+    {"title": "O que você faria com mais tempo livre", "hint": "Imagine que você tem mais tempo livre: o que faria com ele?"},
+    {"title": "Um livro que marcou você", "hint": "Fale sobre um livro que marcou você e o que aprendeu com ele."},
+    {"title": "Redes sociais: prós e contras", "hint": "Dê sua opinião sobre as vantagens e desvantagens das redes sociais."},
+    {"title": "Pequenas atitudes pelo meio ambiente", "hint": "Sugira atitudes simples que ajudam o meio ambiente."},
+    {"title": "Uma tradição da sua família", "hint": "Descreva uma tradição da sua família e por que ela é importante."},
+    {"title": "Aprender um idioma novo", "hint": "Conte sua experiência aprendendo um idioma novo e seus desafios."},
+    {"title": "Um erro que te ensinou algo", "hint": "Fale sobre um erro que você cometeu e o que aprendeu com ele."},
+    {"title": "Como será a vida em 20 anos", "hint": "Imagine como será a vida das pessoas daqui a 20 anos."},
+]
+
+WRITING_LENGTH_GUIDE = {
+    "A1": 25,
+    "A2": 40,
+    "B1": 80,
+    "B2": 120,
+    "C1": 160,
 }
 
 # --- Áudio: adaptadores em app.platform.audio (Whisper/Piper sob demanda) ---
@@ -1175,7 +1212,7 @@ def translate_term_detailed(lang_code: str, term: str, context: str, level: str)
     clean_term = term.strip()
     if not clean_term:
         return {"translation": "", "alternatives": [], "source": "none"}
-    clean_context = (context or "").strip()[:600]
+    clean_context = (context or "").strip()
     offline = translate_offline(lang_code, clean_term, clean_context, mode="term")
     if offline:
         return offline
@@ -1211,7 +1248,7 @@ def translate_term(lang_code: str, term: str, context: str, level: str) -> str:
 
 def translate_text_detailed(lang_code: str, text: str, level: str) -> dict:
     lang_name = LANGUAGES[lang_code]["name"]
-    clean_text = (text or "").strip()[:1200]
+    clean_text = (text or "").strip()
     if not clean_text:
         return {"translation": "", "alternatives": [], "source": "none"}
     offline = translate_offline(lang_code, clean_text, "", mode="text")
@@ -1306,8 +1343,8 @@ def evaluate_translation(
     prompt = f"""
 You are an expert {lang_name} tutor judging a translation exercise (student level {level}).
 
-Source text ({source_lang}): "{str(source_text or '').strip()[:1200]}"
-Student's translation ({answer_lang}): "{str(user_translation or '').strip()[:1200]}"
+Source text ({source_lang}): "{str(source_text or '').strip()}"
+Student's translation ({answer_lang}): "{str(user_translation or '').strip()}"
 
 Rules:
 1. Judge meaning, not wording: if the student's version is a natural, equivalent translation, set 'equivalent' to true.
@@ -1320,3 +1357,63 @@ Rules:
         0.2,
     )
     return TranslationEvaluation.model_validate(data)
+
+
+def generate_writing_prompt(lang_code: str, level: str, topic: str = "") -> WritingPrompt:
+    """Sorteia um tema (ou usa o tema digitado) e monta a instrução de escrita."""
+    lang_name = LANGUAGES[lang_code]["name"]
+    clean_topic = (topic or "").strip()
+    if clean_topic:
+        title = clean_topic
+        hint = f'Escreva um texto sobre "{title}".'
+    else:
+        chosen = random.choice(WRITING_TOPICS)
+        title = chosen["title"]
+        hint = chosen["hint"]
+    min_words = WRITING_LENGTH_GUIDE.get(level, 80)
+    prompt_pt = (
+        f"{hint} Escreva em {lang_name}, no nível {level}, com cerca de {min_words} palavras. "
+        "Não se preocupe com perfeição: o tutor vai revisar e mostrar como melhorar."
+    )
+    return WritingPrompt(
+        title=title,
+        prompt_pt=prompt_pt,
+        min_words=min_words,
+        target_lang=lang_name,
+    )
+
+
+def evaluate_writing(
+    lang_code: str,
+    level: str,
+    topic: str,
+    user_text: str,
+) -> WritingEvaluation:
+    """Revisa o texto do aluno: versão corrigida + ajustes concretos + próximo passo."""
+    lang_name = LANGUAGES[lang_code]["name"]
+    lvl_info = LEVEL_CONFIGS.get(level, LEVEL_CONFIGS["B1"])
+    level_rules = lvl_info["en_rules"] if lang_code == "en" else lvl_info["es_rules"]
+    clean_topic = (topic or "").strip() or "free topic"
+    clean_text = (user_text or "").strip()
+    prompt = f"""
+You are an expert {lang_name} writing tutor reviewing a text by a Brazilian student (CEFR {level}).
+
+Topic: "{clean_topic}"
+Student's text ({lang_name}):
+\"\"\"{clean_text}\"\"\"
+
+Rules:
+1. 'corrected_text': rewrite the FULL text in natural {lang_name}, fixing grammar, spelling, vocabulary, punctuation and cohesion while preserving the student's ideas, tone and level. Do not add new content.
+2. 'corrections': list up to 5 concrete issues. 'original' must be an exact excerpt from the student's text; 'suggestion' is the natural corrected version in {lang_name}; 'explanation_pt' explains the fix in Brazilian Portuguese.
+3. 'strengths': 2 to 4 short points the student did well, in Brazilian Portuguese.
+4. 'overall_feedback_pt': 2 to 3 sentences in Brazilian Portuguese summarizing how the text can improve.
+5. 'next_step_pt': one practical tip in Brazilian Portuguese.
+6. 'grammar_topic': the main grammar/vocabulary topic of the corrections, or "" if there are none.
+7. Adapt expectations strictly to {level}: {level_rules}
+"""
+    data = _ollama_json(
+        [{"role": "user", "content": prompt}],
+        WritingEvaluation.model_json_schema(),
+        0.3,
+    )
+    return WritingEvaluation.model_validate(data)

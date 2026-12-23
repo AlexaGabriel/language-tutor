@@ -495,12 +495,31 @@
   justify-content: center;
   width: 28px;
   height: 28px;
+  padding: 0;
+  appearance: none;
   background: var(--white);
   border: var(--border);
   border-radius: 50%;
+  color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.lesson-step:hover:not(:disabled) {
+  border-color: var(--cyan-dark, var(--ink));
+  transform: translateY(-1px);
+}
+
+.lesson-step:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.lesson-step:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .lesson-step.is-done {
@@ -511,6 +530,10 @@
 
 .lesson-step.is-current {
   background: var(--cyan);
+}
+
+.lesson-step.is-viewing {
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
 }
 
 .lesson-complete {

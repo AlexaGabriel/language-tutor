@@ -49,6 +49,7 @@ class SQLiteFlashcardRepository:
             return False
         target = loose_term(clean_term)
         with unit_of_work(self._path) as conn:
+            conn.execute("BEGIN IMMEDIATE")
             existing = conn.execute(
                 "SELECT id, term FROM flashcards WHERE language = ?", (lang,)
             ).fetchall()
